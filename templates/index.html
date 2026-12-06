@@ -59,13 +59,20 @@
 </section>
 
 <section class="paper el" id="transport" data-el>
+  <svg class="el__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="elStone" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="1.8" lighting-color="#f4e2c0" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="t"/><feBlend in="SourceGraphic" in2="t" mode="multiply"/></filter><linearGradient id="elShade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs></svg>
   <div class="wrap">
     <div class="el__head rv"><h2>{{ h.el_h }} <em>{{ h.el_h2 }}</em></h2><p class="lead">{{ h.el_lead }}</p></div>
     <div class="el__body" data-tabs>
       <div class="el__nav" role="tablist">
         {% for k, img, acts, n, tag, txt in h.el_items %}
         <button type="button" role="tab" class="el__tab el--{{ k }}" id="el-tab-{{ k }}" aria-controls="el-pane-{{ k }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-el-k="{{ k }}">
-          <svg class="el__glyph" viewBox="0 0 48 48" aria-hidden="true">{% if k == 'fire' %}<path d="M24 7 42 39H6Z"/>{% elif k == 'air' %}<path d="M24 7 42 39H6Z"/><path d="M11 28h26"/>{% elif k == 'water' %}<path d="M24 41 42 9H6Z"/>{% elif k == 'earth' %}<path d="M24 41 42 9H6Z"/><path d="M11 20h26"/>{% else %}<circle cx="24" cy="24" r="17"/><circle class="dot" cx="24" cy="24" r="3.4"/>{% endif %}</svg>
+          <svg class="el__glyph el__stone" viewBox="0 0 100 200" aria-hidden="true">
+            <path class="st__body" d="M12 198V52Q12 14 50 10 88 14 88 52v146Z"/>
+            <path class="st__shade" d="M12 198V52Q12 14 50 10 88 14 88 52v146Z"/>
+            <path class="st__crack" d="{{ {'earth':'M70 46l-6 14 4 9-7 12','air':'M26 60l8 10-3 12 6 8','water':'M74 176l-9-10 2-11','fire':'M24 172l9-8-2-10 7-6','soul':'M66 58l-8 9 3 11'}[k] }}"/>
+            {% set g = {'earth':'<path d="M20 150 37 112 49 130 63 96 80 150"/><path d="M18 163h64"/>','air':'<path d="M50 126a6 6 0 1 1 6 6 13 13 0 1 1-13-13 21 21 0 1 1 21 21"/><path d="M24 92q12-8 22 0M58 166q10 6 20 0"/>','water':'<path d="M50 88C50 88 31 116 31 131a19 19 0 0 0 38 0C69 116 50 88 50 88Z"/><path d="M25 166q12 7 25 0t25 0"/>','fire':'<path transform="rotate(0.0 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><path transform="rotate(51.4 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><path transform="rotate(102.9 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><path transform="rotate(154.3 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><path transform="rotate(205.7 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><path transform="rotate(257.1 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><path transform="rotate(308.6 50 128)" d="M50 128c0-9 6-16 15-20 4-2 9-2 12 0"/><circle cx="50" cy="128" r="4.5"/>','soul':'<circle cx="50" cy="128" r="24"/><circle class="dot" cx="50" cy="128" r="5"/>'}[k] %}
+            <g class="st__groove">{{ g|safe }}</g><g class="st__lit">{{ g|safe }}</g>
+          </svg>
           <span class="el__tx"><small>{{ loop.index }}</small><b>{{ n }}</b><u>{{ tag if k == 'soul' else n }}</u><i>{{ tag }}</i></span>
         </button>
         {% endfor %}

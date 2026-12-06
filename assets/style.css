@@ -1698,3 +1698,44 @@ svg.hotted path.hot{stroke:#d02a12!important;stroke-dasharray:1;stroke-dashoffse
 .calc-solo .sum dd{overflow-wrap:anywhere}
 .calc-solo .sum .btn{max-width:100%}
 @media (min-width:981px){.calc-solo .pricefix{display:none!important}}
+
+/* ───── 06.12: «Пять элементов» — стелы из песчаника с вырезанными знаками ───── */
+.el__defs{position:absolute;width:0;height:0;overflow:hidden}
+@media (min-width:901px){.el__body{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.el__nav{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;align-content:center;gap:clamp(8px,1.2vw,18px)}
+.el__tab,.el__tab.el--soul{grid-template-columns:1fr;justify-items:center;gap:10px;text-align:center;padding:0;margin:0;border:0}
+.el__tab .el__tx small,.el__tab .el__tx i{display:none}
+.el__tab .el__tx b{display:none}
+.el__tab .el__tx u{display:block;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:clamp(14px,1.15vw,18px);line-height:1.15;color:#9a9a9a;transition:color .3s}
+.el__tab[aria-selected=true] .el__tx u,.el__tab:hover .el__tx u{color:var(--ink)}
+.el__stone{width:100%;max-width:108px;height:auto;aspect-ratio:1/2;stroke:none;overflow:visible;transition:transform .6s var(--ease-out),filter .6s}
+.el__stone .st__body,.el__stone .st__shade{stroke:none!important}
+.el__stone .st__body{fill:#cdb48a;filter:url(#elStone)}
+.el__stone .st__shade{fill:url(#elShade)}
+.el__stone .st__crack{fill:none;stroke:#6e5a3e;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.el__stone .st__groove *,.el__stone .st__lit *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.el__stone .st__groove *{stroke:#5a4529;stroke-width:6.5}
+.el__stone .st__groove .dot{fill:#5a4529;stroke:none}
+.el__stone .st__lit{transform:translate(1.4px,1.6px)}
+.el__stone .st__lit *{stroke:#f6e7c8;stroke-width:1.6;opacity:.75;transition:stroke .5s,stroke-width .5s,opacity .5s}
+.el__stone .st__lit .dot{fill:none}
+.el__tab .el__stone{filter:drop-shadow(0 10px 10px rgba(60,40,15,.22)) saturate(.85) brightness(.97)}
+.el__tab:hover .el__stone{transform:translateY(-4px)}
+.el__tab[aria-selected=true] .el__stone{transform:translateY(-12px);filter:drop-shadow(0 18px 16px rgba(60,40,15,.3))}
+.el__tab[aria-selected=true] .el__stone .st__lit,.el__tab.is-lit .el__stone .st__lit{transform:none}
+.el__tab[aria-selected=true] .el__stone .st__lit *,.el__tab.is-lit .el__stone .st__lit *{stroke:var(--c);stroke-width:3.4;opacity:1;filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 8px var(--c))}
+.el__tab[aria-selected=true] .el__stone .st__lit .dot,.el__tab.is-lit .el__stone .st__lit .dot{fill:var(--c);stroke:none}
+.el.is-whole .el__tab.el--soul .el__glyph{animation:none}
+.el.is-whole .el__tab.el--soul .st__lit *{stroke:var(--c);opacity:1;animation:elPulse 2.4s ease-in-out infinite}
+.el__tab.el--soul{position:relative}
+.el__tab.el--soul::before{content:"";position:absolute;inset-block:15% 20%;inset-inline-start:calc(-1 * clamp(4px,.6vw,9px));border-inline-start:1px solid rgba(0,0,0,.12)}
+.el__tab:focus-visible{outline-offset:6px}
+@media (min-width:1101px) and (min-height:620px){.el__stone{max-width:min(134px,17vh)}}
+@media (max-width:900px){
+  .el__nav{gap:6px;padding:0 2px}
+  .el__stone{max-width:58px}
+  .el__tab[aria-selected=true]{box-shadow:none}
+  .el__tab[aria-selected=true] .el__stone{transform:translateY(-6px)}
+  .el__tab .el__tx u{font-family:inherit;font-weight:500;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.el__stone{transition:none}.el.is-whole .el__tab.el--soul .st__lit *{animation:none}}

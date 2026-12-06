@@ -397,3 +397,6 @@ html[lang=ar] .game .atlas--first .atlas__list a small::before{content:"المه
   .g-player.is-on{flex-direction:column-reverse}
 }
 .game .calc-solo .calc.wiz .sum__pp.ask{font-family:var(--sans);font-weight:700;text-transform:none}.game .calc-solo .pricefix.ask b{font-family:var(--sans);font-weight:700}
+.game .el__tab .el__tx u{color:#8f7fb8}
+.game .el__tab[aria-selected=true] .el__tx u,.game .el__tab:hover .el__tx u{color:#fff}
+.game .el__tab.el--soul::before{border-inline-start-color:rgba(255,255,255,.16)}
