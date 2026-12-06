@@ -8,7 +8,7 @@
 <section class="hero" id="start">
   <img class="hero__poster" src="{{ root }}assets/video/bg-poster.jpg" alt="" fetchpriority="high">
   <div class="hero__slides" aria-hidden="true">{% for im in ['h-kazbegi','h-ushguli','h-vineyard','h-sea','h-mestia','h-stars'] %}<img src="{{ root }}assets/img/{{ im }}.webp" alt=""{% if not loop.first %} loading="lazy"{% endif %}>{% endfor %}</div>
-  <video data-bg muted loop playsinline preload="none" poster="{{ root }}assets/video/bg-poster.jpg" aria-hidden="true"><source data-src="{{ root }}assets/video/bg-1280.mp4" data-src-m="{{ root }}assets/video/bg-m.mp4" type="video/mp4"></video>
+  <video data-bg muted loop playsinline preload="none" poster="{{ root }}assets/video/bg-poster.jpg" aria-hidden="true"><source data-src="{{ root }}assets/video/bg-1920.mp4" data-src-m="{{ root }}assets/video/bg-m.mp4" type="video/mp4"></video>
   <div class="wrap">
     <button class="hero__play" data-play aria-label="{{ h.play }}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></button>
     {% if game %}<p class="g-kick">GeoTrip · Georgia Stories</p>

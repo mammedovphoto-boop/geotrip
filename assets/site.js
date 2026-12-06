@@ -33,7 +33,8 @@ document.documentElement.classList.add('js');
   var heroEl=$('.hero');
   if(heroEl&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     var hw=$('.wrap',heroEl),hv=$$('video, .hero__poster',heroEl),hq=false,hd=document.createElement('i');hd.className='hero__dim';heroEl.insertBefore(hd,hw);
-    var heroFx=function(){hq=false;var k=Math.max(0,Math.min(1,scrollY/heroEl.offsetHeight));
+    var HH=heroEl.offsetHeight||1;addEventListener('resize',function(){HH=heroEl.offsetHeight||1},{passive:true});
+    var heroFx=function(){hq=false;var k=Math.max(0,Math.min(1,scrollY/HH));
       if(hw){hw.style.transform='translate3d(0,'+(-k*90)+'px,0) scale('+(1-k*0.12)+')';hw.style.opacity=String(1-k*1.25)}
       hv.forEach(function(v){v.style.transform='scale('+(1+k*0.1)+')'});if(hd)hd.style.opacity=String(k*0.6)};
     window.addEventListener('scroll',function(){if(!hq){hq=true;requestAnimationFrame(heroFx)}},{passive:true});heroFx();
@@ -155,8 +156,8 @@ document.documentElement.classList.add('js');
     var whenReady=function(cb){if(ready)cb();else waitR.push(cb)};
     var fire=function(){ready=true;var q=waitR;waitR=[];q.forEach(function(f){f()})};
     var prep=function(){if(!HLSU||prep.done)return;prep.done=true;
-      if(mv.canPlayType('application/vnd.apple.mpegurl')){mv.src=HLSU;fire();return}
-      var sc=document.createElement('script');sc.src=mv.dataset.hlsjs;sc.onload=function(){if(window.Hls&&Hls.isSupported()){hlsjs=new Hls({capLevelToPlayerSize:true,startLevel:-1});hlsjs.loadSource(HLSU);hlsjs.attachMedia(mv);hlsjs.on(Hls.Events.MANIFEST_PARSED,fire)}else fire()};sc.onerror=fire;document.head.appendChild(sc)};
+      var MSE=window.MediaSource||window.ManagedMediaSource;if(!MSE&&mv.canPlayType('application/vnd.apple.mpegurl')){mv.src=HLSU;fire();return} /* iPhone — встроенный плеер; остальным hls.js, чтобы сразу стартовать в лучшем качестве */
+      var sc=document.createElement('script');sc.src=mv.dataset.hlsjs;sc.onload=function(){if(window.Hls&&Hls.isSupported()){var mob=window.matchMedia('(max-width:760px)').matches;hlsjs=new Hls({startLevel:mob?1:2,abrEwmaDefaultEstimate:mob?4e6:9e6,maxBufferLength:30,testBandwidth:false});hlsjs.loadSource(HLSU);hlsjs.attachMedia(mv);hlsjs.on(Hls.Events.MANIFEST_PARSED,fire)}else{if(mv.canPlayType('application/vnd.apple.mpegurl'))mv.src=HLSU;fire()}};sc.onerror=fire;document.head.appendChild(sc)};
     $$('[data-play]').forEach(function(b){['pointerenter','touchstart','focus'].forEach(function(ev){b.addEventListener(ev,prep,{passive:true,once:true})})});
     var openV=function(){prep();modal.classList.add('is-open');document.documentElement.classList.add('vm-lock');bgv.forEach(function(v){v.pause()});
       var go=function(){try{mv.currentTime=0}catch(e){}mv.muted=false;setS();var pr=mv.play();if(pr&&pr.catch)pr.catch(function(){mv.muted=true;setS();mv.play()})};
