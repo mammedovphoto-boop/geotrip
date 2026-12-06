@@ -1828,14 +1828,14 @@ svg.hotted path.hot{stroke:#d02a12!important;stroke-dasharray:1;stroke-dashoffse
    чтобы под ней не просвечивал следующий блок; содержимое остаётся над панелью */
 @supports (height:100lvh){
 @media (max-width:900px){
-  :root{--bar:calc(100lvh - 100svh)}
-  .hero,.scene,.about-hero,.who-screen,.cat-hero,.cat-hero--dirs,.phero--slides,#routes{min-height:100lvh}
+  :root{--full:max(100lvh,var(--scr,0px));--bar:calc(var(--full) - 100svh)}
+  .hero,.scene,.about-hero,.who-screen,.cat-hero,.cat-hero--dirs,.phero--slides,#routes{min-height:var(--full)}
   .hero,.about-hero,.phero--slides{padding-bottom:var(--bar)}
   .scroll-hint{margin-bottom:var(--bar)}
-  section.el{height:100lvh;padding-bottom:calc(clamp(10px,1.8svh,18px) + var(--bar))}
-  .mapfirst{min-height:100lvh!important;height:auto;padding-bottom:calc(14px + var(--bar))!important}
-  #calc.calc-solo{height:100lvh;min-height:100lvh;padding-bottom:calc(10px + var(--bar))!important}
-  section.night:has(>.contact){min-height:100lvh;padding-bottom:calc(10px + var(--bar))}
+  section.el{height:var(--full);padding-bottom:calc(clamp(10px,1.8svh,18px) + var(--bar))}
+  .mapfirst{min-height:var(--full)!important;height:auto;padding-bottom:calc(14px + var(--bar))!important}
+  #calc.calc-solo{height:var(--full);min-height:var(--full);padding-bottom:calc(10px + var(--bar))!important}
+  section.night:has(>.contact){min-height:var(--full);padding-bottom:calc(10px + var(--bar))}
 }}
 
 /* 06.12 формат «Классик/Приключение»: без лишних «Восток/Центр/Запад», программы крупнее в одну колонку */
