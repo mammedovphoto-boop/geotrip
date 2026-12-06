@@ -62,7 +62,7 @@
 <section class="paper el" id="transport" data-el>
   <svg class="el__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="elStone" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="1.8" lighting-color="#f4e2c0" result="l"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in" result="t"/><feBlend in="SourceGraphic" in2="t" mode="multiply"/></filter><linearGradient id="elShade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs></svg>
   <div class="wrap">
-    <div class="el__head rv"><h2>{{ h.el_h }} <em>{{ h.el_h2 }}</em></h2><p class="lead">{{ h.el_lead }}</p></div>
+    <div class="el__head rv"><h2>{{ h.el_h }} <em>{{ h.el_h2 }}</em></h2><p class="lead el__lead">{% set _ls = h.el_lead.split(". ", 1) %}<span>{{ _ls[0] }}{% if _ls|length > 1 %}.{% endif %}</span>{% if _ls|length > 1 %} <em>{{ _ls[1] }}</em>{% endif %}</p></div>
     <div class="el__body" data-tabs>
       <div class="el__nav" role="tablist">
         {% for k, img, acts, n, tag, txt in h.el_items %}
