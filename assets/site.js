@@ -316,9 +316,12 @@ document.documentElement.classList.add('js');
   /* вопросы: открыт один ответ за раз */
   document.querySelectorAll('#faq details').forEach(function(d,_,all){d.addEventListener('toggle',function(){if(d.open)all.forEach(function(o){if(o!==d)o.open=false});setTimeout(fit,30)})});
   function tops(){return secs.map(function(el){var r=el.getBoundingClientRect();return {top:Math.round(r.top+scrollY),bottom:Math.round(r.bottom+scrollY)}})}
+  /* на iPhone экран-разделы чуть выше окна (фон уходит под нижнюю панель Safari) — этот запас не считаем «высоким разделом» */
+  var probe=document.createElement('div');probe.style.cssText='position:fixed;top:0;left:-9px;width:1px;height:var(--full,100lvh);visibility:hidden;pointer-events:none';document.body.appendChild(probe);
+  function slack(){return Math.max(0,probe.offsetHeight-innerHeight)}
   function next(dir){
     animDir=dir;
-    var y=scrollY,vh=innerHeight,T=tops(),i=0;
+    var y=scrollY,vh=innerHeight+slack(),T=tops(),i=0;
     for(var j=0;j<T.length;j++)if(T[j].top<=y+4)i=j;
     var cur=T[i];
     if(dir>0){
@@ -366,7 +369,7 @@ document.documentElement.classList.add('js');
   if(TOUCH){
     var ty0=0,tx0=0,tt0=0,tmode=0,tsc=null;
     window.addEventListener('touchstart',function(e){if(e.touches.length!==1||blocked())return;ty0=e.touches[0].clientY;tx0=e.touches[0].clientX;tt0=performance.now();tmode=0;
-      tsc=e.target.closest&&e.target.closest('.tr__list,.el__nav,.el__acts,.stars,.film,.acts,.chips2,input,textarea,select,.atlas__map,.drum__list,.cal');},{passive:true});
+      tsc=e.target.closest&&e.target.closest('input,textarea,select,.atlas__map,.drum__list,.cal'); /* карусели листаются вбок сами, а вертикальный свайп по ним — тоже переход на экран */},{passive:true});
     window.addEventListener('touchmove',function(e){if(blocked()||tsc)return;var dy=e.touches[0].clientY-ty0,dx=e.touches[0].clientX-tx0;
       if(!tmode&&(Math.abs(dy)>6||Math.abs(dx)>6))tmode=Math.abs(dy)>Math.abs(dx)?1:2;
       if(tmode===1)e.preventDefault()},{passive:false});

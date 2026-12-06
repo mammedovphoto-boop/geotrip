@@ -1844,3 +1844,10 @@ svg.hotted path.hot{stroke:#d02a12!important;stroke-dasharray:1;stroke-dashoffse
   .atlas--first .atlas__list a{padding:12px 14px!important}
   .atlas--first .atlas__list a span{font-size:18px!important}
 }
+/* 06.12 iPhone: «Услуги» и «Вопросы» — содержимое по центру видимой части, а не ниже */
+@supports (height:100lvh){@media (max-width:900px){
+  .scene{padding-bottom:calc(28px + var(--bar))}
+  #routes{padding-bottom:calc(24px + var(--bar))!important}
+  #faq,#routes{align-items:flex-start}
+  #faq{padding-top:clamp(84px,11svh,110px)}
+}}
