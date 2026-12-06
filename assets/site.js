@@ -46,7 +46,7 @@ document.documentElement.classList.add('js');
     a.addEventListener('mouseleave',function(){gm.dataset.zone=''});a.addEventListener('blur',function(){gm.dataset.zone=''})})}
 
   /* Переход по ссылке с якорем: точно к началу раздела */
-  if(location.hash&&location.hash.length>1){var hj=function(){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)window.scrollTo(0,Math.round(el.getBoundingClientRect().top+scrollY))};
+  if(location.hash&&location.hash.length>1&&!window.GT_BACK){var hj=function(){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)window.scrollTo(0,Math.round(el.getBoundingClientRect().top+scrollY))};
     if('scrollRestoration' in history)history.scrollRestoration='manual';hj();window.addEventListener('load',function(){hj();setTimeout(hj,120)})}
   /* Страница маршрутов: выбранное направление — сразу под шапкой страницы, остальные ниже */
   try{var rq=new URLSearchParams(location.search).get('r'),rs=rq&&document.getElementById('r-'+rq);
@@ -68,7 +68,8 @@ document.documentElement.classList.add('js');
     sync();addEventListener('pageshow',function(e){if(e.persisted)sync()});
     var saveY=function(){try{var n=JSON.parse(sessionStorage.getItem('gt_nav')||'[]');if(n.length&&n[n.length-1].u===here){n[n.length-1].y=Math.round(scrollY);sessionStorage.setItem('gt_nav',JSON.stringify(n))}}catch(x){}};
     addEventListener('pagehide',saveY);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)saveY()},true);
-    if(sessionStorage.getItem('gt_back')==='1'){sessionStorage.removeItem('gt_back');var y0=NAV[NAV.length-1].y||0;if(y0>0){var tries=0,put=function(){window.scrollTo(0,y0);if(++tries<6&&Math.abs(scrollY-y0)>4)setTimeout(put,120)};setTimeout(put,60)}}
+    if(window.GT_BACK||sessionStorage.getItem('gt_back')==='1'){sessionStorage.removeItem('gt_back');var y0=NAV[NAV.length-1].y||0;   /* вернулись «Назад» (кнопкой сайта или телефона) — на то же место */
+      if(y0>0){var t0=Date.now(),me=false,stop=function(){me=true};['touchstart','wheel','keydown'].forEach(function(k){addEventListener(k,stop,{once:true,passive:true})});var put=function(){if(me)return;window.scrollTo(0,y0);if(Date.now()-t0<2500&&Math.abs(scrollY-y0)>4)setTimeout(put,150)};put();addEventListener('load',function(){setTimeout(put,50)});setTimeout(put,700);setTimeout(put,1600)}}
   }catch(x){NAV=null}
   var back=$('[data-back]');
   if(back)back.addEventListener('click',function(e){
