@@ -695,7 +695,7 @@ _EL = [("earth", "n-jeep", ["jeep", "buggy"]), ("air", "n-heli", ["heli", "plane
 _ELT = {
 "ru": dict(
     el_h="Земля. Воздух. Вода. Огонь.", el_h2="Пятая — в тебе.",
-    el_lead="Четыре стихии Грузии становятся твоим маршрутом. Пятая — твои эмоции: то, каким ты становишься, прикоснувшись к ним.",
+    el_lead="Одна стихия способна удивить. Четыре — перевернуть представление о путешествии. А пятую ты раскроешь в себе.",
     el=[("Земля", "Джипы и багги", "Сила, дорога и драйв. Перевалы, каньоны и пути, куда не доезжают автобусы: Land Cruiser, Jetour и багги — по пескам Вашловани и серпантинам Тушети."),
         ("Воздух", "Вертолёт и частный самолёт", "Свобода, высота и простор. Кавказ с высоты птичьего полёта: вертолёт к ледникам или частный самолёт между Тбилиси, Батуми и Местиа."),
         ("Вода", "Яхта, гидроцикл, снег", "Покой, чистота и скорость. Чёрное море, горные озёра и вода в самой твёрдой форме — снег Гудаури и Бакуриани."),
@@ -706,7 +706,7 @@ _ELT = {
     el_note="Полёты, вода и снег зависят от погоды и сезона — ведущий экспедиции подберёт лучшее время. Фото показывают тип транспорта; модель подтвердим при бронировании."),
 "en": dict(
     el_h="Earth. Air. Water. Fire.", el_h2="The fifth is you.",
-    el_lead="Georgia's four elements become your route. The fifth is your emotions: who you become once you have touched them.",
+    el_lead="One element can surprise you. Four can turn your idea of travel upside down. And the fifth you will discover in yourself.",
     el=[("Earth", "Jeeps and buggies", "Strength, the road and the thrill. Mountain passes, canyons and roads no coach can reach. Toyota Land Cruiser, Jetour and buggies — across the sands of Vashlovani and the switchbacks of Tusheti."),
         ("Air", "Helicopter and private plane", "Freedom, height and space. The Caucasus from above: a helicopter to the glaciers, or a private plane between Tbilisi, Batumi and Mestia."),
         ("Water", "Yacht, jet ski, snow", "Calm, clarity and speed. The Black Sea, mountain lakes and water in its hardest form — the snow of Gudauri and Bakuriani."),
@@ -717,7 +717,7 @@ _ELT = {
     el_note="Flights, water and snow depend on the weather and season — your expedition host will pick the best moment. Photos show the type of vehicle; the exact model is confirmed when you book."),
 "ar": dict(
     el_h="الأرض. الهواء. الماء. النار.", el_h2="والخامس فيك.",
-    el_lead="عناصر جورجيا الأربعة تصبح مسارك. أما الخامس فهو مشاعرك: ما تصير إليه بعد أن تلمسها.",
+    el_lead="عنصر واحد قادر على أن يدهشك. أربعة تقلب فكرتك عن السفر. أما الخامس فستكتشفه في نفسك.",
     el=[("الأرض", "سيارات الجيب والباجي", "ممرات جبلية ووديان وطرق لا تصلها الحافلات. تويوتا لاند كروزر وجيتور وعربات الباجي — عبر رمال فاشلوفاني ومنعطفات توشيتي."),
         ("الهواء", "مروحية وطائرة خاصة", "القوقاز من الأعلى: مروحية إلى الأنهار الجليدية، أو طائرة خاصة Piper M700 Fury بين تبليسي وباتومي وميستيا."),
         ("الماء", "يخت، دراجة مائية، ثلج", "البحر الأسود والبحيرات الجبلية والماء في أصلب حالاته — ثلوج غوداوري وباكورياني."),
