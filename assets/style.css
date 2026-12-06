@@ -1917,3 +1917,12 @@ svg.hotted path.hot{stroke:#d02a12!important;stroke-dasharray:1;stroke-dashoffse
 /* 06.12: новое фоновое видео — на телефоне появляется поверх фото, когда пошло */
 .hero video{transition:opacity 1.2s ease}
 @media (max-width:760px){.hero.is-vid video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0}.hero:not(.is-vid) video{opacity:0}}
+/* 06.12: плейлист — кнопка «следующий трек» рядом с эквалайзером, пока играет музыка */
+.eq-next{position:fixed;z-index:60;left:calc(max(18px,env(safe-area-inset-left)) + 56px);bottom:calc(max(22px,env(safe-area-inset-bottom)) + 9px);width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;animation:fade .5s both}
+.eq-next svg{width:13px;height:13px}
+.eq-next:hover{border-color:#fff}
+body.menu-open .eq-next{opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .eq-next{left:auto;right:calc(max(23px,env(safe-area-inset-right,0px)) + 50px);bottom:calc(max(28px,env(safe-area-inset-bottom,0px)) + 72px)}
+  [dir=rtl] .eq-next{right:auto;left:calc(max(23px,env(safe-area-inset-left,0px)) + 50px)}
+}

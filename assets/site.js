@@ -150,8 +150,17 @@ document.documentElement.classList.add('js');
     mv.addEventListener('timeupdate',function(){if(mv.duration)bar.firstChild.style.transform='scaleX('+(mv.currentTime/mv.duration)+')'});
     mv.addEventListener('click',function(){if(mv.paused)mv.play();else mv.pause()});
     var bgv=$$('video[data-bg]');
-    var openV=function(){modal.classList.add('is-open');document.documentElement.classList.add('vm-lock');bgv.forEach(function(v){v.pause()});
-      mv.currentTime=0;mv.muted=false;setS();var pr=mv.play();if(pr&&pr.catch)pr.catch(function(){mv.muted=true;setS();mv.play()});
+    /* фильм — потоком HLS (1080p / 720p / 432p под экран и скорость сети): Safari и iPhone играют сами, остальным — hls.js */
+    var HLSU=mv.dataset.hls,hlsjs=null,ready=!HLSU,waitR=[];
+    var whenReady=function(cb){if(ready)cb();else waitR.push(cb)};
+    var fire=function(){ready=true;var q=waitR;waitR=[];q.forEach(function(f){f()})};
+    var prep=function(){if(!HLSU||prep.done)return;prep.done=true;
+      if(mv.canPlayType('application/vnd.apple.mpegurl')){mv.src=HLSU;fire();return}
+      var sc=document.createElement('script');sc.src=mv.dataset.hlsjs;sc.onload=function(){if(window.Hls&&Hls.isSupported()){hlsjs=new Hls({capLevelToPlayerSize:true,startLevel:-1});hlsjs.loadSource(HLSU);hlsjs.attachMedia(mv);hlsjs.on(Hls.Events.MANIFEST_PARSED,fire)}else fire()};sc.onerror=fire;document.head.appendChild(sc)};
+    $$('[data-play]').forEach(function(b){['pointerenter','touchstart','focus'].forEach(function(ev){b.addEventListener(ev,prep,{passive:true,once:true})})});
+    var openV=function(){prep();modal.classList.add('is-open');document.documentElement.classList.add('vm-lock');bgv.forEach(function(v){v.pause()});
+      var go=function(){try{mv.currentTime=0}catch(e){}mv.muted=false;setS();var pr=mv.play();if(pr&&pr.catch)pr.catch(function(){mv.muted=true;setS();mv.play()})};
+      if(ready)go();else whenReady(go);
       requestAnimationFrame(function(){modal.classList.add('is-in')});
       try{if(modal.requestFullscreen&&window.matchMedia('(pointer:fine)').matches)modal.requestFullscreen().catch(function(){});else if(mv.webkitEnterFullscreen&&!modal.requestFullscreen)mv.webkitEnterFullscreen()}catch(x){}
       closeB.focus()};
@@ -667,9 +676,15 @@ document.documentElement.classList.add('js');
   var eq=$('[data-music]');
   if(eq){
     var au=null,fade=0,want=false;
-    var mk=function(){if(!au){au=new Audio(eq.dataset.music);au.loop=true;au.preload='auto';au.volume=0}return au};
+    /* плейлист: треки по очереди по кругу; кнопка «следующий трек» появляется, пока музыка играет */
+    var LIST=eq.dataset.music.split('|'),ti=0;try{ti=+(localStorage.getItem('gt_track')||0)%LIST.length}catch(e){}
+    var mk=function(){if(!au){au=new Audio(LIST[ti]);au.preload='auto';au.volume=0;au.addEventListener('ended',function(){nextT(true)})}return au};
+    var nextT=function(auto){if(!au)return;ti=(ti+1)%LIST.length;try{localStorage.setItem('gt_track',ti)}catch(e){}var v=au.volume;au.src=LIST[ti];au.volume=auto?v:v;if(want)au.play().catch(function(){})};
+    var nb=document.createElement('button');nb.type='button';nb.className='eq-next';nb.hidden=true;nb.setAttribute('aria-label',{ru:'Следующий трек',en:'Next track',ar:'المقطع التالي'}[document.documentElement.lang]||'Next track');
+    nb.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5l9 7-9 7zM16 5h2.2v14H16z"/></svg>';eq.parentNode.insertBefore(nb,eq.nextSibling);
+    nb.addEventListener('click',function(e){e.stopPropagation();nextT(false)});
     var ramp=function(to,done){cancelAnimationFrame(fade);var from=au.volume,t0=performance.now();(function st(n){var k=Math.min(1,(n-t0)/1400);au.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)fade=requestAnimationFrame(st);else done&&done()})(t0)};
-    var set=function(on,silent){want=on;eq.setAttribute('aria-pressed',on?'true':'false');eq.setAttribute('aria-label',on?eq.dataset.off:eq.dataset.on);
+    var set=function(on,silent){want=on;nb.hidden=!on;eq.setAttribute('aria-pressed',on?'true':'false');eq.setAttribute('aria-label',on?eq.dataset.off:eq.dataset.on);
       if(!silent){try{localStorage.setItem('gt_music',on?'1':'0')}catch(e){}}
       if(on){mk();var pr=au.play();if(pr&&pr.catch)pr.catch(function(){eq.setAttribute('aria-pressed','false');want=false;var once=function(){removeEventListener('pointerdown',once);if(!want)set(true,true)};addEventListener('pointerdown',once)});ramp(0.42)}
       else if(au){ramp(0,function(){au.pause()})}};

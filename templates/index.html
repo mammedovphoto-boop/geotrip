@@ -131,10 +131,10 @@
 </section>
 
 {{ p.contact_scene('contacts') }}
-{% if not game %}<button type="button" class="eq" data-music="{{ root }}assets/audio/ambient.mp3" aria-pressed="false" aria-label="{{ h.music_on }}" data-on="{{ h.music_on }}" data-off="{{ h.music_off }}"><i></i><i></i><i></i><i></i><i></i></button>{% endif %}
+{% if not game %}<button type="button" class="eq" data-music="{{ root }}assets/audio/geotrip-theme.mp3|{{ root }}assets/audio/ambient.mp3" aria-pressed="false" aria-label="{{ h.music_on }}" data-on="{{ h.music_on }}" data-off="{{ h.music_off }}"><i></i><i></i><i></i><i></i><i></i></button>{% endif %}
 
 <div class="video-modal" role="dialog" aria-modal="true" aria-label="{{ h.play }}">
   <button type="button" aria-label="{{ ui.close }}">×</button>
-  <video controls playsinline preload="none" poster="{{ root }}assets/video/poster.jpg"><source src="{{ root }}assets/video/georgia-720.mp4" type="video/mp4"></video>
+  <video controls playsinline preload="none" poster="{{ root }}assets/video/film-poster.jpg" data-hls="{{ root }}assets/video/film/master.m3u8" data-hlsjs="{{ root }}assets/hls.light.min.js"></video>
 </div>
 {% endblock %}
