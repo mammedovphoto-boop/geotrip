@@ -1914,3 +1914,6 @@ svg.hotted path.hot{stroke:#d02a12!important;stroke-dasharray:1;stroke-dashoffse
 .wz__reset{margin-inline-start:auto;font-size:12px}
 .top__lang a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 .el__tab .el__tx u{color:#716a5f}
+/* 06.12: новое фоновое видео — на телефоне появляется поверх фото, когда пошло */
+.hero video{transition:opacity 1.2s ease}
+@media (max-width:760px){.hero.is-vid video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0}.hero:not(.is-vid) video{opacity:0}}

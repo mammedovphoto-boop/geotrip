@@ -657,8 +657,12 @@ document.documentElement.classList.add('js');
 (function(){
   var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
   /* на телефоне фоновое видео не грузим — там фото-слайды */
-  /* фоновое видео: на телефоне не грузим вовсе (6,7 МБ), там листаются фото; на компьютере подключаем после загрузки страницы */
-  if(!window.matchMedia('(max-width:760px)').matches){$$('video[data-bg]').forEach(function(v){$$('source[data-src]',v).forEach(function(x){x.src=x.dataset.src});v.preload='auto';v.autoplay=true;try{v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}catch(e){}})}
+  /* фоновое видео: на компьютере — 1280p (7 МБ) сразу после загрузки, на телефоне — вертикальное 2,9 МБ чуть позже и не при экономии трафика; до старта видны фото */
+  (function(){var mob=window.matchMedia('(max-width:760px)').matches,save=false;try{save=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
+    var start=function(){$$('video[data-bg]').forEach(function(v){var ok=false;$$('source',v).forEach(function(x){var u=mob?x.dataset.srcM:x.dataset.src;if(u){x.src=u;ok=true}});if(!ok)return;
+      v.addEventListener('playing',function(){var h=v.closest('.hero,.about-hero');if(h)h.classList.add('is-vid')},{once:true});
+      v.preload='auto';v.autoplay=true;try{v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}catch(e){}})};
+    if(mob&&save)return;if(!mob)start();else if(document.readyState==='complete')setTimeout(start,800);else window.addEventListener('load',function(){setTimeout(start,800)})})();
   /* фоновая музыка: включается кнопкой-эквалайзером, выбор запоминается */
   var eq=$('[data-music]');
   if(eq){
