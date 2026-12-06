@@ -72,10 +72,27 @@ def prog_slides(pr, t, lang):
     return [(im, cap.get(im, "")) for im in out[:8]]
 
 def from_price(pr, lang):
+    """Цена «от» с условием: минимальная цена — для какого состава, и сколько выйдет для двоих."""
+    num = lambda v: format(v, ",") if lang == "ar" else format(v, ",").replace(",", " ")
+    g = [v for v in pr["group"].values() if v]
+    cands = [(x, n, st) for st, row in pr["private"].items() for n, x in row.items() if x]
+    if g and (not cands or min(g) <= min(c[0] for c in cands)):
+        return {"ru": "от %s $ / чел. в группе", "en": "from %s $ / person in a group", "ar": "من %s $ للشخص في مجموعة"}[lang] % num(min(g))
+    if not cands:
+        return {"ru": "Цена по запросу", "en": "Price on request", "ar": "السعر عند الطلب"}[lang]
+    v, n, st = min(cands, key=lambda c: (c[0], c[1]))
+    two = pr["private"].get(st, {}).get(2)
+    out = {"ru": "от %s $ / чел. при %d гостях", "en": "from %s $ / person for %d guests", "ar": "من %s $ للشخص لـ %d ضيفًا"}[lang] % (num(v), n)
+    if two and n != 2:
+        out += {"ru": " · вдвоём %s $ / чел.", "en": " · for two %s $ / person", "ar": " · لشخصين %s $ للشخص"}[lang] % num(two)
+    return out
+
+def price_short(pr, lang):
     vals = [v for v in pr["group"].values() if v] + [x for row in pr["private"].values() for x in row.values() if x]
     if not vals:
-        return ""
-    return {"ru": "от %s $ / чел.", "en": "from %s $ / person", "ar": "من %s $ للشخص"}[lang] % (format(min(vals), ",") if lang == "ar" else format(min(vals), ",").replace(",", " "))
+        return {"ru": "цена по запросу", "en": "price on request", "ar": "السعر عند الطلب"}[lang]
+    v = format(min(vals), ",")
+    return {"ru": "от %s $", "en": "from %s $", "ar": "من %s $"}[lang] % (v if lang == "ar" else v.replace(",", " "))
 
 def town_name(n, lang):
     from mapgen import TOWN
@@ -149,7 +166,7 @@ def render(tpl, path, lang, ctx):
                 year=datetime.date.today().year, nav_name=nav_name, tour_opts=tour_opts, tours=TOURS, terrain=TERRAIN,
                 ru_href=link(slug, "ru"), en_href=link(slug, "en"), ar_href=link(slug, "ar"), langs=LANGS,
                 dir="rtl" if lang == "ar" else "ltr", dword=lambda n: dword(n, lang), li=LIDX[lang], canon="" if slug == "index" else slug,
-                from_price=lambda pr: from_price(pr, lang), comma="، " if lang == "ar" else ", ", map_svg=lambda t, only=None, custom=False: sat_map_custom(lang, root) if custom else sat_map(t, lang, only, root),
+                from_price=lambda pr: from_price(pr, lang), price_short=lambda pr: price_short(pr, lang), comma="، " if lang == "ar" else ", ", map_svg=lambda t, only=None, custom=False: sat_map_custom(lang, root) if custom else sat_map(t, lang, only, root),
                 places=PLACES, airports=AIRPORTS, regions=REGIONS[lang], region_txt=REGION_TXT[lang], town_name=lambda n: town_name(n, lang), custom=False)
     if slug == "index":
         back = None

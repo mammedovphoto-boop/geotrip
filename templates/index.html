@@ -8,7 +8,7 @@
 <section class="hero" id="start">
   <img class="hero__poster" src="{{ root }}assets/video/poster.jpg" alt="" fetchpriority="high">
   <div class="hero__slides" aria-hidden="true">{% for im in ['h-kazbegi','h-ushguli','h-vineyard','h-sea','h-mestia','h-stars'] %}<img src="{{ root }}assets/img/{{ im }}.webp" alt=""{% if not loop.first %} loading="lazy"{% endif %}>{% endfor %}</div>
-  <video autoplay muted loop playsinline preload="metadata" poster="{{ root }}assets/video/poster.jpg" aria-hidden="true"><source src="{{ root }}assets/video/georgia-720.mp4" type="video/mp4"></video>
+  <video data-bg muted loop playsinline preload="none" poster="{{ root }}assets/video/poster.jpg" aria-hidden="true"><source data-src="{{ root }}assets/video/georgia-720.mp4" type="video/mp4"></video>
   <div class="wrap">
     <button class="hero__play" data-play aria-label="{{ h.play }}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></button>
     {% if game %}<p class="g-kick">GeoTrip · Georgia Stories</p>
@@ -17,6 +17,7 @@
     <p class="g-start"><a class="btn btn--red" href="#routes">{{ {'ru':'Начать приключение','en':'Start the adventure','ar':'ابدأ المغامرة'}[lang] }}{{ p.arrow() }}</a><a class="btn" href="{{ link('full-immersion') }}">{{ {'ru':'Выбрать миссию','en':'Choose a mission','ar':'اختر مهمة'}[lang] }}</a><a class="btn" href="{{ link('constructor') }}">{{ {'ru':'Создать свой маршрут','en':'Build your own route','ar':'صمّم مسارك'}[lang] }}</a></p>
     {% else %}    <h1><span class="ln"><span>{{ h.h1a }}</span></span><span class="ln"><span>{{ h.h1b }}</span></span></h1>
     <p class="hero__sub">{{ h.sub }}</p>
+    <p class="hero__cta"><a class="btn btn--red" href="{{ link('travel-in-georgia') }}">{{ {'ru':'Выбрать тур','en':'Choose a tour','ar':'اختر رحلة'}[lang] }}{{ p.arrow() }}</a><button type="button" class="hero__film" data-play>{{ {'ru':'Смотреть фильм','en':'Watch the film','ar':'شاهد الفيلم'}[lang] }}</button></p>
     {% endif %}
   </div>
   <a class="scroll-hint" href="#about" aria-label="{{ h.down }}"><svg viewBox="0 0 22 52" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 0v50M3 42l8 8 8-8"/></svg></a>
@@ -89,7 +90,7 @@
             <p>{{ txt }}</p>
             {% if acts %}
             <div class="el__acts">{% for a in acts %}<label><input type="checkbox" value="{{ a }}" data-el-act="{{ k }}"><span>{{ ui['a_' ~ a] }}</span></label>{% endfor %}</div>
-            <a class="btn btn--red" data-el-go href="{{ link('constructor') }}?add={{ acts|join(',') }}">{{ h.el_btn }}{{ p.arrow() }}</a>
+            <a class="btn btn--red" data-el-go data-l1="{{ h.el_btn }} ({n})" data-l0="{{ h.el_btn_all }} ({n})" href="{{ link('constructor') }}?add={{ acts|join(',') }}"><span data-el-lbl>{{ h.el_btn_all }} ({{ acts|length }})</span>{{ p.arrow() }}</a>
             {% else %}
             <div class="el__count" data-el-count="{{ h.el_count }}">{{ h.el_count|replace('{n}', '0') }}</div>
             <a class="btn btn--red" data-el-go data-all href="{{ link('constructor') }}">{{ h.el_soul_btn }}{{ p.arrow() }}</a>

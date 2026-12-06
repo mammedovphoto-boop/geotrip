@@ -35,7 +35,7 @@
   <div class="wrap top__in">
     <div class="top__start">
       <a class="logo" href="{{ link('index') }}" aria-label="GeoTrip">{{ logo|safe }}</a>
-      {% if back %}<a class="back" href="{{ link(back) }}" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>{{ ui.back }}</span></a>{% endif %}
+      {% if back %}<a class="back" href="{{ link(back) }}" data-back aria-label="{{ ui.back }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>{{ ui.back }}</span></a>{% endif %}
     </div>
     <div class="top__side">
       <span class="top__lang">{% for l in langs if l != lang %}<a href="{{ {'ru':ru_href,'en':en_href,'ar':ar_href}[l] }}" lang="{{ l }}">{{ {'ru':'РУС','en':'ENG','ar':'عربي'}[l] }}</a>{% endfor %}</span>

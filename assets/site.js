@@ -141,7 +141,7 @@ document.documentElement.classList.add('js');
   var modal=$('.video-modal');
   if(modal){
     var mv=$('video',modal),closeB=$('button',modal);
-    mv.removeAttribute('controls');mv.muted=false;mv.volume=1;mv.preload='auto';
+    mv.removeAttribute('controls');mv.muted=false;mv.volume=1;mv.preload=window.matchMedia('(max-width:760px)').matches?'none':'metadata'; /* ролик грузится по нажатию, а не сразу */
     var LGv=document.documentElement.lang,tv=function(r,e,a){return LGv==='ru'?r:LGv==='ar'?a:e};
     var bar=document.createElement('div');bar.className='vm__bar';bar.innerHTML='<i></i>';modal.appendChild(bar);
     var snd=document.createElement('button');snd.type='button';snd.className='vm__snd';modal.appendChild(snd);
@@ -149,7 +149,7 @@ document.documentElement.classList.add('js');
     snd.addEventListener('click',function(e){e.stopPropagation();mv.muted=!mv.muted;setS()});
     mv.addEventListener('timeupdate',function(){if(mv.duration)bar.firstChild.style.transform='scaleX('+(mv.currentTime/mv.duration)+')'});
     mv.addEventListener('click',function(){if(mv.paused)mv.play();else mv.pause()});
-    var bgv=$$('video[autoplay]');
+    var bgv=$$('video[data-bg]');
     var openV=function(){modal.classList.add('is-open');document.documentElement.classList.add('vm-lock');bgv.forEach(function(v){v.pause()});
       mv.currentTime=0;mv.muted=false;setS();var pr=mv.play();if(pr&&pr.catch)pr.catch(function(){mv.muted=true;setS();mv.play()});
       requestAnimationFrame(function(){modal.classList.add('is-in')});
@@ -400,21 +400,21 @@ document.documentElement.classList.add('js');
       months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],wd:['ن','ث','ر','خ','ج','س','ح'],
       msg:'مرحبًا! أرغب في حجز رحلة',msgC:'مرحبًا! أرغب في رحلة خاصة وفق مساري الخاص',saved:'حُفِظ طلبك في حسابك.',
       daysHint:'مدة برنامج الرحلة {n}، ويمكنك تقصيرها أو تمديدها.',daysHintC:'كم يومًا تريد أن تقضي في جورجيا؟',remove:'حذف',
-      comma:'، ',arrow:' ← ',q:['«','»'],noD:'لم تُحدَّد بعد',askP:'يُرجى حساب السعر',est:' (تقديري)',ppl:'السعر للشخص',tot:'الإجمالي'}
+      comma:'، ',arrow:' ← ',q:['«','»'],noD:'لم تُحدَّد بعد',askP:'يُرجى حساب السعر',est:' (تقديري)',ppl:'السعر للشخص',tot:'الإجمالي',askDate:'سيؤكد المرشد أقرب موعد',askD:'يُرجى إبلاغي بأقرب موعد انطلاق',help:'ساعدوني في اختيار الغرف',helpS:'سيختارها المدير',helpM:'يُرجى المساعدة في اختيار الغرف',lack:'الأسرّة أقل من عدد المسافرين: أضف غرفة أو اطلب مساعدتنا.',reset:'ابدأ من جديد'}
     :RU?{group:'Групповой тур',priv:'Индивидуальный тур',ask:'Цену рассчитает ведущий экспедиции',pp:'цена за 1 человека',total:'Итого за всех: ',
       approx:'Ориентировочно: маршрут или число дней изменены. Точную цену пришлём в WhatsApp.',days:function(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'день':a>=2&&a<=4&&(b<12||b>14)?'дня':'дней')},
       noDate:'выберите дату',route:'Маршрут',mode:'Формат',dates:'Даты',hotels:'Отели',people:'Человек',price:'Цена',dur:'Дней',
       months:['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],wd:['пн','вт','ср','чт','пт','сб','вс'],
       msg:'Здравствуйте! Хочу забронировать тур',msgC:'Здравствуйте! Хочу индивидуальный тур по своему маршруту',saved:'Заявка сохранена в личном кабинете.',
       daysHint:'В программе тура {n}. Можно сделать короче или длиннее.',daysHintC:'Сколько дней вы хотите провести в Грузии.',remove:'Убрать',
-      comma:', ',arrow:' → ',q:['«','»'],noD:'пока не выбраны',askP:'прошу рассчитать',est:' (ориентировочно)'}
+      comma:', ',arrow:' → ',q:['«','»'],noD:'пока не выбраны',askP:'прошу рассчитать',est:' (ориентировочно)',askDate:'ближайший заезд уточнит ведущий',askD:'прошу сообщить ближайший заезд',help:'Помогите подобрать размещение',helpS:'подберёт менеджер',helpM:'прошу помочь с размещением',lack:'Мест меньше, чем гостей: добавьте номер или попросите нас подобрать размещение.',reset:'Начать заново'}
     :{group:'Group tour',priv:'Private tour',ask:'Price on request',pp:'price per person',total:'Total for your group: ',
       approx:'Estimate: the route or length has changed. We’ll send the exact price on WhatsApp.',days:function(n){return n+' '+(n===1?'day':'days')},
       noDate:'select a date',route:'Route',mode:'Tour type',dates:'Dates',hotels:'Hotels',people:'Travellers',price:'Price',dur:'Days',
       months:['January','February','March','April','May','June','July','August','September','October','November','December'],wd:['Mo','Tu','We','Th','Fr','Sa','Su'],
       msg:'Hello! I would like to book a tour',msgC:'Hello! I would like a private tour on my own route',saved:'Your request has been saved to your account.',
       daysHint:'The tour itinerary has {n}. You can make it shorter or longer.',daysHintC:'How many days you’d like to spend in Georgia.',remove:'Remove',
-      comma:', ',arrow:' → ',q:['“','”'],noD:'not chosen yet',askP:'please send a quote',est:' (estimate)'};
+      comma:', ',arrow:' → ',q:['“','”'],noD:'not chosen yet',askP:'please send a quote',est:' (estimate)',askDate:'next departure to be confirmed',askD:'please tell me the next departure',help:'Help me choose rooms',helpS:'we will suggest',helpM:'please help me choose rooms',lack:'Fewer beds than travellers: add a room or ask us to arrange it.',reset:'Start over'};
   var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   var parse=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
   var add=function(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
@@ -424,7 +424,7 @@ document.documentElement.classList.add('js');
   var base=P.stops.slice(),airports=D.airports;
   var uniq=function(a){var o=[];a.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o};
   var I=JSON.parse((document.getElementById('calc-i18n')||{}).textContent||'{}');
-  var state={rooms:{dbl:1,twn:0,sgl:0},roomsTouched:false,modified:!!D.custom,mode:D.custom?'private':'group',stars:$('[name=stars]:checked').value,n:2,gdate:null,pdate:null,days:P.days,
+  var state={rooms:{dbl:1,twn:0,sgl:0},roomsTouched:false,roomsHelp:false,modified:!!D.custom,mode:D.custom?'private':'group',stars:$('[name=stars]:checked').value,n:2,gdate:null,pdate:null,days:P.days,
     arrive:base[0],depart:base[base.length-1],places:uniq(base).filter(function(x,i,a){return !(airports.indexOf(x)>=0&&(x===base[0]||x===base[base.length-1]))})};
   var range=function(s,len){return fmtD(s)+' — '+fmtD(add(s,(len||P.days)-1),true)};
 
@@ -491,7 +491,9 @@ document.documentElement.classList.add('js');
   }
   /* --- барабан дат групп --- */
   var list=$('.drum__list'),gdates=P.dates.filter(function(d){return d>=today});
-  if(!gdates.length){$('.drum').hidden=true;$('.drum__empty').hidden=false}
+  if(!gdates.length){$('.drum').hidden=true;$('.drum__empty').hidden=false;
+    /* дат групп пока нет — пустой шаг не показываем, подсказку переносим к выбору формата */
+    var dfs=list.closest('fieldset');if(dfs)dfs.classList.add('skip');var hg=$('.calc__hint[data-for=group]');if(hg)hg.textContent+=' '+$('.drum__empty').textContent}
   gdates.forEach(function(d){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.d=d;b.textContent=range(d);b.onclick=function(){state.gdate=d;mark();upd()};li.appendChild(b);list.appendChild(li)});
   function mark(){$$('.drum__list button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.d===state.gdate)})}
   if(gdates.length){state.gdate=gdates[0];mark()}
@@ -519,12 +521,13 @@ document.documentElement.classList.add('js');
     var priv=state.mode==='private',len=priv?state.days:P.days,start=priv?state.pdate:state.gdate,price=priceFor();
     $('.sum__route').textContent=P.name+T.comma+T.days(len);
     $('[data-s=mode]').textContent=priv?T.priv:T.group;
-    $('[data-s=dates]').textContent=start?fmtD(start)+' — '+fmtD(add(start,len-1),true):T.noDate;
+    $('[data-s=dates]').textContent=start?fmtD(start)+' — '+fmtD(add(start,len-1),true):(!priv&&!gdates.length?T.askDate:T.noDate);
     $('[data-s=hotels]').textContent=state.stars+'★';
     $('[data-s=people]').textContent=state.n;
     var R=state.rooms,beds=2*(R.dbl+R.twn)+R.sgl;['dbl','twn','sgl'].forEach(function(k){$('#r-'+k).textContent=R[k]});
     $('[data-s=rooms]').textContent=roomsText()||'—';
-    var rh=$('[data-rooms-hint]');rh.textContent=I.r_ok.replace('{a}',beds).replace('{n}',state.n)+(beds<state.n?' '+I.r_lack:beds>state.n+1?' '+I.r_more:'');rh.classList.toggle('warn',beds<state.n);
+    var rh=$('[data-rooms-hint]');rh.textContent=I.r_ok.replace('{a}',beds).replace('{n}',state.n)+(beds<state.n?' '+I.r_lack:beds>state.n+1?' '+I.r_more:'');rh.classList.toggle('warn',beds<state.n&&!state.roomsHelp);if(hb){hb.hidden=beds>=state.n&&!state.roomsHelp;hb.classList.toggle('is-on',state.roomsHelp)}
+    save();
     var A=actsList(),sa=$('[data-s=acts]'),st=$('[data-s=transport]');if(sa)sa.textContent=A.length?A.join(T.comma):I.none;if(st)st.textContent=transText();
     var stops=$('[data-s=stops]');stops.hidden=!priv;if(priv)stops.textContent=uniqNoBack(ordered()).map(function(n){return TW[n].name}).join(T.arrow);
     $('#b-days').textContent=state.days;
@@ -535,12 +538,30 @@ document.documentElement.classList.add('js');
     else{pp.textContent=T.ask;pp.classList.add('ask');$('.sum__price small').textContent='';$('.sum__total').textContent='';$('.sum__note').textContent=[A.length?I.x_acts:'',R.sgl>0?I.x_sgl:''].filter(Boolean).join(' ')}
     form._s={start:start,price:price,len:len};
   }
-  function roomsText(){var R=state.rooms;return ['dbl','twn','sgl'].filter(function(k){return R[k]>0}).map(function(k){return I[k]+' × '+R[k]}).join(T.comma)}
+  function roomsText(){if(state.roomsHelp)return T.helpS;var R=state.rooms;return ['dbl','twn','sgl'].filter(function(k){return R[k]>0}).map(function(k){return I[k]+' × '+R[k]}).join(T.comma)}
   function actsList(){return $$('[name=acts]:checked').map(function(c){return I[c.value]})}
   function transText(){var r=$('[name=transport]:checked');return r?I[r.value==='jeep'?'tjeep':r.value]:''}
   function autoRooms(){if(state.roomsTouched)return;state.rooms={dbl:Math.floor(state.n/2),twn:0,sgl:state.n%2}}
-  $$('[data-room]').forEach(function(b){b.onclick=function(){var k=b.dataset.room;state.roomsTouched=true;state.rooms[k]=Math.max(0,Math.min(16,state.rooms[k]+ +b.dataset.d));upd()}});
+  $$('[data-room]').forEach(function(b){b.onclick=function(){var k=b.dataset.room;state.roomsTouched=true;state.roomsHelp=false;state.rooms[k]=Math.max(0,Math.min(16,state.rooms[k]+ +b.dataset.d));upd()}});
   try{var addQ=new URLSearchParams(location.search).get('add');if(addQ){addQ.split(',').forEach(function(k){var c=$('#act-'+k);if(c)c.checked=true})}}catch(x){}
+  var hb=document.createElement('button');hb.type='button';hb.className='linkbtn rooms-help';hb.textContent=T.help;
+  (function(){var h=$('[data-rooms-hint]');if(h)h.parentNode.insertBefore(hb,h.nextSibling)})();
+  hb.onclick=function(){state.roomsHelp=!state.roomsHelp;upd()};
+  /* черновик: выбор сохраняется и после обновления страницы, и при смене языка */
+  var KEY='gt_calc_'+(D.custom?'custom':P.slug),restored=false;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),s:{mode:state.mode,stars:state.stars,n:state.n,rooms:state.rooms,roomsTouched:state.roomsTouched,roomsHelp:state.roomsHelp,days:state.days,arrive:state.arrive,depart:state.depart,places:state.places,modified:state.modified,gdate:state.gdate,pdate:state.pdate},
+    acts:$$('[name=acts]:checked').map(function(c){return c.value}),tr:($('[name=transport]:checked')||{}).value||'',wish:($('#c-wish')||{}).value||'',step:+(form.dataset.step||0)}))}catch(e){}}
+  form._save=save;form._resetKey=KEY;
+  function restore(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    if(!o||!o.s||Date.now()-o.t>1209600000)return;var v=o.s;
+    ['mode','stars','n','rooms','roomsTouched','roomsHelp','days','arrive','depart','places','modified','pdate'].forEach(function(k){if(v[k]!==undefined&&v[k]!==null)state[k]=v[k]});
+    if(v.gdate&&gdates.indexOf(v.gdate)>=0){state.gdate=v.gdate;mark()}
+    state.places=(state.places||[]).filter(function(x){return TW[x]});if(!TW[state.arrive])state.arrive=base[0];if(!TW[state.depart])state.depart=base[base.length-1];
+    var r;r=$('#m-'+(state.mode==='private'?'private':'group'));if(r)r.checked=true;r=$('#st-'+state.stars);if(r)r.checked=true;else state.stars=$('[name=stars]:checked').value;r=$('#pp-'+state.n);if(r)r.checked=true;
+    (o.acts||[]).forEach(function(k){var c=$('#act-'+k);if(c)c.checked=true});if(o.tr){r=$('#tr-'+o.tr);if(r)r.checked=true}if(o.wish&&$('#c-wish'))$('#c-wish').value=o.wish;
+    $('#b-arrive').value=state.arrive;$('#b-depart').value=state.depart;
+    if(state.pdate){view=parse(state.pdate);view.setDate(1)}
+    form.dataset.step=o.step||0;restored=true;form.dataset.restored='1'}
   function refresh(){chips();drawMap();cal();upd()}
 
   form.addEventListener('change',function(e){
@@ -557,14 +578,19 @@ document.documentElement.classList.add('js');
   $$('[data-days]').forEach(function(b){b.onclick=function(){state.days=Math.max(2,Math.min(21,state.days+ +b.dataset.days));refresh()}});
   var rs=$('[data-reset]');if(rs)rs.onclick=function(){state.modified=false;state.days=P.days;state.arrive=base[0];state.depart=base[base.length-1];
     state.places=uniq(base).filter(function(x){return !(airports.indexOf(x)>=0&&(x===base[0]||x===base[base.length-1]))});$('#b-arrive').value=state.arrive;$('#b-depart').value=state.depart;refresh()};
-  $('#b-arrive').value=state.arrive;$('#b-depart').value=state.depart;autoRooms();
+  $('#b-arrive').value=state.arrive;$('#b-depart').value=state.depart;autoRooms();restore();
+  try{var addQ2=new URLSearchParams(location.search).get('add');if(addQ2){addQ2.split(',').forEach(function(k){var c=$('#act-'+k);if(c)c.checked=true})}}catch(x){}
+  var wi0=$('#c-wish');if(wi0)wi0.addEventListener('input',function(){save()});
 
   form.addEventListener('submit',function(e){
     e.preventDefault();var s=form._s,priv=state.mode==='private',price=s.price;
+    var R0=state.rooms,beds0=2*(R0.dbl+R0.twn)+R0.sgl;
+    if(beds0<state.n&&!state.roomsHelp){var rf=$('[data-rooms-hint]');rf.textContent=T.lack;rf.classList.add('warn');hb.hidden=false;
+      form.dispatchEvent(new CustomEvent('gt:step',{detail:rf.closest('fieldset')}));return}
     var q=T.q,noD=T.noD,askP=T.askP;
     var lines=[D.custom?T.msgC:T.msg+(P.name?' '+q[0]+P.name+q[1]:''),T.mode+': '+(priv?T.priv:T.group),T.dur+': '+s.len,
-      T.dates+': '+(s.start?fmtD(s.start)+' — '+fmtD(add(s.start,s.len-1),true):noD),T.hotels+': '+state.stars+'★',T.people+': '+state.n];
-    if(roomsText())lines.push(I.rooms+': '+roomsText());
+      T.dates+': '+(s.start?fmtD(s.start)+' — '+fmtD(add(s.start,s.len-1),true):(!priv&&!gdates.length?T.askD:noD)),T.hotels+': '+state.stars+'★',T.people+': '+state.n];
+    if(state.roomsHelp)lines.push(I.rooms+': '+T.helpM);else if(roomsText())lines.push(I.rooms+': '+roomsText());
     if(priv)lines.push(T.route+': '+uniqNoBack(ordered()).map(function(n){return TW[n].name}).join(T.arrow));
     if(transText())lines.push(I.trans+': '+transText());
     if(actsList().length)lines.push(I.acts+': '+actsList().join(T.comma));
@@ -631,7 +657,8 @@ document.documentElement.classList.add('js');
 (function(){
   var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
   /* на телефоне фоновое видео не грузим — там фото-слайды */
-  if(window.matchMedia('(max-width:760px)').matches){var hv=$('.hero > video');if(hv){hv.removeAttribute('autoplay');try{hv.pause()}catch(e){}$$('source',hv).forEach(function(x){x.remove()});hv.removeAttribute('src');try{hv.load()}catch(e){}}}
+  /* фоновое видео: на телефоне не грузим вовсе (6,7 МБ), там листаются фото; на компьютере подключаем после загрузки страницы */
+  if(!window.matchMedia('(max-width:760px)').matches){$$('video[data-bg]').forEach(function(v){$$('source[data-src]',v).forEach(function(x){x.src=x.dataset.src});v.preload='auto';v.autoplay=true;try{v.load();var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}catch(e){}})}
   /* фоновая музыка: включается кнопкой-эквалайзером, выбор запоминается */
   var eq=$('[data-music]');
   if(eq){
@@ -726,6 +753,11 @@ document.documentElement.classList.add('js');
     var last=cur===steps.length-1;bNext.hidden=last;done.hidden=true;bBook.hidden=!last;form.classList.toggle('wiz-last',last);
     window.dispatchEvent(new Event('resize'));
   };
+  if(form.dataset.step)cur=+form.dataset.step||0;
+  var _r=render;render=function(){_r();form.dataset.step=cur;if(form._save)form._save()};
+  form.addEventListener('gt:step',function(e){var i=steps.indexOf(e.detail);if(i>=0){cur=i;render();var y=form.getBoundingClientRect().top+scrollY-110;window.scrollTo({top:y,behavior:'smooth'})}});
+  if(form.dataset.restored){var rb=document.createElement('button');rb.type='button';rb.className='linkbtn wz__reset';rb.textContent={ru:'Начать заново',en:'Start over',ar:'ابدأ من جديد'}[document.documentElement.lang]||'Start over';
+    rb.addEventListener('click',function(){try{localStorage.removeItem(form._resetKey)}catch(e){}location.reload()});$('.wz__top',bar).appendChild(rb)}
   bBack.addEventListener('click',function(){cur--;render()});
   bNext.addEventListener('click',function(){cur++;render();var y=form.getBoundingClientRect().top+scrollY-110;if(Math.abs(scrollY-y)>260&&innerWidth<981)window.scrollTo({top:y,behavior:'smooth'})});
   form.addEventListener('change',function(e){if(e.target.name==='mode'){cur=0;setTimeout(render,40)}else setTimeout(render,40)});
@@ -755,6 +787,7 @@ document.documentElement.classList.add('js');
       else{var pane=a.closest('.el__pane');mine=[].slice.call(pane.querySelectorAll('[data-el-act]')).filter(function(c){return c.checked}).map(function(c){return c.value});
         if(!mine.length)mine=[].slice.call(pane.querySelectorAll('[data-el-act]')).map(function(c){return c.value})}
       a.setAttribute('href',base(a)+(mine.length?'?add='+mine.join(','):''));
+      var lb=a.querySelector('[data-el-lbl]');if(lb&&a.dataset.l1){var any=[].slice.call(a.closest('.el__pane').querySelectorAll('[data-el-act]')).some(function(c){return c.checked});lb.textContent=(any?a.dataset.l1:a.dataset.l0).replace('{n}',mine.length)}
     });
   }
   boxes.forEach(function(c){c.addEventListener('change',sync)});
@@ -764,3 +797,7 @@ document.documentElement.classList.add('js');
 /* 16.11 высота закреплённой цены — чтобы кнопки «Назад / Далее» на телефоне стояли ровно над ней */
 (function(){var pf=document.querySelector('[data-pricefix]');if(!pf||!window.ResizeObserver)return;
   new ResizeObserver(function(){document.documentElement.style.setProperty('--pfh',Math.ceil(pf.getBoundingClientRect().height)+'px')}).observe(pf)})();
+
+/* Форма заявки: для отправки на почту телефон не обязателен — ответ придёт на почту */
+(function(){[].slice.call(document.querySelectorAll('form.form')).forEach(function(f){[].slice.call(f.querySelectorAll('button[type=submit]')).forEach(function(b){
+  b.addEventListener('click',function(){var ph=f.querySelector('[name=phone]');if(ph)ph.required=b.value!=='mail'})})})})();

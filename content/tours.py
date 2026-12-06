@@ -174,48 +174,48 @@ TOURS[0]["ru"].update({"name": "Классик",
     "chips": ["5–14 дней", "Восток · Центр · Запад", "отели 3★–5★"],
     "intro": ["Спокойное путешествие по Грузии: удобный микроавтобус, ведущий экспедиции рядом, лучшие места без спешки.",
               "Выберите направление — Восток, Центр, Запад или всю страну — и уровень отелей. Каждый вечер вы получаете короткий фильм о прожитом дне."],
-    "facts": [("Длительность", "5, 8, 11 или 14 дней"), ("Транспорт", "микроавтобус"), ("Отели", "3★, 4★ или 5★ — на выбор"), ("Группа", "до 12 человек или только ваша компания"), ("Каждый вечер", "фильм дня в WhatsApp")]})
+    "facts": [("Длительность", "5, 8, 11 или 14 дней"), ("Транспорт", "микроавтобус"), ("Отели", "3★, 4★ или 5★ — на выбор"), ("Группа", "до 16 человек или только ваша компания"), ("Каждый вечер", "фильм дня в WhatsApp")]})
 TOURS[0]["en"].update({"name": "Classic",
     "short": "A minibus and your expedition host take you everywhere and show you everything. You only choose the hotels — 3★, 4★ or 5★ — and how many rooms.",
     "chips": ["5–14 days", "East · Centre · West", "3–5★ hotels"],
     "intro": ["An unhurried journey through Georgia: a comfortable minibus, your expedition host beside you, the finest places without the rush.",
               "Choose a direction — East, Centre, West or the whole country — and your hotel level. Every evening you receive a short film of the day you lived."],
-    "facts": [("Duration", "5, 8, 11 or 14 days"), ("Transport", "minibus"), ("Hotels", "3★, 4★ or 5★ — your choice"), ("Group", "up to 12, or just your company"), ("Every evening", "film of the day on WhatsApp")]})
+    "facts": [("Duration", "5, 8, 11 or 14 days"), ("Transport", "minibus"), ("Hotels", "3★, 4★ or 5★ — your choice"), ("Group", "up to 16, or just your company"), ("Every evening", "film of the day on WhatsApp")]})
 TOURS[0]["ar"].update({"name": "الكلاسيكية",
     "short": "حافلة صغيرة ومضيف الرحلة يأخذانك إلى كل مكان ويُريانك كل شيء. أنت تختار الفندق فقط: 3★ أو 4★ أو 5★ — وعدد الغرف.",
     "chips": ["من 5 إلى 14 يومًا", "الشرق · الوسط · الغرب", "فنادق من 3 إلى 5 نجوم"],
     "intro": ["رحلة هادئة عبر جورجيا: حافلة صغيرة مريحة، ومضيف الرحلة إلى جانبك، وأجمل الأماكن دون عجلة.",
               "اختر الاتجاه — الشرق أو الوسط أو الغرب أو البلاد كلها — ومستوى الفنادق. وفي كل مساء يصلك فيلم قصير عن يومك."],
-    "facts": [("المدة", "5 أو 8 أو 11 أو 14 يومًا"), ("المواصلات", "حافلة صغيرة"), ("الفنادق", "3★ أو 4★ أو 5★ حسب اختيارك"), ("المجموعة", "حتى 12 شخصًا أو رفاقك فقط"), ("كل مساء", "فيلم اليوم عبر واتساب")]})
+    "facts": [("المدة", "5 أو 8 أو 11 أو 14 يومًا"), ("المواصلات", "حافلة صغيرة"), ("الفنادق", "3★ أو 4★ أو 5★ حسب اختيارك"), ("المجموعة", "حتى 16 شخصًا أو رفاقك فقط"), ("كل مساء", "فيلم اليوم عبر واتساب")]})
 
 TOURS[1]["ru"].update({"name": "Приключение",
     "short": "Джипы, багги, вертолёт, гидроциклы, яхты, а зимой снегоходы. Лагерь там, где нет отелей, полевая баня и фильм о каждом дне.",
     "chips": ["5–14 дней", "Восток · Центр · Запад", "лагерь и отели 4★–5★"],
     "intro": ["Грузия, до которой не доезжают автобусы: перевалы на багги и джипах, полёт между вершинами, море на яхте и гидроцикле.",
               "Там, где нет отелей, мы ставим лагерь для вашей компании — палатки, полевая баня, свой Starlink. Каждый вечер — смонтированный фильм дня, в конце — премьера фильма о всей экспедиции. Свои пожелания можно добавить к любому маршруту."],
-    "facts": [("Длительность", "5, 10 или 14 дней"), ("Транспорт", "джипы, багги, вертолёт, вода"), ("Ночлег", "отели 4★–5★ и лагерь"), ("Группа", "до 12 человек; лагерь — до 20 для одной компании"), ("Связь", "свой Starlink везде")]})
+    "facts": [("Длительность", "5, 10 или 14 дней"), ("Транспорт", "джипы, багги, вертолёт, вода"), ("Ночлег", "отели 4★–5★ и лагерь"), ("Группа", "до 16 человек; лагерь — до 20 для одной компании"), ("Связь", "свой Starlink везде")]})
 TOURS[1]["en"].update({"name": "Adventure",
     "short": "Jeeps, buggies, a helicopter, jet skis, yachts — and snowmobiles in winter. A camp where there are no hotels, a field banya and a film of every day.",
     "chips": ["5–14 days", "East · Centre · West", "camp and 4–5★ hotels"],
     "intro": ["The Georgia no coach ever reaches: mountain passes by buggy and jeep, a flight between the peaks, the sea by yacht and jet ski.",
               "Where there are no hotels we pitch a camp just for your company — tents, a field banya, our own Starlink. Every evening an edited film of the day, and at the end a premiere of the whole expedition. Add your own wishes to any route."],
-    "facts": [("Duration", "5, 10 or 14 days"), ("Transport", "jeeps, buggies, helicopter, water"), ("Stay", "4–5★ hotels and camp"), ("Group", "up to 12; camp up to 20 for one company"), ("Connection", "our own Starlink everywhere")]})
+    "facts": [("Duration", "5, 10 or 14 days"), ("Transport", "jeeps, buggies, helicopter, water"), ("Stay", "4–5★ hotels and camp"), ("Group", "up to 16; camp up to 20 for one company"), ("Connection", "our own Starlink everywhere")]})
 TOURS[1]["ar"].update({"name": "المغامرة",
     "short": "سيارات جيب وعربات بقي ومروحية ودراجات مائية ويخوت — وعربات ثلج في الشتاء. مخيّم حيث لا فنادق، وحمّام ميداني، وفيلم عن كل يوم.",
     "chips": ["من 5 إلى 14 يومًا", "الشرق · الوسط · الغرب", "مخيّم وفنادق 4–5★"],
     "intro": ["جورجيا التي لا تصلها الحافلات: ممرات جبلية بعربات البقي والجيب، وتحليق بين القمم، والبحر على متن يخت ودراجة مائية.",
               "حيث لا توجد فنادق ننصب مخيّمًا لرفاقك وحدهم — خيام وحمّام ميداني وStarlink خاص بنا. كل مساء فيلم اليوم بعد المونتاج، وفي النهاية عرض أول لفيلم الرحلة كلها. ويمكنك إضافة رغباتك إلى أي مسار."],
-    "facts": [("المدة", "5 أو 10 أو 14 يومًا"), ("المواصلات", "جيب وبقي ومروحية ورحلات مائية"), ("الإقامة", "فنادق 4–5★ ومخيّم"), ("المجموعة", "حتى 12؛ المخيّم حتى 20 لرفقة واحدة"), ("الاتصال", "Starlink خاص بنا في كل مكان")]})
+    "facts": [("المدة", "5 أو 10 أو 14 يومًا"), ("المواصلات", "جيب وبقي ومروحية ورحلات مائية"), ("الإقامة", "فنادق 4–5★ ومخيّم"), ("المجموعة", "حتى 16؛ المخيّم حتى 20 لرفقة واحدة"), ("الاتصال", "Starlink خاص بنا في كل مكان")]})
 
 TOURS_PAGE["ru"].update({"title": "Маршруты по Грузии — Классик, Приключение, Свой маршрут | GeoTrip",
     "desc": "Частные экспедиции по Грузии: Классик на микроавтобусе, Приключение с джипами, багги и вертолётом, или свой маршрут. Фильм о каждом дне.",
     "sub": "Три способа увидеть Грузию. В каждом — ведущий экспедиции рядом и фильм о каждом дне.",
-    "formats": [("Группа", "до 12 человек на фиксированные даты"), ("Только ваша компания", "ваши даты и темп; лагерь до 20 человек"), ("Корпоративно", "выездные экспедиции для команды под ключ")]})
+    "formats": [("Группа", "до 16 человек на фиксированные даты"), ("Только ваша компания", "ваши даты и темп; лагерь до 20 человек"), ("Корпоративно", "выездные экспедиции для команды под ключ")]})
 TOURS_PAGE["en"].update({"title": "Georgia routes — Classic, Adventure, Your own route | GeoTrip",
     "desc": "Private expeditions in Georgia: Classic by minibus, Adventure with jeeps, buggies and a helicopter, or your own route. A film of every day.",
     "sub": "Three ways to see Georgia. In each, your expedition host is beside you and every day becomes a film.",
-    "formats": [("Group", "up to 12 people on set dates"), ("Only your company", "your dates and pace; camp for up to 20"), ("Corporate", "team expeditions, organised end to end")]})
+    "formats": [("Group", "up to 16 people on set dates"), ("Only your company", "your dates and pace; camp for up to 20"), ("Corporate", "team expeditions, organised end to end")]})
 TOURS_PAGE["ar"].update({"title": "مسارات في جورجيا — الكلاسيكية والمغامرة ومسارك الخاص | GeoTrip",
     "desc": "رحلات استكشافية خاصة في جورجيا: الكلاسيكية بحافلة صغيرة، والمغامرة بالجيب والبقي والمروحية، أو مسارك الخاص. فيلم عن كل يوم.",
     "sub": "ثلاث طرق لرؤية جورجيا. في كل منها مضيف الرحلة إلى جانبك وكل يوم يصبح فيلمًا.",
-    "formats": [("مجموعة", "حتى 12 شخصًا في مواعيد محددة"), ("رفاقك فقط", "تواريخك وإيقاعك؛ مخيّم حتى 20 شخصًا"), ("الشركات", "رحلات استكشافية للفرق من البداية إلى النهاية")]})
+    "formats": [("مجموعة", "حتى 16 شخصًا في مواعيد محددة"), ("رفاقك فقط", "تواريخك وإيقاعك؛ مخيّم حتى 20 شخصًا"), ("الشركات", "رحلات استكشافية للفرق من البداية إلى النهاية")]})

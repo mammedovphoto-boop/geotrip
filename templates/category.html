@@ -10,7 +10,7 @@
     <div class="atlas__col">
       
       <ul class="atlas__list">
-        {% for pr in t.programs %}<li data-region="{{ pr.region }}"><a href="{{ link(t.slug ~ '/' ~ pr.slug) }}" data-layer="{{ pr.slug }}"><b>{{ pr.days }}</b><div><small>{{ dword(pr.days) }}</small><span>{{ pr[lang].name }}</span><em class="go">{{ ui.prog_open }} →</em></div></a></li>{% endfor %}
+        {% for pr in t.programs %}<li data-region="{{ pr.region }}"><a href="{{ link(t.slug ~ '/' ~ pr.slug) }}" data-layer="{{ pr.slug }}"><b>{{ pr.days }}</b><div><small>{{ dword(pr.days) }}</small><span>{{ pr[lang].name }}</span><em class="pr">{{ price_short(pr) }}</em><em class="go">{{ ui.prog_open }} →</em></div></a></li>{% endfor %}
       </ul>
       <p class="atlas__tip"><span class="hv">{{ ui.map_lead }}</span><span class="tc">{{ ui.map_lead_t }}</span></p>
     </div>
