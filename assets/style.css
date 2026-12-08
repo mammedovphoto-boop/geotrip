@@ -1930,3 +1930,11 @@ body.menu-open .eq-next{opacity:0;pointer-events:none}
 .el__tags{list-style:none;padding:0}
 .el__tags span{cursor:default}
 .el__tags span::before{width:6px;height:6px;border:0;background:var(--c,#fff)}
+/* 08.12: развёрнутый текст «Кто мы» — на телефоне помещается в один экран */
+@media (max-width:760px){
+  .who-screen{padding-block:88px 64px}
+  .who-screen .who h2{font-size:40px;margin-bottom:6px}
+  .who-screen .who .rule{margin:10px auto 16px}
+  .who-screen .who p{font-size:15px;line-height:1.58}
+  .who-screen .who__lines{margin-top:18px}
+}
