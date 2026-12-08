@@ -352,7 +352,7 @@ document.documentElement.classList.add('js');
     }
     return false;
   }
-  function blocked(){var b=document.body;return b.classList.contains('menu-open')||!!document.querySelector('.lightbox.is-open,.video-modal.is-open')}
+  function blocked(){var b=document.body;return b.classList.contains('menu-open')||b.classList.contains('form-lock')||!!document.querySelector('.lightbox.is-open,.video-modal.is-open')}
   window.addEventListener('wheel',function(e){
     if(e.ctrlKey||blocked()||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     if(scrollableInside(e.target,e.deltaY))return;
@@ -901,4 +901,18 @@ document.documentElement.classList.add('js');
   try{var q=new URLSearchParams(location.search),f=(q.get('f')||'').split(',').filter(function(k){return D.tags[k]});f.forEach(function(k){var g=D.groups[k];(sel[g]=sel[g]||[]).push(k)})}catch(e){}
   apply();if(location.hash==='#video')tab('videos',true);
   try{var pid=pid0;if(pid){var pi=D.items.map(function(x){return x.id}).indexOf(pid);if(pi>-1&&shown.indexOf(pi)>-1)open(pi)}}catch(e){}
+})();
+
+/* 08.12 Контакты на телефоне: форма заявки выезжает панелью снизу */
+(function(){
+  var shade=null;
+  function sheet(f,on){if(!shade){shade=document.createElement('div');shade.className='gx-shade';document.body.appendChild(shade);shade.onclick=function(){document.querySelectorAll('.form.is-open').forEach(function(x){sheet(x,false)})}}
+    /* панель выносится в body, чтобы быть поверх всего (у секции свой слой) */
+    if(on&&f.parentNode!==document.body){f._home=f.parentNode;f._next=f.nextSibling;f.classList.add('contact-sheet');document.body.appendChild(f);f.offsetHeight}
+    f.classList.toggle('is-open',on);shade.classList.toggle('is-on',on);document.body.classList.toggle('form-lock',on);
+    if(!on&&f._home)setTimeout(function(){if(f.classList.contains('is-open'))return;f.classList.remove('contact-sheet');f._home.insertBefore(f,f._next);f._home=null},460);
+    if(on){var i=f.querySelector('input');if(i)setTimeout(function(){i.focus({preventScroll:true})},450)}}
+  document.querySelectorAll('[data-form-open]').forEach(function(b){var f=b.closest('.contact').querySelector('.form');if(!f)return;
+    b.onclick=function(){sheet(f,true)};var x=f.querySelector('[data-form-close]');if(x)x.onclick=function(){sheet(f,false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.form.is-open').forEach(function(f){sheet(f,false)})});
 })();

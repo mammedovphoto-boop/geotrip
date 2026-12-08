@@ -2090,3 +2090,37 @@ body.gx-lock{overflow:hidden}
   .contact .socials{display:none}
   .contact .form textarea{min-height:40px;height:40px}
 }
+/* 08.12 Контакты на телефоне: сразу WhatsApp и звонок, форма — выезжающей панелью */
+.contact__mob,.form__x{display:none}
+.form__top{display:flex;justify-content:center;align-items:center}
+@media (max-width:760px){
+  .contact__list li:first-child>div{display:grid}
+  .contact__list .contact__acts{display:none}
+  .contact__list li:not(:last-child) small{display:none}
+  .contact__mob{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .contact__mob .btn{justify-content:center;padding:15px 10px;font-size:13px}
+  .contact__mob .btn--wa{grid-column:1/-1;padding:17px 12px;font-size:14px}
+  .contact__mob .btn svg{width:18px;height:18px}
+  .contact .socials{margin-top:18px;display:flex}
+  .contact .form,.form.contact-sheet{position:fixed;inset:auto 0 0 0;z-index:290;max-height:92svh;overflow:auto;background:#121212;border-top:1px solid #333;
+    padding:12px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));gap:14px;
+    transform:translateY(105%);visibility:hidden;transition:transform .45s var(--ease-out),visibility 0s .45s;box-shadow:0 -24px 60px rgba(0,0,0,.7)}
+  .form.contact-sheet.is-open,.contact .form.is-open{transform:none;visibility:visible;transition:transform .45s var(--ease-out)}
+  .contact .form .form__frame,.contact-sheet .form__frame{display:none}
+  .form__top{justify-content:space-between;position:sticky;top:-12px;background:#121212;padding:8px 0 4px;z-index:1}
+  .contact .form h3,.contact-sheet h3{font-size:22px;text-align:start;margin:0}
+  .form__x{display:block;background:none;border:0;color:#fff;font:300 34px/1 var(--sans);width:42px;height:42px;cursor:pointer}
+  .contact .form .row,.contact-sheet .row{grid-template-columns:1fr!important;gap:14px}
+  .contact .form .field,.contact-sheet .field{font-size:12px}
+  .contact-sheet input,.contact-sheet select,.contact .form input,.contact .form select{padding-block:10px;font-size:16px}
+  .contact-sheet textarea,.contact .form textarea{min-height:90px;height:90px;font-size:16px}
+  .contact-sheet>small,.contact .form>small{display:block;text-align:start}
+  .contact-sheet .form__actions,.contact .form__actions{display:grid;grid-template-columns:1fr;justify-items:center;gap:10px}
+  .contact-sheet .form__actions .btn--wa,.contact .form__actions .btn--wa{padding:16px;width:100%;justify-content:center}
+  .contact .lead{display:block}
+}
+@media (max-width:760px) and (max-height:700px){.contact .socials{display:flex}.contact .lead{font-size:13px}}
+body.form-lock{overflow:hidden}
+
+.gx-shade{z-index:280}
+@media (max-width:760px){section.night:has(>.contact){align-items:flex-start;padding-block:clamp(96px,17svh,160px) 40px}}

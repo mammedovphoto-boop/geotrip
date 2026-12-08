@@ -27,13 +27,18 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b><a href="tel:{{ c.phone_raw }}"><bdi dir="ltr">{{ c.phone }}</bdi></a></b><small>{{ CT.both }}</small>
           <span class="contact__acts"><a href="tel:{{ c.phone_raw }}">{{ CT.call }}</a><a class="is-wa" href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener">{{ icons.wa|safe }}WhatsApp</a></span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><div><b><a href="mailto:{{ c.email }}">{{ c.email }}</a></b><small>{{ CT.mailnote }}</small></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>{{ c.address[lang] }}</b><small><a href="https://www.google.com/maps/search/?api=1&amp;query=Tiripebi+St+1%2F6%2C+Tbilisi" target="_blank" rel="noopener">{{ CT.map }} →</a></small></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>{{ c.address[lang] }}</b><small><a href="https://www.google.com/maps/search/?api=1&amp;query=Tiripebi+St+1%2F6%2C+Tbilisi" target="_blank" rel="noopener">{{ CT.map }} {{ "←" if lang == "ar" else "→" }}</a></small></div></li>
       </ul>
+      <div class="contact__mob">
+        <a class="btn btn--wa" href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener">{{ icons.wa|safe }}{{ {'ru':'Написать в WhatsApp','en':'Message us on WhatsApp','ar':'راسلنا عبر واتساب'}[lang] }}</a>
+        <a class="btn" href="tel:{{ c.phone_raw }}">{{ CT.call }}</a>
+        <button type="button" class="btn" data-form-open>{{ {'ru':'Оставить заявку','en':'Send a request','ar':'أرسل طلبًا'}[lang] }}</button>
+      </div>
       <div class="socials">{% for k, url in c.socials.items() %}<a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ k }}">{{ icons[k]|safe }}</a>{% endfor %}</div>
     </div>
     <form class="form" data-wa="{{ c.wa }}" data-mail="{{ c.email }}" data-title="{{ ui.req_title }}">
       <svg class="form__frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="14,2 90,0 100,34 97,94 34,100 2,86 0,22"/></svg>
-      <h3>{{ ui.write_us }}</h3>
+      <div class="form__top"><h3>{{ ui.write_us }}</h3><button type="button" class="form__x" data-form-close aria-label="{{ ui.close }}">×</button></div>
       <div class="row">
         <label class="field">{{ ui.f_name }}<input id="f-name-{{ id }}" name="name" data-label="{{ ui.f_name }}" required autocomplete="name"></label>
         <label class="field">{{ ui.f_phone }}<input id="f-phone-{{ id }}" name="phone" data-label="{{ ui.f_phone }}" type="tel" required autocomplete="tel"></label>
