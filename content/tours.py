@@ -216,13 +216,13 @@ TOURS[1]["ar"].update({"name": "المغامرة",
 
 TOURS_PAGE["ru"].update({"title": "Маршруты по Грузии — Классик, Приключение, Свой маршрут | GeoTrip",
     "desc": "Частные экспедиции по Грузии: Классик на микроавтобусе, Приключение с джипами, багги и вертолётом, или свой маршрут. Фильм о каждом дне.",
-    "sub": "Три способа увидеть Грузию. В каждом — ведущий экспедиции рядом и фильм о каждом дне.",
+    "sub": "Выберите, как увидеть Грузию. В любом формате — ведущий экспедиции рядом и фильм о каждом дне.",
     "formats": [("Группа", "до 16 человек на фиксированные даты"), ("Только ваша компания", "ваши даты и темп; лагерь до 20 человек"), ("Корпоративно", "выездные экспедиции для команды под ключ")]})
 TOURS_PAGE["en"].update({"title": "Georgia routes — Classic, Adventure, Your own route | GeoTrip",
     "desc": "Private expeditions in Georgia: Classic by minibus, Adventure with jeeps, buggies and a helicopter, or your own route. A film of every day.",
-    "sub": "Three ways to see Georgia. In each, your expedition host is beside you and every day becomes a film.",
+    "sub": "Choose how you want to see Georgia. Whichever you pick, your expedition host is beside you and every day becomes a film.",
     "formats": [("Group", "up to 16 people on set dates"), ("Only your company", "your dates and pace; camp for up to 20"), ("Corporate", "team expeditions, organised end to end")]})
 TOURS_PAGE["ar"].update({"title": "مسارات في جورجيا — الكلاسيكية والمغامرة ومسارك الخاص | GeoTrip",
     "desc": "رحلات استكشافية خاصة في جورجيا: الكلاسيكية بحافلة صغيرة، والمغامرة بالجيب والبقي والمروحية، أو مسارك الخاص. فيلم عن كل يوم.",
-    "sub": "ثلاث طرق لرؤية جورجيا. في كل منها مضيف الرحلة إلى جانبك وكل يوم يصبح فيلمًا.",
+    "sub": "اختر الطريقة التي تريد أن ترى بها جورجيا. أيًّا كان اختيارك، فمضيف الرحلة إلى جانبك وكل يوم يصبح فيلمًا.",
     "formats": [("مجموعة", "حتى 16 شخصًا في مواعيد محددة"), ("رفاقك فقط", "تواريخك وإيقاعك؛ مخيّم حتى 20 شخصًا"), ("الشركات", "رحلات استكشافية للفرق من البداية إلى النهاية")]})
