@@ -84,6 +84,16 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
 .msg{padding:12px 14px;border-left:3px solid var(--warn);background:var(--panel-2);color:var(--ink);font-size:14px}
 .msg.ok{border-color:var(--ok)}
 .msg code{background:#000;padding:1px 5px}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:6px 12px;align-items:center}
+.inp label{font-size:14px;font-weight:600}.inp label small{display:block;font-weight:400;color:var(--ash);font-size:12px}
+.inp input{padding:8px 10px;text-align:end;font-variant-numeric:tabular-nums}
+.inp input.chg,.htbl input.chg{border-color:var(--warn)}
+details.more{border-top:1px solid var(--line);padding-top:12px}
+details.more summary{cursor:pointer;font-weight:600;font-size:14px}
+.htbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.htbl th{color:var(--ash);font-weight:600;text-align:end;padding:4px}.htbl th:first-child,.htbl td:first-child{text-align:start}
+.htbl td{padding:3px 4px}.htbl input{padding:6px 6px;text-align:end;font-size:14px;width:100%;min-width:56px}
+.linkbtn{background:none;border:0;color:var(--mist);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:0;justify-self:start}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -116,11 +126,21 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
         </section>
         <section class="box">
           <p class="kick">Себестоимость</p>
-          <p class="hint">Поправка ко всем турам сразу, если цены у партнёров изменились. Например, транспорт по партнёрским ставкам (Sprinter 180 ₾ вместо 450 ₾) — примерно −45%.</p>
+          <p class="hint">Быстрая поправка ко всем турам сразу, в процентах. Точнее — поменять сами цены в блоке «Вводные цены» ниже.</p>
           <div class="sl"><div class="sl__h"><span>Отели</span><output id="o-hotel"></output></div><input type="range" id="adj-hotel" min="-50" max="50" step="1"></div>
           <div class="sl"><div class="sl__h"><span>Транспорт и топливо</span><output id="o-transport"></output></div><input type="range" id="adj-transport" min="-60" max="50" step="1"></div>
           <div class="sl"><div class="sl__h"><span>Гид и суточные команды</span><output id="o-team"></output></div><input type="range" id="adj-team" min="-50" max="50" step="1"></div>
           <div class="sl"><div class="sl__h"><span>Билеты, страховка, мелочи</span><output id="o-other"></output></div><input type="range" id="adj-other" min="-50" max="50" step="1"></div>
+        </section>
+        <section class="box">
+          <p class="kick">Вводные цены, ₾</p>
+          <p class="hint">Цены партнёров и рынка, от которых считается себестоимость туров «Классик». Поменяли цифру — все туры пересчитываются. Жёлтая рамка — значение отличается от исходного.</p>
+          <div class="inp" id="inp"></div>
+          <details class="more"><summary>Отели по регионам (номер на двоих за ночь)</summary><div class="scroll"><table class="htbl" id="htbl"></table></div>
+            <p class="hint">Пустая ячейка 5★ — в регионе нет 5★, берётся цена 4★.</p></details>
+          <details class="more"><summary>Входные билеты и экскурсии на 1 гостя, за тур</summary><div class="inp" id="tick" style="margin-top:10px"></div></details>
+          <button type="button" class="linkbtn" id="inp-reset">Вернуть исходные вводные цены</button>
+          <p class="hint">«Приключение» пока считается от прежних цен: на него действуют только наценка и поправки.</p>
         </section>
         <section class="box">
           <p class="kick">Правила</p>
@@ -186,7 +206,7 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
       if(j._s===403)return fail('Ключ не подошёл.');
       if(j._s===500&&j.error==='no_database')return fail('База на Cloudflare ещё не подключена. Cloudflare → Workers &amp; Pages → D1 → создайте базу <code>geotrip</code>, затем в проекте Pages: Settings → Bindings → D1, имя <code>DB</code>; и Settings → Variables → <code>ADMIN_KEY</code>.');
       if(!j.costs)return fail('Сервер не ответил. Эта страница работает на опубликованном сайте (geotrip.pages.dev/office/prices.html).');
-      store.set(KEY);C=j.costs;S=GTPricing.settings(j.settings);saved=JSON.stringify(S);
+      store.set(KEY);C=j.costs;S=GTPricing.settings(j.settings);S.inputs=GTPricing.inputsOf(C,S);saved=JSON.stringify(S);
       $('login').hidden=true;$('app').hidden=false;build();fill();calc();
       $('state').textContent=j.updated_at?'Опубликовано '+new Date(j.updated_at).toLocaleString('ru-RU'):'На сайте рекомендованные цены.';
     }).catch(function(){fail('Нет связи с сервером. Эта страница работает на опубликованном сайте.')});
@@ -205,7 +225,7 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
     opt($('q-n'),NS,2);opt($('a-n'),NS,2);
     var gn=[];for(var g=4;g<=16;g++)gn.push([g,g+' гостей']);opt($('groupN'),gn,S.groupN);
     opt($('sgl'),[[0,'0%'],[25,'25%'],[50,'50%'],[75,'75%'],[100,'100%']],S.sgl);
-    stars();
+    stars();buildInputs();
     document.querySelectorAll('[data-own]').forEach(function(c){c.onchange=function(){var s=c.dataset.own;if(c.checked)S.markup[s]=S.markup.all;else delete S.markup[s];fill();calc()}});
     document.querySelectorAll('[data-m]').forEach(function(r){r.oninput=function(){S.markup[r.dataset.m]=+r.value;fill();calc()}});
     $('all').oninput=function(){S.markup.all=+this.value;fill();calc()};
@@ -217,6 +237,28 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
     $('q-tour').onchange=function(){stars();calc()};
     ['q-st','q-n','a-n','a-st'].forEach(function(id){$(id).onchange=calc});
   }
+  var FIELDS=[['fuel','Дизель','₾ за литр',0.01],['spr','Sprinter с водителем','₾ в день (7–16 гостей)',10],['vito','Минивэн с водителем','₾ в день (1–6 гостей)',10],
+    ['guide','Гид','₾ в день, до 10 гостей',5],['guide11','Гид','₾ в день, 11+ гостей',5],['pd','Суточные водителя и гида','₾ в день на человека',5],['jeep','Местные джипы и трансферы в горах','% от исходной цены',5]];
+  var D0=null;
+  function buildInputs(){D0=GTPricing.inputsOf(C,{});
+    $('inp').innerHTML=FIELDS.map(function(f){return '<label for="in-'+f[0]+'">'+f[1]+'<small>'+f[2]+' · было '+D0[f[0]]+'</small></label><input type="number" inputmode="decimal" step="'+f[3]+'" min="0" id="in-'+f[0]+'" data-in="'+f[0]+'">'}).join('');
+    var h='<tr><th>Регион</th><th>3★</th><th>4★</th><th>5★</th></tr>';
+    Object.keys(D0.hotels).forEach(function(r){h+='<tr><td>'+(C.regions[r]||r)+'</td>'+[0,1,2].map(function(i){return '<td><input type="number" inputmode="numeric" step="5" min="0" data-h="'+r+'" data-i="'+i+'" aria-label="'+(C.regions[r]||r)+' '+(i+3)+'★"></td>'}).join('')+'</tr>'});
+    $('htbl').innerHTML=h;
+    $('tick').innerHTML=Object.keys(D0.tickets).map(function(t){return '<label for="tk-'+t+'">'+NAMES[t]+'<small>было '+D0.tickets[t]+'</small></label><input type="number" inputmode="decimal" step="5" min="0" id="tk-'+t+'" data-tk="'+t+'">'}).join('');
+    document.querySelectorAll('[data-in]').forEach(function(e){e.oninput=function(){if(e.value!=='')S.inputs[e.dataset.in]=+e.value;mark();calc()}});
+    document.querySelectorAll('[data-h]').forEach(function(e){e.oninput=function(){var r=e.dataset.h,i=+e.dataset.i;S.inputs.hotels[r][i]=e.value===''?(i===2?null:D0.hotels[r][i]):+e.value;mark();calc()}});
+    document.querySelectorAll('[data-tk]').forEach(function(e){e.oninput=function(){if(e.value!=='')S.inputs.tickets[e.dataset.tk]=+e.value;mark();calc()}});
+    $('inp-reset').onclick=function(){S.inputs=GTPricing.inputsOf(C,{});fillInputs();calc()};
+  }
+  function fillInputs(){if(!D0)return;var I=S.inputs;
+    document.querySelectorAll('[data-in]').forEach(function(e){e.value=I[e.dataset.in]});
+    document.querySelectorAll('[data-h]').forEach(function(e){var v=I.hotels[e.dataset.h][+e.dataset.i];e.value=v==null?'':v});
+    document.querySelectorAll('[data-tk]').forEach(function(e){e.value=I.tickets[e.dataset.tk]});mark()}
+  function mark(){var I=S.inputs;
+    document.querySelectorAll('[data-in]').forEach(function(e){e.classList.toggle('chg',I[e.dataset.in]!==D0[e.dataset.in])});
+    document.querySelectorAll('[data-h]').forEach(function(e){var r=e.dataset.h,i=+e.dataset.i;e.classList.toggle('chg',I.hotels[r][i]!==D0.hotels[r][i])});
+    document.querySelectorAll('[data-tk]').forEach(function(e){e.classList.toggle('chg',I.tickets[e.dataset.tk]!==D0.tickets[e.dataset.tk])})}
   function stars(){var t=C.tours[$('q-tour').value],cur=$('q-st').value||'4';var ks=Object.keys(t.cost);opt($('q-st'),ks.map(function(k){return [k,k+'★']}),ks.indexOf(cur)>=0?cur:ks[0])}
   function pct(v){return (v>0?'+':v<0?'−':'')+Math.abs(v)+'%'}
   function fill(){
@@ -224,7 +266,7 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
     document.querySelectorAll('[data-m]').forEach(function(r){var s=r.dataset.m,own=typeof S.markup[s]==='number';r.disabled=!own;r.value=own?S.markup[s]:S.markup.all;
       document.querySelector('[data-own="'+s+'"]').checked=own;document.querySelector('[data-o="'+s+'"]').textContent=(own?S.markup[s]:S.markup.all)+'%'});
     ['hotel','transport','team','other'].forEach(function(k){$('adj-'+k).value=S.adj[k];var o=$('o-'+k);o.textContent=pct(S.adj[k]);o.className=S.adj[k]<0?'neg':S.adj[k]>0?'pos':''});
-    $('rate').value=S.rate;$('vat').value=S.vat;
+    $('rate').value=S.rate;$('vat').value=S.vat;fillInputs();
   }
   function calc(){
     var slug=$('q-tour').value,st=$('q-st').value,N=+$('q-n').value,q=GTPricing.quote(C,S,slug,st,N);
@@ -244,10 +286,10 @@ input:focus,select:focus{outline:none;border-color:var(--red-hi)}
     $('a-tbl').innerHTML=a;
     var dirty=JSON.stringify(S)!==saved;$('save').disabled=!dirty;if(dirty)$('state').textContent='Есть неопубликованные изменения.';
   }
-  $('reset').onclick=function(){S=GTPricing.settings({});fill();calc()};
+  $('reset').onclick=function(){S=GTPricing.settings({});S.inputs=GTPricing.inputsOf(C,{});fill();calc()};
   $('save').onclick=function(){var b=this;b.disabled=true;api('POST',{settings:S}).then(function(j){
     if(!j.ok){$('state').textContent='Не сохранилось ('+(j.error||j._s)+').';b.disabled=false;return}
-    S=GTPricing.settings(j.settings);saved=JSON.stringify(S);fill();calc();$('state').textContent='Опубликовано '+new Date(j.updated_at).toLocaleString('ru-RU')+'. Сайт покажет новые цены в течение минуты.'})};
+    S=GTPricing.settings(j.settings);S.inputs=GTPricing.inputsOf(C,S);saved=JSON.stringify(S);fill();calc();$('state').textContent='Опубликовано '+new Date(j.updated_at).toLocaleString('ru-RU')+'. Сайт покажет новые цены в течение минуты.'})};
 })();
 </script>
 </body>

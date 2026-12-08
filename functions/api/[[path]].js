@@ -100,6 +100,7 @@ export async function onRequest({ request, env, params }) {
     if (path === "admin/pricing" && method === "POST") {
       await loadPricing(env);
       const s = GTPricing.settings(body.settings || {});
+      s.inputs = GTPricing.inputsOf(COSTS, s);   // вводные цены — только проверенные числа
       const now = new Date().toISOString();
       await env.DB.prepare("INSERT INTO pricing (id, settings, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET settings = excluded.settings, updated_at = excluded.updated_at")
         .bind(JSON.stringify(s), now).run();
