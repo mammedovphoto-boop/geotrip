@@ -17,7 +17,6 @@
     <p class="g-start"><a class="btn btn--red" href="#routes">{{ {'ru':'Начать приключение','en':'Start the adventure','ar':'ابدأ المغامرة'}[lang] }}{{ p.arrow() }}</a><a class="btn" href="{{ link('full-immersion') }}">{{ {'ru':'Выбрать миссию','en':'Choose a mission','ar':'اختر مهمة'}[lang] }}</a><a class="btn" href="{{ link('constructor') }}">{{ {'ru':'Создать свой маршрут','en':'Build your own route','ar':'صمّم مسارك'}[lang] }}</a></p>
     {% else %}    <h1><span class="ln"><span>{{ h.h1a }}</span></span><span class="ln"><span>{{ h.h1b }}</span></span></h1>
     <p class="hero__sub">{{ h.sub }}</p>
-    <p class="hero__cta"><a class="btn btn--red" href="{{ link('travel-in-georgia') }}">{{ {'ru':'Выбрать тур','en':'Choose a tour','ar':'اختر رحلة'}[lang] }}{{ p.arrow() }}</a><button type="button" class="hero__film" data-play>{{ {'ru':'Смотреть фильм','en':'Watch the film','ar':'شاهد الفيلم'}[lang] }}</button></p>
     {% endif %}
   </div>
   <a class="scroll-hint" href="#about" aria-label="{{ h.down }}"><svg viewBox="0 0 22 52" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 0v50M3 42l8 8 8-8"/></svg></a>
