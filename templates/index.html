@@ -88,18 +88,14 @@
             <b>{{ n }}</b>
             <p>{{ txt }}</p>
             {% if acts %}
-            <div class="el__acts">{% for a in acts %}<label><input type="checkbox" value="{{ a }}" data-el-act="{{ k }}"><span>{{ ui['a_' ~ a] }}</span></label>{% endfor %}</div>
-            <a class="btn btn--red" data-el-go data-l1="{{ h.el_btn }} ({n})" data-l0="{{ h.el_btn_all }} ({n})" href="{{ link('constructor') }}?add={{ acts|join(',') }}"><span data-el-lbl>{{ h.el_btn_all }} ({{ acts|length }})</span>{{ p.arrow() }}</a>
-            {% else %}
-            <div class="el__count" data-el-count="{{ h.el_count }}">{{ h.el_count|replace('{n}', '0') }}</div>
-            <a class="btn btn--red" data-el-go data-all href="{{ link('constructor') }}">{{ h.el_soul_btn }}{{ p.arrow() }}</a>
+            <ul class="el__acts el__tags">{% for a in acts %}<li><span>{{ ui['a_' ~ a] }}</span></li>{% endfor %}</ul>
             {% endif %}
           </figcaption>
         </figure>
         {% endfor %}
       </div>
     </div>
-    <p class="tr__note">{{ h.el_pick }} {{ h.el_note }}</p>
+    <p class="tr__note">{{ h.el_note }}</p>
   </div>
 </section>
 

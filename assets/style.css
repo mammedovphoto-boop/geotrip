@@ -1926,3 +1926,7 @@ body.menu-open .eq-next{opacity:0;pointer-events:none}
   .eq-next{left:auto;right:calc(max(23px,env(safe-area-inset-right,0px)) + 50px);bottom:calc(max(28px,env(safe-area-inset-bottom,0px)) + 72px)}
   [dir=rtl] .eq-next{right:auto;left:calc(max(23px,env(safe-area-inset-left,0px)) + 50px)}
 }
+/* 08.12: «Стихии» — только информация, без выбора: активности как метки */
+.el__tags{list-style:none;padding:0}
+.el__tags span{cursor:default}
+.el__tags span::before{width:6px;height:6px;border:0;background:var(--c,#fff)}
