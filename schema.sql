@@ -28,3 +28,9 @@ CREATE TABLE IF NOT EXISTS bookings (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS bookings_user ON bookings(user_id);
+-- Настройки цен из админки office/prices.html (наценка, курс, поправки). Создаётся и сама при первом обращении.
+CREATE TABLE IF NOT EXISTS pricing (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  settings TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);

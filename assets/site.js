@@ -410,21 +410,21 @@ document.documentElement.classList.add('js');
       months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],wd:['ن','ث','ر','خ','ج','س','ح'],
       msg:'مرحبًا! أرغب في حجز رحلة',msgC:'مرحبًا! أرغب في رحلة خاصة وفق مساري الخاص',saved:'حُفِظ طلبك في حسابك.',
       daysHint:'مدة برنامج الرحلة {n}، ويمكنك تقصيرها أو تمديدها.',daysHintC:'كم يومًا تريد أن تقضي في جورجيا؟',remove:'حذف',
-      comma:'، ',arrow:' ← ',q:['«','»'],noD:'لم تُحدَّد بعد',askP:'يُرجى حساب السعر',est:' (تقديري)',ppl:'السعر للشخص',tot:'الإجمالي',askDate:'سيؤكد المرشد أقرب موعد',askD:'يُرجى إبلاغي بأقرب موعد انطلاق',help:'ساعدوني في اختيار الغرف',helpS:'سيختارها المدير',helpM:'يُرجى المساعدة في اختيار الغرف',lack:'الأسرّة أقل من عدد المسافرين: أضف غرفة أو اطلب مساعدتنا.',reset:'ابدأ من جديد'}
+      comma:'، ',arrow:' ← ',q:['«','»'],noD:'لم تُحدَّد بعد',askP:'يُرجى حساب السعر',est:' (تقديري)',ppl:'السعر للشخص',tot:'الإجمالي',askDate:'سيؤكد المرشد أقرب موعد',askD:'يُرجى إبلاغي بأقرب موعد انطلاق',help:'ساعدوني في اختيار الغرف',helpS:'سيختارها المدير',helpM:'يُرجى المساعدة في اختيار الغرف',lack:'الأسرّة أقل من عدد المسافرين: أضف غرفة أو اطلب مساعدتنا.',reset:'ابدأ من جديد',sglx:'يشمل الإجمالي رسوم الغرف المفردة: {x} $.',sglm:'رسوم الغرف المفردة'}
     :RU?{group:'Групповой тур',priv:'Индивидуальный тур',ask:'Цену рассчитает ведущий экспедиции',pp:'цена за 1 человека',total:'Итого за всех: ',
       approx:'Ориентировочно: маршрут или число дней изменены. Точную цену пришлём в WhatsApp.',days:function(n){var a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'день':a>=2&&a<=4&&(b<12||b>14)?'дня':'дней')},
       noDate:'выберите дату',route:'Маршрут',mode:'Формат',dates:'Даты',hotels:'Отели',people:'Человек',price:'Цена',dur:'Дней',
       months:['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],wd:['пн','вт','ср','чт','пт','сб','вс'],
       msg:'Здравствуйте! Хочу забронировать тур',msgC:'Здравствуйте! Хочу индивидуальный тур по своему маршруту',saved:'Заявка сохранена в личном кабинете.',
       daysHint:'В программе тура {n}. Можно сделать короче или длиннее.',daysHintC:'Сколько дней вы хотите провести в Грузии.',remove:'Убрать',
-      comma:', ',arrow:' → ',q:['«','»'],noD:'пока не выбраны',askP:'прошу рассчитать',est:' (ориентировочно)',askDate:'ближайший заезд уточнит ведущий',askD:'прошу сообщить ближайший заезд',help:'Помогите подобрать размещение',helpS:'подберёт менеджер',helpM:'прошу помочь с размещением',lack:'Мест меньше, чем гостей: добавьте номер или попросите нас подобрать размещение.',reset:'Начать заново'}
+      comma:', ',arrow:' → ',q:['«','»'],noD:'пока не выбраны',askP:'прошу рассчитать',est:' (ориентировочно)',askDate:'ближайший заезд уточнит ведущий',askD:'прошу сообщить ближайший заезд',help:'Помогите подобрать размещение',helpS:'подберёт менеджер',helpM:'прошу помочь с размещением',lack:'Мест меньше, чем гостей: добавьте номер или попросите нас подобрать размещение.',reset:'Начать заново',sglx:'В итог входит доплата за одноместное размещение: {x} $.',sglm:'Доплата за сингл'}
     :{group:'Group tour',priv:'Private tour',ask:'Price on request',pp:'price per person',total:'Total for your group: ',
       approx:'Estimate: the route or length has changed. We’ll send the exact price on WhatsApp.',days:function(n){return n+' '+(n===1?'day':'days')},
       noDate:'select a date',route:'Route',mode:'Tour type',dates:'Dates',hotels:'Hotels',people:'Travellers',price:'Price',dur:'Days',
       months:['January','February','March','April','May','June','July','August','September','October','November','December'],wd:['Mo','Tu','We','Th','Fr','Sa','Su'],
       msg:'Hello! I would like to book a tour',msgC:'Hello! I would like a private tour on my own route',saved:'Your request has been saved to your account.',
       daysHint:'The tour itinerary has {n}. You can make it shorter or longer.',daysHintC:'How many days you’d like to spend in Georgia.',remove:'Remove',
-      comma:', ',arrow:' → ',q:['“','”'],noD:'not chosen yet',askP:'please send a quote',est:' (estimate)',askDate:'next departure to be confirmed',askD:'please tell me the next departure',help:'Help me choose rooms',helpS:'we will suggest',helpM:'please help me choose rooms',lack:'Fewer beds than travellers: add a room or ask us to arrange it.',reset:'Start over'};
+      comma:', ',arrow:' → ',q:['“','”'],noD:'not chosen yet',askP:'please send a quote',est:' (estimate)',askDate:'next departure to be confirmed',askD:'please tell me the next departure',help:'Help me choose rooms',helpS:'we will suggest',helpM:'please help me choose rooms',lack:'Fewer beds than travellers: add a room or ask us to arrange it.',reset:'Start over',sglx:'The total includes the single room supplement: {x} $.',sglm:'Single supplement'};
   var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   var parse=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
   var add=function(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
@@ -542,11 +542,11 @@ document.documentElement.classList.add('js');
     var stops=$('[data-s=stops]');stops.hidden=!priv;if(priv)stops.textContent=uniqNoBack(ordered()).map(function(n){return TW[n].name}).join(T.arrow);
     $('#b-days').textContent=state.days;
     $('[data-days-hint]').textContent=D.custom?T.daysHintC:T.daysHint.replace('{n}',T.days(P.days));
-    var pp=$('.sum__pp');
-    if(price){pp.textContent=fmt(price)+' $';pp.classList.remove('ask');$('.sum__price small').textContent=T.pp;$('.sum__total').textContent=T.total+fmt(price*state.n)+' $';
-      $('.sum__note').textContent=[(priv&&changed())?T.approx:'',A.length?I.x_acts:'',R.sgl>0?I.x_sgl:''].filter(Boolean).join(' ')}
+    var pp=$('.sum__pp'),sgl=D.single&&D.single[state.stars],xs=state.roomsHelp?0:Math.max(0,R.sgl-state.n%2),sup=price&&sgl?xs*Math.max(1,len-1)*sgl:0;
+    if(price){pp.textContent=fmt(price)+' $';pp.classList.remove('ask');$('.sum__price small').textContent=T.pp;$('.sum__total').textContent=T.total+fmt(price*state.n+sup)+' $';
+      $('.sum__note').textContent=[(priv&&changed())?T.approx:'',A.length?I.x_acts:'',sup?T.sglx.replace('{x}',fmt(sup)):(xs>0&&!sgl?I.x_sgl:'')].filter(Boolean).join(' ')}
     else{pp.textContent=T.ask;pp.classList.add('ask');$('.sum__price small').textContent='';$('.sum__total').textContent='';$('.sum__note').textContent=[A.length?I.x_acts:'',R.sgl>0?I.x_sgl:''].filter(Boolean).join(' ')}
-    form._s={start:start,price:price,len:len};
+    form._s={start:start,price:price,len:len,sup:sup};
   }
   function roomsText(){if(state.roomsHelp)return T.helpS;var R=state.rooms;return ['dbl','twn','sgl'].filter(function(k){return R[k]>0}).map(function(k){return I[k]+' × '+R[k]}).join(T.comma)}
   function actsList(){return $$('[name=acts]:checked').map(function(c){return I[c.value]})}
@@ -605,12 +605,19 @@ document.documentElement.classList.add('js');
     if(transText())lines.push(I.trans+': '+transText());
     if(actsList().length)lines.push(I.acts+': '+actsList().join(T.comma));
     var wi=$('#c-wish');if(wi&&wi.value.trim())lines.push(I.wish+': '+wi.value.trim());
-    if(AR&&price){lines.push(T.ppl+': '+fmt(price)+' $'+(priv&&changed()?T.est:''));lines.push(T.tot+': '+fmt(price*state.n)+' $')}
-    else lines.push(T.price+': '+(price?fmt(price)+' $ × '+state.n+' = '+fmt(price*state.n)+' $'+(priv&&changed()?T.est:''):askP));
+    var sup=s.sup||0;if(sup)lines.push(T.sglm+': '+fmt(sup)+' $');
+    if(AR&&price){lines.push(T.ppl+': '+fmt(price)+' $'+(priv&&changed()?T.est:''));lines.push(T.tot+': '+fmt(price*state.n+sup)+' $')}
+    else lines.push(T.price+': '+(price?fmt(price)+' $ × '+state.n+(sup?' + '+fmt(sup)+' $':'')+' = '+fmt(price*state.n+sup)+' $'+(priv&&changed()?T.est:''):askP));
     window.open('https://wa.me/'+form.dataset.wa+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
     if(window.GT_ACCOUNT){window.GT_ACCOUNT.saveBooking({program:P.slug,title:P.name,days:s.len,mode:state.mode,start:s.start,stars:+state.stars,persons:state.n,price:price}).then(function(ok){var n=document.querySelector('[data-saved]');if(ok&&n){n.textContent=T.saved;n.hidden=false}})}
   });
   refresh();
+  /* цены из админки (office/prices.html → /api/prices); если API недоступен — цены, сохранённые при сборке */
+  if(!D.custom&&D.api&&window.fetch){
+    var take=function(r){if(!r.ok)throw 0;return r.json()};
+    fetch(D.api).then(take).catch(function(){return fetch(D.fallback).then(take)}).then(function(j){
+      if(!j||!j['private'])return;var g=j.group&&j.group[P.slug],pr=j['private'][P.slug];
+      if(g)P.group=g;if(pr)P['private']=pr;if(j.single)D.single=j.single;upd()}).catch(function(){})}
 })();
 
 /* Личный кабинет: работает через /api на хостинге Cloudflare */

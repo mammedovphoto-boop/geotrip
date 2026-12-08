@@ -2,6 +2,10 @@
 // Адреса: POST /api/register, /api/login, /api/logout, /api/settings, /api/bookings
 //         GET  /api/me, /api/bookings
 //         Для менеджера: GET /api/admin/bookings, POST /api/admin/status  (заголовок X-Admin-Key = переменная ADMIN_KEY)
+//         Цены: GET /api/prices — цены для калькулятора на сайте (себестоимость + наценка из админки)
+//               GET/POST /api/admin/pricing — настройки наценки для office/prices.html
+import COSTS from "../_lib/costs.js";
+import GTPricing from "../_lib/pricing.js";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
@@ -50,10 +54,25 @@ async function currentUser(env, request) {
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
+async function loadPricing(env) {
+  if (!env.DB) return { settings: {}, updated_at: null };
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS pricing (id INTEGER PRIMARY KEY CHECK (id = 1), settings TEXT NOT NULL, updated_at TEXT NOT NULL)").run();
+  const row = await env.DB.prepare("SELECT settings, updated_at FROM pricing WHERE id = 1").first();
+  if (!row) return { settings: {}, updated_at: null };
+  try { return { settings: JSON.parse(row.settings), updated_at: row.updated_at }; } catch { return { settings: {}, updated_at: null }; }
+}
+
 export async function onRequest({ request, env, params }) {
-  if (!env.DB) return json({ error: "no_database" }, 500);
   const path = (params.path || []).join("/");
   const method = request.method;
+
+  // ----- цены для сайта: работают и без базы (тогда — наценка по умолчанию) -----
+  if (path === "prices" && method === "GET") {
+    const { settings, updated_at } = await loadPricing(env);
+    return json({ ...GTPricing.table(COSTS, settings), updated_at }, 200, { "Cache-Control": "public, max-age=60" });
+  }
+
+  if (!env.DB) return json({ error: "no_database" }, 500);
   let body = {};
   if (method === "POST") {
     try { body = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
@@ -73,6 +92,18 @@ export async function onRequest({ request, env, params }) {
       if (!status || !Number.isInteger(body.id)) return json({ error: "bad_request" }, 400);
       await env.DB.prepare("UPDATE bookings SET status = ? WHERE id = ?").bind(status, body.id).run();
       return json({ ok: true });
+    }
+    if (path === "admin/pricing" && method === "GET") {
+      const { settings, updated_at } = await loadPricing(env);
+      return json({ costs: COSTS, settings: GTPricing.settings(settings), defaults: GTPricing.DEFAULTS, updated_at });
+    }
+    if (path === "admin/pricing" && method === "POST") {
+      await loadPricing(env);
+      const s = GTPricing.settings(body.settings || {});
+      const now = new Date().toISOString();
+      await env.DB.prepare("INSERT INTO pricing (id, settings, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET settings = excluded.settings, updated_at = excluded.updated_at")
+        .bind(JSON.stringify(s), now).run();
+      return json({ ok: true, settings: s, updated_at: now });
     }
     return json({ error: "not_found" }, 404);
   }

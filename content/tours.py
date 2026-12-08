@@ -30,7 +30,8 @@ INCLUDED = {
 # Пример:  "group": {3: 690, 4: 820}, "private": {3: {2: 1150, 4: 890}}, "dates": ["2027-05-01", "2027-06-12"]
 
 # plan_ru / plan_en: программа по дням — список словарей {"title": "...", "text": ["абзац", ...], "tags": ["Вертолёт", ...]}
-# ЦЕНЫ ИНДИВИДУАЛЬНЫХ ТУРОВ «Полное погружение» — из таблицы калькуляции (колонка «stoimost»: себестоимость + 50%),
+# ПРЕЖНИЕ цены «Полное погружение» (до 08.12.2026) — сайт их больше не берёт, по ним посчитана себестоимость в costs.json.
+# Были взяты из таблицы калькуляции (колонка «stoimost»: себестоимость + 50%),
 # в долларах США за 1 человека: {звёзды отеля: {число участников: цена}}. Для 13–16 человек берётся цена для 12.
 PRICES = {
     "flash": {4: {1: 7110, 2: 3910, 3: 3110, 4: 2550, 5: 2500, 6: 2210, 7: 2140, 8: 1940, 9: 2010, 10: 1900, 11: 1890, 12: 1800}, 5: {1: 7430, 2: 4100, 3: 3340, 4: 2740, 5: 2720, 6: 2400, 7: 2340, 8: 2130, 9: 2220, 10: 2090, 11: 2090, 12: 1990}},
@@ -52,10 +53,16 @@ STOPS = {'legend': ['Тбилиси', 'Мцхета', 'Ананури', 'Гуд�
     'on-the-edge': ['Тбилиси', 'Мцхета', 'Ананури', 'Казбеги', 'Ананури', 'Телави', 'Омало', 'Кварели', 'Сигнахи', 'Давид-Гареджи', 'Тбилиси'],
     'reboot': ['Тбилиси', 'Сигнахи', 'Телави', 'Омало', 'Телави', 'Ананури', 'Казбеги', 'Ананури', 'Мцхета', 'Боржоми', 'Вардзия', 'Ахалцихе', 'Кутаиси', 'Пещера Прометея', 'Мартвили', 'Батуми']}
 
+# Цены по умолчанию — из content/prices.json (себестоимость content/costs.json + наценка; пересчёт: node tools/prices.mjs).
+# На сайте поверх них работают цены из админки office/prices.html (через /api/prices).
+import json as _json, os as _os
+_PJ = _json.load(open(_os.path.join(_os.path.dirname(__file__), "prices.json"), encoding="utf-8"))
+_ik = lambda d: {int(k): (_ik(v) if isinstance(v, dict) else v) for k, v in d.items()}
+
 def program(slug, days, ru, en, img, acts_ru=(), acts_en=(), group=None, private=None, dates=None, layer=None, plan_ru=None, plan_en=None):
     return {"slug": slug, "days": days, "img": img, "layer": layer, "stops": STOPS.get(slug, []),
             "ru": {"name": ru, "acts": list(acts_ru), "plan": plan_ru or []}, "en": {"name": en, "acts": list(acts_en), "plan": plan_en or []},
-            "group": group or {}, "private": private or {}, "dates": dates or []}
+            "group": group or _ik(_PJ["group"].get(slug, {})), "private": private or _ik(_PJ["private"].get(slug, {})), "dates": dates or []}
 
 B_RU, B_EN = "Багги", "Buggy rides"
 H_RU, H_EN = "Вертолёт", "Helicopter flight"
@@ -98,11 +105,11 @@ TOURS = [
                          "Travel with a group on set dates, or plan a private adventure for your own crew."],
                "facts": [("Duration", "5, 10 or 14 days"), ("Format", "group or private"), ("Hotels", "4★ or 5★"), ("Group", "6–16 people"), ("Booking", "30% deposit")]},
         "programs": [
-            program("flash", 5, "Вспышка", "Spark", "h-vineyard", (B_RU,), (B_EN,), private=PRICES["flash"], layer="day-5"),
-            program("wild-west", 10, "Дикий Запад", "Wild West", "g-pass-1", private=PRICES["wild-west"], layer="day-10_1"),
-            program("lost-world", 10, "Затерянный мир", "Lost World", "g-mutso-2", (B_RU, H_RU, J_RU), (B_EN, H_EN, J_EN), private=PRICES["lost-world"], layer="day-10_2"),
-            program("on-the-edge", 10, "На грани", "On the Edge", "n-heli", (B_RU, H_RU, J_RU), (B_EN, H_EN, J_EN), private=PRICES["on-the-edge"], layer="day-10_3"),
-            program("reboot", 14, "Перезагрузка", "Reboot", "g-ushba-1", (B_RU, H_RU, J_RU), (B_EN, H_EN, J_EN), private=PRICES["reboot"], layer="day-14"),
+            program("flash", 5, "Вспышка", "Spark", "h-vineyard", (B_RU,), (B_EN,), layer="day-5"),
+            program("wild-west", 10, "Дикий Запад", "Wild West", "g-pass-1", layer="day-10_1"),
+            program("lost-world", 10, "Затерянный мир", "Lost World", "g-mutso-2", (B_RU, H_RU, J_RU), (B_EN, H_EN, J_EN), layer="day-10_2"),
+            program("on-the-edge", 10, "На грани", "On the Edge", "n-heli", (B_RU, H_RU, J_RU), (B_EN, H_EN, J_EN), layer="day-10_3"),
+            program("reboot", 14, "Перезагрузка", "Reboot", "g-ushba-1", (B_RU, H_RU, J_RU), (B_EN, H_EN, J_EN), layer="day-14"),
         ],
     },
 ]

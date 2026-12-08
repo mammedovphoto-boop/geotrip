@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "content"))
 from common import CONTACTS, NAV, UI
 from pages import HOME, ABOUT, FAQ, NEWS, BLOGS, GALLERY
-from tours import TOURS, TOURS_PAGE, INCLUDED, PLACES, AIRPORTS, REGIONS, REGION_TXT
+from tours import TOURS, TOURS_PAGE, INCLUDED, PLACES, AIRPORTS, REGIONS, REGION_TXT, _PJ
 sys.path.insert(0, HERE)
 from mapgen import map_svg, sat_map, sat_map_custom
 
@@ -107,7 +107,7 @@ def calc_payload(pr, lang, custom=False):
             "private": {str(k): {str(n): x for n, x in v.items()} for k, v in pr["private"].items()},
             "dates": sorted(pr["dates"]), "stops": pr["stops"]},
             "towns": {n: {"name": TOWN[n][lang], "x": TOWN[n]["x"], "y": TOWN[n]["y"], "l": LBL.get(n, (10, 4, "start"))} for n in names},
-            "airports": AIRPORTS}
+            "airports": AIRPORTS, "single": _PJ["single"], "api": "/api/prices", "fallback": "/assets/prices.json"}
 
 def stop_list(pr, lang):
     from mapgen import TOWN
@@ -209,6 +209,8 @@ def setup():
         shutil.copytree(os.path.join(HERE, "office"), os.path.join(DIST, "office"))
     for extra in os.listdir(os.path.join(HERE, "static")):
         shutil.copy(os.path.join(HERE, "static", extra), DIST)
+    # цены по умолчанию — запасной вариант, если /api/prices недоступен (другой хостинг, нет базы)
+    shutil.copy(os.path.join(HERE, "content", "prices.json"), os.path.join(DIST, "assets", "prices.json"))
     if os.path.exists(os.path.join(HERE, "functions")):
         pass  # папка functions/ публикуется на Cloudflare вместе с dist (см. README)
 

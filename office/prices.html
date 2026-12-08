@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>GeoTrip · Цены и наценка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Админка цен GeoTrip: наценка ползунком, поправки себестоимости, прибыль и НДС — для команды. Клиент видит только итоговую цену. */
+:root{
+  --bg:#0d0c0b; --panel:#171513; --panel-2:#201d1a; --line:#2e2a26;
+  --ink:#f3efe8; --mist:#aca59a; --ash:#7b746a;
+  --red:#b8180a; --red-hi:#e0381c; --ok:#3f9a63; --warn:#d9a12b;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:clamp(20px,4vh,44px) 140px}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.15}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font:600 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mist)}
+.brand i{width:28px;height:1px;background:var(--red-hi)}
+.top nav{display:flex;gap:16px;font-size:14px}
+a{color:var(--ink)}
+.intro{display:grid;gap:10px;margin:22px 0 28px}
+.intro p{color:var(--mist);max-width:46em}
+.box{background:var(--panel);border:1px solid var(--line);padding:clamp(16px,3vw,26px);display:grid;gap:18px;min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.stack{display:grid;gap:18px;min-width:0}
+.kick{font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--red-hi)}
+.hint{color:var(--ash);font-size:13px}
+.sl{display:grid;gap:6px}
+.sl__h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:14px}
+.sl__h output{font-family:var(--serif);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-width:4ch;text-align:end}
+.sl__h output.neg{color:var(--ok)}.sl__h output.pos{color:var(--warn)}
+input[type=range]{width:100%;accent-color:var(--red-hi);height:28px;margin:0}
+input[type=number],input[type=password],select{width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font:400 16px/1.4 var(--sans);padding:10px 12px;border-radius:0;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--red-hi)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}}
+.f{display:grid;gap:6px;min-width:0}.f>span{font-weight:600;font-size:14px}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tour:first-of-type{border-top:0}
+.tour label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.tour input[type=checkbox]{accent-color:var(--red-hi);width:16px;height:16px}
+.tour output{font:700 18px/1 var(--serif);font-variant-numeric:tabular-nums}
+.tour input[type=range]{grid-column:1/-1}
+.tour input[type=range]:disabled{opacity:.3}
+.btn{appearance:none;border:1px solid var(--red-hi);background:var(--red);color:#fff;font:600 15px/1 var(--sans);padding:14px 20px;cursor:pointer}
+.btn--ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{position:sticky;bottom:0;z-index:5;background:rgba(13,12,11,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);margin-top:22px;
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom, 0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar p{flex:1 1 220px;color:var(--mist);font-size:14px}
+.scroll{overflow-x:auto;margin:0 -4px}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+.tbl th,.tbl td{padding:8px 6px;text-align:end;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:start}
+.tbl th{color:var(--ash);font-weight:600;font-size:12px;letter-spacing:.04em}
+.tbl tr.sum td{font-weight:700;border-bottom:0}
+.tbl td.k{color:var(--mist)}
+.tbl .pr{font-family:var(--serif);font-weight:700;font-size:16px}
+.tbl .pf{color:var(--ok)}
+.tbl .lo{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:var(--panel-2);padding:14px;display:grid;gap:4px}
+.tile span{color:var(--ash);font-size:12px;letter-spacing:.04em}
+.tile b{font:700 26px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.tile b.pf{color:var(--ok)}
+.login{max-width:440px;display:grid;gap:12px}
+.msg{padding:12px 14px;border-left:3px solid var(--warn);background:var(--panel-2);color:var(--ink);font-size:14px}
+.msg.ok{border-color:var(--ok)}
+.msg code{background:#000;padding:1px 5px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><i></i>GeoTrip · офис</div>
+    <nav><a href="./">Калькулятор тура</a><a href="../manager.html">Заявки</a></nav>
+  </div>
+  <div class="intro">
+    <h1>Цены и наценка</h1>
+    <p>Себестоимость туров посчитана по модели Finansi с ценами на декабрь 2026: отели, транспорт с водителем, гид и суточные, билеты, страховка. Здесь вы двигаете наценку и поправки — справа сразу видно цену для гостя и вашу прибыль. Кнопка «Опубликовать» меняет цены в калькуляторе на сайте.</p>
+  </div>
+
+  <form class="box login" id="login">
+    <h2>Вход для команды</h2>
+    <label class="f"><span>Ключ менеджера</span><input type="password" id="key" autocomplete="current-password" required></label>
+    <button class="btn">Открыть цены</button>
+    <p class="msg" id="loginMsg" hidden></p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="cols">
+      <div class="stack">
+        <section class="box">
+          <p class="kick">Прибыль</p>
+          <div class="sl"><div class="sl__h"><span>Наценка для всех туров</span><output id="o-all"></output></div>
+            <input type="range" id="all" min="0" max="120" step="1"><p class="hint">Наценка к себестоимости. 50% — прибыль треть от цены.</p></div>
+          <div id="tours"></div>
+        </section>
+        <section class="box">
+          <p class="kick">Себестоимость</p>
+          <p class="hint">Поправка ко всем турам сразу, если цены у партнёров изменились. Например, транспорт по партнёрским ставкам (Sprinter 180 ₾ вместо 450 ₾) — примерно −45%.</p>
+          <div class="sl"><div class="sl__h"><span>Отели</span><output id="o-hotel"></output></div><input type="range" id="adj-hotel" min="-50" max="50" step="1"></div>
+          <div class="sl"><div class="sl__h"><span>Транспорт и топливо</span><output id="o-transport"></output></div><input type="range" id="adj-transport" min="-60" max="50" step="1"></div>
+          <div class="sl"><div class="sl__h"><span>Гид и суточные команды</span><output id="o-team"></output></div><input type="range" id="adj-team" min="-50" max="50" step="1"></div>
+          <div class="sl"><div class="sl__h"><span>Билеты, страховка, мелочи</span><output id="o-other"></output></div><input type="range" id="adj-other" min="-50" max="50" step="1"></div>
+        </section>
+        <section class="box">
+          <p class="kick">Правила</p>
+          <div class="row3">
+            <label class="f"><span>Курс ₾ за 1 $</span><input type="number" id="rate" min="1" max="5" step="0.01"></label>
+            <label class="f"><span>Группа на</span><select id="groupN"></select></label>
+            <label class="f"><span>Наценка на сингл</span><select id="sgl"></select></label>
+          </div>
+          <label class="f"><span>НДС 18% с наценки</span>
+            <select id="vat"><option value="in">Внутри цены — платим из прибыли</option><option value="top">Добавить к цене гостя</option><option value="none">Не считать</option></select></label>
+          <p class="hint">Курс ставим ниже рыночного (сейчас ≈ 2,59): гость платит в долларах, а расходы в лари — запас защищает от скачка курса. Групповой тур считается на выбранное число гостей.</p>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="box">
+          <p class="kick">Калькулятор для нас</p>
+          <div class="row3">
+            <label class="f"><span>Тур</span><select id="q-tour"></select></label>
+            <label class="f"><span>Отели</span><select id="q-st"></select></label>
+            <label class="f"><span>Гостей</span><select id="q-n"></select></label>
+          </div>
+          <div class="tiles">
+            <div class="tile"><span>Цена гостю, за 1 чел.</span><b id="t-price"></b></div>
+            <div class="tile"><span>Прибыль с группы, после НДС</span><b class="pf" id="t-profit"></b></div>
+            <div class="tile"><span>Доля прибыли в цене</span><b id="t-share"></b></div>
+          </div>
+          <div class="scroll"><table class="tbl" id="q-tbl"></table></div>
+          <p class="hint" id="q-note"></p>
+        </section>
+        <section class="box">
+          <p class="kick">Все туры</p>
+          <div class="row3">
+            <label class="f"><span>Гостей</span><select id="a-n"></select></label>
+            <label class="f"><span>Отели</span><select id="a-st"><option value="3">3★</option><option value="4" selected>4★</option><option value="5">5★</option></select></label>
+          </div>
+          <div class="scroll"><table class="tbl" id="a-tbl"></table></div>
+          <p class="hint">Цена на сайте и прибыль на 1 человека, $. Жёлтым — прибыль меньше 15% цены.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="bar">
+      <p id="state">Изменений нет.</p>
+      <button type="button" class="btn btn--ghost" id="reset">Рекомендованные</button>
+      <button type="button" class="btn" id="save" disabled>Опубликовать на сайте</button>
+    </div>
+  </div>
+</div>
+<script src="pricing-core.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var NAMES={'legend':'Легенда','mountains-to-sea':'С гор к морю','six-stories':'Шесть историй Грузии','colors-of-the-west':'Краски Запада','all-georgia':'Вся Грузия',
+    'flash':'Вспышка','wild-west':'Дикий Запад','lost-world':'Затерянный мир','on-the-edge':'На грани','reboot':'Перезагрузка'};
+  var KEY='',C=null,S=null,saved='',fmt=function(n){return Math.round(n).toLocaleString('ru-RU')};
+  var store={get:function(){try{return sessionStorage.getItem('gt_admin')||''}catch(e){return ''}},set:function(v){try{sessionStorage.setItem('gt_admin',v)}catch(e){}}};
+  function api(m,body){return fetch('/api/admin/pricing',{method:m,headers:{'X-Admin-Key':KEY,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){j._s=r.status;return j})})}
+  function fail(t){var m=$('loginMsg');m.hidden=false;m.innerHTML=t}
+  function open(){
+    api('GET').then(function(j){
+      if(j._s===403)return fail('Ключ не подошёл.');
+      if(j._s===500&&j.error==='no_database')return fail('База на Cloudflare ещё не подключена. Cloudflare → Workers &amp; Pages → D1 → создайте базу <code>geotrip</code>, затем в проекте Pages: Settings → Bindings → D1, имя <code>DB</code>; и Settings → Variables → <code>ADMIN_KEY</code>.');
+      if(!j.costs)return fail('Сервер не ответил. Эта страница работает на опубликованном сайте (geotrip.pages.dev/office/prices.html).');
+      store.set(KEY);C=j.costs;S=GTPricing.settings(j.settings);saved=JSON.stringify(S);
+      $('login').hidden=true;$('app').hidden=false;build();fill();calc();
+      $('state').textContent=j.updated_at?'Опубликовано '+new Date(j.updated_at).toLocaleString('ru-RU'):'На сайте рекомендованные цены.';
+    }).catch(function(){fail('Нет связи с сервером. Эта страница работает на опубликованном сайте.')});
+  }
+  $('login').onsubmit=function(e){e.preventDefault();KEY=$('key').value.trim();open()};
+  KEY=store.get();if(KEY)open();
+
+  function opt(sel,arr,cur){sel.innerHTML=arr.map(function(a){return '<option value="'+a[0]+'"'+(String(a[0])===String(cur)?' selected':'')+'>'+a[1]+'</option>'}).join('')}
+  var NS=[];for(var i=1;i<=16;i++)NS.push([i,i+(i===1?' гость':i<5?' гостя':' гостей')]);
+  function build(){
+    var h='';Object.keys(C.tours).forEach(function(s){
+      h+='<div class="tour"><label><input type="checkbox" data-own="'+s+'"> '+NAMES[s]+(C.tours[s].kind==='adventure'?' · Приключение':'')+'</label><output data-o="'+s+'"></output>'+
+        '<input type="range" min="0" max="120" step="1" data-m="'+s+'" aria-label="Наценка: '+NAMES[s]+'"></div>'});
+    $('tours').innerHTML=h;
+    opt($('q-tour'),Object.keys(C.tours).map(function(s){return [s,NAMES[s]]}),'legend');
+    opt($('q-n'),NS,2);opt($('a-n'),NS,2);
+    var gn=[];for(var g=4;g<=16;g++)gn.push([g,g+' гостей']);opt($('groupN'),gn,S.groupN);
+    opt($('sgl'),[[0,'0%'],[25,'25%'],[50,'50%'],[75,'75%'],[100,'100%']],S.sgl);
+    stars();
+    document.querySelectorAll('[data-own]').forEach(function(c){c.onchange=function(){var s=c.dataset.own;if(c.checked)S.markup[s]=S.markup.all;else delete S.markup[s];fill();calc()}});
+    document.querySelectorAll('[data-m]').forEach(function(r){r.oninput=function(){S.markup[r.dataset.m]=+r.value;fill();calc()}});
+    $('all').oninput=function(){S.markup.all=+this.value;fill();calc()};
+    ['hotel','transport','team','other'].forEach(function(k){$('adj-'+k).oninput=function(){S.adj[k]=+this.value;fill();calc()}});
+    $('rate').onchange=function(){S.rate=Math.min(5,Math.max(1,+this.value||2.5));fill();calc()};
+    $('vat').onchange=function(){S.vat=this.value;calc()};
+    $('groupN').onchange=function(){S.groupN=+this.value;calc()};
+    $('sgl').onchange=function(){S.sgl=+this.value;calc()};
+    $('q-tour').onchange=function(){stars();calc()};
+    ['q-st','q-n','a-n','a-st'].forEach(function(id){$(id).onchange=calc});
+  }
+  function stars(){var t=C.tours[$('q-tour').value],cur=$('q-st').value||'4';var ks=Object.keys(t.cost);opt($('q-st'),ks.map(function(k){return [k,k+'★']}),ks.indexOf(cur)>=0?cur:ks[0])}
+  function pct(v){return (v>0?'+':v<0?'−':'')+Math.abs(v)+'%'}
+  function fill(){
+    $('all').value=S.markup.all;$('o-all').textContent=S.markup.all+'%';
+    document.querySelectorAll('[data-m]').forEach(function(r){var s=r.dataset.m,own=typeof S.markup[s]==='number';r.disabled=!own;r.value=own?S.markup[s]:S.markup.all;
+      document.querySelector('[data-own="'+s+'"]').checked=own;document.querySelector('[data-o="'+s+'"]').textContent=(own?S.markup[s]:S.markup.all)+'%'});
+    ['hotel','transport','team','other'].forEach(function(k){$('adj-'+k).value=S.adj[k];var o=$('o-'+k);o.textContent=pct(S.adj[k]);o.className=S.adj[k]<0?'neg':S.adj[k]>0?'pos':''});
+    $('rate').value=S.rate;$('vat').value=S.vat;
+  }
+  function calc(){
+    var slug=$('q-tour').value,st=$('q-st').value,N=+$('q-n').value,q=GTPricing.quote(C,S,slug,st,N);
+    $('t-price').textContent=fmt(q.price)+' $';$('t-profit').textContent=fmt(q.profit*N)+' $';$('t-share').textContent=Math.round(q.profit/q.price*100)+'%';
+    var L={hotel:'Отели',transport:'Транспорт и топливо',team:'Гид и суточные',other:'Билеты, страховка, мелочи'},r='<tr><th>На 1 человека</th><th>$</th><th>₾</th><th>Группа, $</th></tr>';
+    var row=function(k,v,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="k">'+k+'</td><td>'+fmt(v)+'</td><td>'+fmt(v*S.rate)+'</td><td>'+fmt(v*N)+'</td></tr>'};
+    Object.keys(L).forEach(function(k){if(q.parts[k]>0.5)r+=row(L[k],q.parts[k])});
+    r+=row('Себестоимость',q.cost,'sum')+row('Наценка '+q.markup+'%'+(S.vat==='top'?' + НДС':''),q.price-q.cost);
+    if(S.vat!=='none')r+=row('в т.ч. НДС 18% с наценки',q.vat);
+    r+=row('Чистая прибыль',q.profit,'sum')+row('Цена гостю',q.price,'sum');
+    $('q-tbl').innerHTML=r;
+    var t=C.tours[slug];$('q-note').textContent=t.kind==='adventure'?'У «Приключения» пока нет разбивки по статьям: себестоимость взята из прежних цен (цена ÷ 1,5). Поправки статей к ним применяются как «прочее».':
+      'Ночей: '+t.nights+'. Нечётный гость живёт в сингле (85% номера). С 7 гостей — Sprinter, при 13+ — третий джип.';
+    var an=+$('a-n').value,ast=$('a-st').value,a='<tr><th>Тур</th><th>Цена</th><th>Себест.</th><th>Прибыль</th><th>Группа, прибыль</th></tr>';
+    Object.keys(C.tours).forEach(function(s){var q2=GTPricing.quote(C,S,s,C.tours[s].cost[ast]?ast:'4',an);var lo=q2.profit/q2.price<0.15;
+      a+='<tr><td>'+NAMES[s]+(C.tours[s].cost[ast]?'':' (4★)')+'</td><td class="pr">'+fmt(q2.price)+'</td><td>'+fmt(q2.cost)+'</td><td class="'+(lo?'lo':'pf')+'">'+fmt(q2.profit)+'</td><td>'+fmt(q2.profit*an)+'</td></tr>'});
+    $('a-tbl').innerHTML=a;
+    var dirty=JSON.stringify(S)!==saved;$('save').disabled=!dirty;if(dirty)$('state').textContent='Есть неопубликованные изменения.';
+  }
+  $('reset').onclick=function(){S=GTPricing.settings({});fill();calc()};
+  $('save').onclick=function(){var b=this;b.disabled=true;api('POST',{settings:S}).then(function(j){
+    if(!j.ok){$('state').textContent='Не сохранилось ('+(j.error||j._s)+').';b.disabled=false;return}
+    S=GTPricing.settings(j.settings);saved=JSON.stringify(S);fill();calc();$('state').textContent='Опубликовано '+new Date(j.updated_at).toLocaleString('ru-RU')+'. Сайт покажет новые цены в течение минуты.'})};
+})();
+</script>
+</body>
+</html>
