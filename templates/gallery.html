@@ -1,0 +1,92 @@
+{% extends 'base.html' %}{% import '_parts.html' as p with context %}
+{% set L = {
+  'photo': {'ru':'Фотогалерея','en':'Photos','ar':'الصور'}[lang],
+  'video': {'ru':'Видео','en':'Videos','ar':'الفيديو'}[lang],
+  'filters': {'ru':'Фильтры','en':'Filters','ar':'التصفية'}[lang],
+  'found': {'ru':'Фото:','en':'Photos:','ar':'الصور:'}[lang],
+  'reset': {'ru':'Сбросить','en':'Clear all','ar':'مسح الكل'}[lang],
+  'show': {'ru':'Показать','en':'Show','ar':'عرض'}[lang],
+  'empty': {'ru':'Таких фото пока нет — уберите один из фильтров.','en':'No photos match yet — try removing a filter.','ar':'لا توجد صور مطابقة بعد — جرِّب إزالة أحد عوامل التصفية.'}[lang],
+  'want': {'ru':'Хочу сюда','en':'I want to go here','ar':'أريد الذهاب إلى هنا'}[lang],
+  'wamsg': {'ru':'Здравствуйте! Увидел(а) в галерее GeoTrip фото «{t}» — хочу туда поехать.','en':'Hello! I saw the photo “{t}” in the GeoTrip gallery and would love to go there.','ar':'مرحبًا! رأيت صورة «{t}» في معرض GeoTrip وأرغب في الذهاب إلى هناك.'}[lang],
+  'tour': {'ru':'Тур','en':'Tour','ar':'الرحلة'}[lang],
+  'story': {'ru':'История','en':'Story','ar':'القصة'}[lang],
+  'close': ui.close, 'prev': {'ru':'Предыдущее фото','en':'Previous photo','ar':'الصورة السابقة'}[lang], 'next': {'ru':'Следующее фото','en':'Next photo','ar':'الصورة التالية'}[lang],
+  'film': {'ru':'Фильм GeoTrip','en':'The GeoTrip film','ar':'فيلم GeoTrip'}[lang],
+  'filmsub': {'ru':'Грузия глазами нашей команды: горы, море, вино и люди','en':'Georgia through our team’s eyes: mountains, sea, wine and people','ar':'جورجيا بعيون فريقنا: جبال وبحر ونبيذ وناس'}[lang],
+} %}
+{% block main %}
+<section class="gx" data-gx data-wa="{{ c.wa }}">
+  <div class="gx__head wrap">
+    <div class="gx__tabs" role="tablist">
+      <button type="button" role="tab" id="gx-tab-p" aria-controls="gx-photos" aria-selected="true" data-gx-tab="photos">{{ L.photo }}</button>
+      <i aria-hidden="true"></i>
+      <button type="button" role="tab" id="gx-tab-v" aria-controls="gx-videos" aria-selected="false" data-gx-tab="videos">{{ L.video }}</button>
+    </div>
+    <p class="gx__sub">{{ sub }}</p>
+  </div>
+
+  <div class="gx__body wrap" id="gx-photos" role="tabpanel" aria-labelledby="gx-tab-p">
+    <aside class="gx__side" data-gx-side aria-label="{{ L.filters }}">
+      <div class="gx__side-top"><b>{{ L.filters }}</b><button type="button" class="gx__x" data-gx-close aria-label="{{ L.close }}">×</button></div>
+      {% for g, names in gal.groups %}
+      <details class="gx__grp" open>
+        <summary>{{ names[li] }}</summary>
+        <ul>{% for k, t in gal.tags.items() if t.g == g %}<li><button type="button" class="gx__tag" data-tag="{{ k }}" aria-pressed="false">{{ t[lang] }} <em></em></button></li>{% endfor %}</ul>
+      </details>
+      {% endfor %}
+      <button type="button" class="btn btn--red gx__apply" data-gx-close>{{ L.show }} <span data-gx-n></span></button>
+    </aside>
+
+    <div class="gx__main">
+      <div class="gx__bar">
+        <button type="button" class="gx__fbtn" data-gx-open><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M6 12h12M10 18h4"/></svg>{{ L.filters }} <span data-gx-cnt></span></button>
+        <p class="gx__found">{{ L.found }} <b data-gx-n>{{ gal['items']|length }}</b></p>
+        <ul class="gx__active" data-gx-active></ul>
+        <button type="button" class="gx__reset" data-gx-reset hidden>{{ L.reset }}</button>
+      </div>
+      <div class="gx__grid" data-gx-grid>
+        {% for it in gal['items'] %}
+        <figure class="gx__it" data-i="{{ loop.index0 }}" data-tags="{{ it.tags|join(' ') }}">
+          <button type="button" class="gx__pic" style="aspect-ratio:{{ it.w }}/{{ it.h }}" aria-label="{{ it.t[li] }}">
+            <img src="{{ root }}assets/img/gal/{{ it.id }}-s.webp" alt="{{ it.t[li] }}" width="{{ it.w }}" height="{{ it.h }}" loading="lazy" decoding="async">
+          </button>
+          <figcaption>{{ it.t[li] }}{% if it.star %}<small>{{ gal.tags[it.star][lang] }}</small>{% endif %}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="gx__empty" data-gx-empty hidden>{{ L.empty }}</p>
+    </div>
+  </div>
+
+  <div class="gx__videos wrap" id="gx-videos" role="tabpanel" aria-labelledby="gx-tab-v" hidden>
+    <button type="button" class="gx__vid gx__vid--film" data-play>
+      <span class="gx__vpic"><img src="{{ root }}assets/video/film-poster.jpg" alt="" loading="lazy"><i class="gx__play" aria-hidden="true"></i></span>
+      <b>{{ L.film }}</b><small>{{ L.filmsub }}</small>
+    </button>
+    {% for v in gal.videos %}
+    <button type="button" class="gx__vid" data-yt="{{ v.id }}">
+      <span class="gx__vpic"><img src="{{ root }}assets/img/gal/yt-{{ v.id }}.webp" alt="" loading="lazy"><i class="gx__play" aria-hidden="true"></i></span>
+      <b>{{ v.t[li] }}</b>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="gx-lb" data-gx-lb role="dialog" aria-modal="true" aria-label="{{ L.photo }}" hidden>
+  <button type="button" class="gx-lb__close" data-lb-close aria-label="{{ L.close }}">×</button>
+  <button type="button" class="gx-lb__nav gx-lb__nav--p" data-lb-prev aria-label="{{ L.prev }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button type="button" class="gx-lb__nav gx-lb__nav--n" data-lb-next aria-label="{{ L.next }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="gx-lb__stage" data-lb-stage><img alt="" data-lb-img></div>
+  <div class="gx-lb__info">
+    <div class="gx-lb__txt"><span class="gx-lb__n" data-lb-n></span><h2 data-lb-t></h2><ul class="gx-lb__tags" data-lb-tags></ul></div>
+    <div class="gx-lb__acts" data-lb-acts></div>
+  </div>
+  <div class="gx-lb__yt" data-lb-yt hidden></div>
+</div>
+
+<div class="video-modal" role="dialog" aria-modal="true" aria-label="{{ L.film }}"><button type="button" aria-label="{{ ui.close }}">×</button><video controls playsinline preload="none" poster="{{ root }}assets/video/film-poster.jpg" data-hls="{{ root }}assets/video/film/master.m3u8" data-hlsjs="{{ root }}assets/hls.light.min.js"></video></div>
+
+<script type="application/json" id="gx-data">{{ gx_json|safe }}</script>
+{{ p.cta() }}
+{% endblock %}

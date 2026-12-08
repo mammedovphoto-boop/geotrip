@@ -306,7 +306,7 @@ document.documentElement.classList.add('js');
   var FINE=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var secs=[].slice.call(document.querySelectorAll('main > section, main > .scene, body > footer')).filter(function(el){return el.offsetHeight>40});
   if(REDUCE||secs.length<2)return;
-  if(document.querySelector('.j3d-page'))return;
+  if(document.querySelector('.j3d-page,[data-gx]'))return; /* 3D-карта и галерея листаются обычной прокруткой */
   var TOUCH=!FINE;
   root.classList.add('pager');
   /* Постраничное листание: один жест — один экран. Страница трогается сразу и медленно, мягко докатывается до места */
@@ -828,3 +828,77 @@ document.documentElement.classList.add('js');
 /* Форма заявки: для отправки на почту телефон не обязателен — ответ придёт на почту */
 (function(){[].slice.call(document.querySelectorAll('form.form')).forEach(function(f){[].slice.call(f.querySelectorAll('button[type=submit]')).forEach(function(b){
   b.addEventListener('click',function(){var ph=f.querySelector('[name=phone]');if(ph)ph.required=b.value!=='mail'})})})})();
+
+/* 08.12 Галерея: фильтры (внутри группы — «или», между группами — «и»), счётчики, ссылки ?f=…&p=…, просмотр фото со свайпом, видео */
+(function(){
+  var root=document.querySelector('[data-gx]'),src=document.getElementById('gx-data');if(!root||!src)return;
+  var D=JSON.parse(src.textContent),LG=document.documentElement.lang,RU=LG==='ru',AR=LG==='ar';
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var figs=$$('.gx__it',root),tags=$$('.gx__tag',root),sel={},shown=[];
+  var TX=AR?{tour:'رحلة',story:'قصة',want:'أريد الذهاب إلى هنا',msg:'مرحبًا! رأيت صورة «{t}» في معرض GeoTrip وأرغب في الذهاب إلى هناك.'}
+    :RU?{tour:'Тур',story:'История',want:'Хочу сюда',msg:'Здравствуйте! Увидел(а) в галерее GeoTrip фото «{t}» — хочу туда поехать.'}
+    :{tour:'Tour',story:'Story',want:'I want to go here',msg:'Hello! I saw the photo “{t}” in the GeoTrip gallery and would love to go there.'};
+  function match(item,skipGroup){
+    for(var g in sel){if(g===skipGroup||!sel[g].length)continue;if(!sel[g].some(function(k){return item.tags.indexOf(k)>-1}))return false}return true}
+  function urlSync(pid){try{var u=new URL(location.href),all=[];for(var g in sel)all=all.concat(sel[g]);
+    if(all.length)u.searchParams.set('f',all.join(','));else u.searchParams.delete('f');
+    if(pid)u.searchParams.set('p',pid);else u.searchParams.delete('p');history.replaceState(null,'',u)}catch(e){}}
+  function apply(){
+    shown=[];figs.forEach(function(f,i){var ok=match(D.items[i]);f.hidden=!ok;if(ok)shown.push(i)});
+    tags.forEach(function(b){var k=b.dataset.tag,g=D.groups[k],on=(sel[g]||[]).indexOf(k)>-1;b.setAttribute('aria-pressed',on);
+      var n=D.items.filter(function(it){return it.tags.indexOf(k)>-1&&match(it,g)}).length;b.querySelector('em').textContent=n;b.classList.toggle('is-zero',!n&&!on);
+      b.closest('li').hidden=!n&&!on&&!D.items.some(function(it){return it.tags.indexOf(k)>-1})});
+    $$('[data-gx-n]',root).forEach(function(e){e.textContent=shown.length});
+    var act=$('[data-gx-active]',root),cnt=0;act.innerHTML='';
+    for(var g in sel)sel[g].forEach(function(k){cnt++;var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=D.tags[k];b.onclick=function(){toggle(k)};li.appendChild(b);act.appendChild(li)});
+    $('[data-gx-reset]',root).hidden=!cnt;$('[data-gx-cnt]',root).textContent=cnt||'';$('[data-gx-empty]',root).hidden=!!shown.length;
+    figs.forEach(function(f){if(!f.hidden){f.style.animation='none';f.offsetHeight;f.style.animation=''}});
+    urlSync();
+  }
+  function toggle(k,only){var g=D.groups[k];if(only){sel={}};sel[g]=sel[g]||[];var i=sel[g].indexOf(k);if(i>-1)sel[g].splice(i,1);else sel[g].push(k);apply()}
+  tags.forEach(function(b){b.onclick=function(){toggle(b.dataset.tag)}});
+  $('[data-gx-reset]',root).onclick=function(){sel={};apply()};
+  /* мобильная панель фильтров */
+  var side=$('[data-gx-side]',root),shade=document.createElement('div');shade.className='gx-shade';document.body.appendChild(shade);
+  function sheet(on){side.classList.toggle('is-open',on);shade.classList.toggle('is-on',on);document.body.classList.toggle('gx-lock',on)}
+  $('[data-gx-open]',root).onclick=function(){sheet(true)};$$('[data-gx-close]',root).forEach(function(b){b.onclick=function(){sheet(false)}});shade.onclick=function(){sheet(false)};
+  /* вкладки */
+  var tabs=$$('[data-gx-tab]',root);
+  function tab(name,noUrl){tabs.forEach(function(t){var on=t.dataset.gxTab===name;t.setAttribute('aria-selected',on);$('#'+t.getAttribute('aria-controls')).hidden=!on});
+    if(!noUrl)try{history.replaceState(null,'',name==='videos'?'#video':location.pathname+location.search)}catch(e){}}
+  tabs.forEach(function(t){t.onclick=function(){tab(t.dataset.gxTab)}});
+  /* просмотр */
+  var lb=$('[data-gx-lb]'),img=$('[data-lb-img]',lb),cur=-1,last=null;
+  function srcOf(i){return D.img+D.items[i].id+'.webp'}
+  function show(i){cur=i;var it=D.items[i],pos=shown.indexOf(i);
+    img.classList.add('is-load');var n=new Image();n.onload=function(){img.src=n.src;img.alt=it.t;img.classList.remove('is-load')};n.src=srcOf(i);
+    $('[data-lb-n]',lb).textContent=(pos+1)+' / '+shown.length;$('[data-lb-t]',lb).textContent=it.t;
+    var ul=$('[data-lb-tags]',lb);ul.innerHTML='';it.tags.forEach(function(k){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=D.tags[k];
+      b.onclick=function(){close();toggle(k,true);window.scrollTo({top:root.offsetTop,behavior:'smooth'})};li.appendChild(b);ul.appendChild(li)});
+    var acts=$('[data-lb-acts]',lb);acts.innerHTML='';
+    it.tags.forEach(function(k){if(D.tours[k])acts.insertAdjacentHTML('beforeend','<a href="'+D.tours[k]+'">'+TX.tour+' «'+D.tags[k]+'» →</a>');if(D.stars[k])acts.insertAdjacentHTML('beforeend','<a href="'+D.stars[k]+'">'+TX.story+': '+D.tags[k]+' →</a>')});
+    var a=document.createElement('a');a.className='is-wa';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+root.dataset.wa+'?text='+encodeURIComponent(TX.msg.replace('{t}',it.t));a.textContent=TX.want;acts.appendChild(a);
+    [1,-1].forEach(function(d){var j=shown[(pos+d+shown.length)%shown.length];if(j!=null)(new Image()).src=srcOf(j)});
+    urlSync(it.id);
+  }
+  function open(i){last=document.activeElement;lb.hidden=false;lb.classList.remove('is-yt');document.body.classList.add('gx-lock');show(i);$('[data-lb-close]',lb).focus()}
+  function close(){lb.hidden=true;lb.classList.remove('is-yt');var y=$('[data-lb-yt]',lb);y.innerHTML='';y.hidden=true;document.body.classList.remove('gx-lock');urlSync();if(last&&last.focus)last.focus({preventScroll:true})}
+  function step(d){if(lb.classList.contains('is-yt')||!shown.length)return;var pos=shown.indexOf(cur);show(shown[(pos+d+shown.length)%shown.length])}
+  figs.forEach(function(f,i){$('.gx__pic',f).onclick=function(){open(i)}});
+  $('[data-lb-close]',lb).onclick=close;$('[data-lb-prev]',lb).onclick=function(){step(-1)};$('[data-lb-next]',lb).onclick=function(){step(1)};
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.hasAttribute('data-lb-stage')||e.target.hasAttribute('data-lb-yt'))close()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(AR?-1:1);else if(e.key==='ArrowLeft')step(AR?1:-1)});
+  var sx=null,sy=0;var st=$('[data-lb-stage]',lb);
+  st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  st.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step((dx<0?1:-1)*(AR?-1:1));else if(dy>90&&Math.abs(dy)>Math.abs(dx))close()},{passive:true});
+  /* YouTube — только по нажатию, без cookies */
+  $$('[data-yt]',root).forEach(function(b){b.onclick=function(){last=b;lb.hidden=false;lb.classList.add('is-yt');document.body.classList.add('gx-lock');var y=$('[data-lb-yt]',lb);y.hidden=false;
+    y.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="'+$('b',b).textContent.replace(/"/g,'&quot;')+'"></iframe>';$('[data-lb-close]',lb).focus()}});
+  /* старт: фильтры и фото из адреса */
+  var pid0=null;try{pid0=new URLSearchParams(location.search).get('p')}catch(e){}
+  window.addEventListener('hashchange',function(){tab(location.hash==='#video'?'videos':'photos',true)});
+  try{var q=new URLSearchParams(location.search),f=(q.get('f')||'').split(',').filter(function(k){return D.tags[k]});f.forEach(function(k){var g=D.groups[k];(sel[g]=sel[g]||[]).push(k)})}catch(e){}
+  apply();if(location.hash==='#video')tab('videos',true);
+  try{var pid=pid0;if(pid){var pi=D.items.map(function(x){return x.id}).indexOf(pid);if(pi>-1&&shown.indexOf(pi)>-1)open(pi)}}catch(e){}
+})();

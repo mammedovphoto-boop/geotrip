@@ -1,0 +1,2703 @@
+{
+"tags": {
+"tbilisi": {
+"ru": "Тбилиси",
+"en": "Tbilisi",
+"ar": "تبليسي",
+"g": "place"
+},
+"batumi": {
+"ru": "Батуми",
+"en": "Batumi",
+"ar": "باتومي",
+"g": "place"
+},
+"borjomi": {
+"ru": "Боржоми",
+"en": "Borjomi",
+"ar": "بورجومي",
+"g": "place"
+},
+"khevsureti": {
+"ru": "Хевсурети",
+"en": "Khevsureti",
+"ar": "خيفسوريتي",
+"g": "place"
+},
+"shatili": {
+"ru": "Шатили",
+"en": "Shatili",
+"ar": "شاتيلي",
+"g": "place"
+},
+"mutso": {
+"ru": "Муцо",
+"en": "Mutso",
+"ar": "موتسو",
+"g": "place"
+},
+"ardoti": {
+"ru": "Ардоти",
+"en": "Ardoti",
+"ar": "أردوتي",
+"g": "place"
+},
+"kistani": {
+"ru": "Кистани",
+"en": "Kistani",
+"ar": "كيستاني",
+"g": "place"
+},
+"anatori": {
+"ru": "Анатори",
+"en": "Anatori",
+"ar": "أناتوري",
+"g": "place"
+},
+"tusheti": {
+"ru": "Тушети",
+"en": "Tusheti",
+"ar": "توشيتي",
+"g": "place"
+},
+"omalo": {
+"ru": "Омало",
+"en": "Omalo",
+"ar": "أومالو",
+"g": "place"
+},
+"dartlo": {
+"ru": "Дартло",
+"en": "Dartlo",
+"ar": "دارتلو",
+"g": "place"
+},
+"svaneti": {
+"ru": "Сванетия",
+"en": "Svaneti",
+"ar": "سفانيتي",
+"g": "place"
+},
+"mestia": {
+"ru": "Местия",
+"en": "Mestia",
+"ar": "ميستيا",
+"g": "place"
+},
+"ushguli": {
+"ru": "Ушгули",
+"en": "Ushguli",
+"ar": "أوشغولي",
+"g": "place"
+},
+"mountains": {
+"ru": "Горы",
+"en": "Mountains",
+"ar": "الجبال",
+"g": "nature"
+},
+"gorge": {
+"ru": "Ущелья",
+"en": "Gorges",
+"ar": "الخوانق",
+"g": "nature"
+},
+"river": {
+"ru": "Реки",
+"en": "Rivers",
+"ar": "الأنهار",
+"g": "nature"
+},
+"lake": {
+"ru": "Озёра",
+"en": "Lakes",
+"ar": "البحيرات",
+"g": "nature"
+},
+"canyon": {
+"ru": "Каньоны",
+"en": "Canyons",
+"ar": "الأودية",
+"g": "nature"
+},
+"waterfall": {
+"ru": "Водопады",
+"en": "Waterfalls",
+"ar": "الشلالات",
+"g": "nature"
+},
+"forest": {
+"ru": "Лес",
+"en": "Forest",
+"ar": "الغابة",
+"g": "nature"
+},
+"snow": {
+"ru": "Снег",
+"en": "Snow",
+"ar": "الثلج",
+"g": "nature"
+},
+"sea": {
+"ru": "Море",
+"en": "Sea",
+"ar": "البحر",
+"g": "nature"
+},
+"desert": {
+"ru": "Пустыня",
+"en": "Desert",
+"ar": "الصحراء",
+"g": "nature"
+},
+"sunset": {
+"ru": "Закаты",
+"en": "Sunsets",
+"ar": "الغروب",
+"g": "nature"
+},
+"cave": {
+"ru": "Пещеры",
+"en": "Caves",
+"ar": "الكهوف",
+"g": "nature"
+},
+"kazbek": {
+"ru": "Казбек",
+"en": "Kazbek",
+"ar": "كازبيك",
+"g": "nature"
+},
+"ushba": {
+"ru": "Ушба",
+"en": "Ushba",
+"ar": "أوشبا",
+"g": "nature"
+},
+"tetnuldi": {
+"ru": "Тетнульди",
+"en": "Tetnuldi",
+"ar": "تيتنولدي",
+"g": "nature"
+},
+"buggy": {
+"ru": "Багги",
+"en": "Buggy",
+"ar": "عربات البقي",
+"g": "act"
+},
+"racetrack": {
+"ru": "Автодром",
+"en": "Race track",
+"ar": "حلبة السباق",
+"g": "act"
+},
+"balloon": {
+"ru": "Воздушный шар",
+"en": "Hot-air balloon",
+"ar": "المنطاد",
+"g": "act"
+},
+"boat": {
+"ru": "Лодка",
+"en": "Boat",
+"ar": "القارب",
+"g": "act"
+},
+"yacht": {
+"ru": "Яхта",
+"en": "Yacht",
+"ar": "اليخت",
+"g": "act"
+},
+"quad": {
+"ru": "Квадроцикл",
+"en": "Quad bike",
+"ar": "الدراجة الرباعية",
+"g": "act"
+},
+"bike": {
+"ru": "Велосипед",
+"en": "Cycling",
+"ar": "الدراجة الهوائية",
+"g": "act"
+},
+"horses": {
+"ru": "Лошади",
+"en": "Horses",
+"ar": "الخيول",
+"g": "act"
+},
+"winery": {
+"ru": "Винодельни",
+"en": "Wineries",
+"ar": "مصانع النبيذ",
+"g": "act"
+},
+"towers": {
+"ru": "Башни",
+"en": "Towers",
+"ar": "الأبراج",
+"g": "sight"
+},
+"fortress": {
+"ru": "Крепости",
+"en": "Fortresses",
+"ar": "القلاع",
+"g": "sight"
+},
+"church": {
+"ru": "Храмы",
+"en": "Churches",
+"ar": "الكنائس",
+"g": "sight"
+},
+"museum": {
+"ru": "Музеи",
+"en": "Museums",
+"ar": "المتاحف",
+"g": "sight"
+},
+"bridge": {
+"ru": "Навесные мосты",
+"en": "Suspension bridges",
+"ar": "الجسور المعلّقة",
+"g": "sight"
+},
+"pass": {
+"ru": "Перевалы",
+"en": "Mountain passes",
+"ar": "الممرات الجبلية",
+"g": "sight"
+},
+"legend": {
+"ru": "Легенда",
+"en": "The Legend",
+"ar": "الأسطورة",
+"g": "tour"
+},
+"colors-of-the-west": {
+"ru": "Краски Запада",
+"en": "Colours of the West",
+"ar": "ألوان الغرب",
+"g": "tour"
+},
+"six-stories": {
+"ru": "Шесть историй Грузии",
+"en": "Six Tales of Georgia",
+"ar": "ست حكايات من جورجيا",
+"g": "tour"
+},
+"mountains-to-sea": {
+"ru": "С гор к морю",
+"en": "Mountains to the Sea",
+"ar": "من الجبال إلى البحر",
+"g": "tour"
+},
+"all-georgia": {
+"ru": "Вся Грузия",
+"en": "Grand Tour of Georgia",
+"ar": "جورجيا كلها",
+"g": "tour"
+},
+"irina-hakamada": {
+"ru": "Ирина Хакамада",
+"en": "Irina Khakamada",
+"ar": "إيرينا خاكامادا",
+"g": "star"
+},
+"orator-club": {
+"ru": "Orator Club",
+"en": "Orator Club",
+"ar": "Orator Club",
+"g": "star"
+},
+"katarina-pudar": {
+"ru": "Катарина Пудар",
+"en": "Katarina Pudar",
+"ar": "كاتارينا بودار",
+"g": "star"
+},
+"evgeniy-pronin": {
+"ru": "Евгений Пронин",
+"en": "Evgeny Pronin",
+"ar": "يفغيني برونين",
+"g": "star"
+},
+"stas-bondarenko": {
+"ru": "Стас Бондаренко",
+"en": "Stas Bondarenko",
+"ar": "ستاس بوندارينكو",
+"g": "star"
+}
+},
+"groups": [
+[
+"place",
+[
+"Места",
+"Places",
+"الأماكن"
+]
+],
+[
+"nature",
+[
+"Природа",
+"Nature",
+"الطبيعة"
+]
+],
+[
+"act",
+[
+"Активности",
+"Activities",
+"الأنشطة"
+]
+],
+[
+"sight",
+[
+"Достопримечательности",
+"Sights",
+"المعالم"
+]
+],
+[
+"tour",
+[
+"Туры «Классик»",
+"Classic tours",
+"جولات «الكلاسيكية»"
+]
+],
+[
+"star",
+[
+"Звёзды с нами",
+"Stars who travelled with us",
+"نجوم سافروا معنا"
+]
+]
+],
+"items": [
+{
+"id": "gal-001",
+"w": 1000,
+"h": 667,
+"t": [
+"Сванетия",
+"Svaneti",
+"سفانيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-002",
+"w": 1000,
+"h": 667,
+"t": [
+"Горные озёра",
+"Mountain lakes",
+"بحيرات جبلية"
+],
+"star": null,
+"tags": [
+"mountains",
+"lake",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-003",
+"w": 1000,
+"h": 667,
+"t": [
+"Сванетия",
+"Svaneti",
+"سفانيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-004",
+"w": 1000,
+"h": 674,
+"t": [
+"Сванетия",
+"Svaneti",
+"سفانيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-005",
+"w": 1000,
+"h": 667,
+"t": [
+"Сванетия",
+"Svaneti",
+"سفانيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"forest",
+"lake",
+"river",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"gorge",
+"svaneti"
+]
+},
+{
+"id": "gal-006",
+"w": 1000,
+"h": 562,
+"t": [
+"Горные озёра",
+"Mountain lakes",
+"بحيرات جبلية"
+],
+"star": null,
+"tags": [
+"mountains",
+"lake",
+"colors-of-the-west",
+"six-stories",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-007",
+"w": 1000,
+"h": 562,
+"t": [
+"Ледник",
+"Glacier",
+"نهر جليدي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"gorge",
+"svaneti"
+]
+},
+{
+"id": "gal-008",
+"w": 1000,
+"h": 673,
+"t": [
+"Ушгули",
+"Ushguli",
+"أوشغولي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"ushguli"
+]
+},
+{
+"id": "gal-009",
+"w": 1000,
+"h": 562,
+"t": [
+"Мост над рекой",
+"Bridge over the river",
+"جسر فوق النهر"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"bridge",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-010",
+"w": 1000,
+"h": 838,
+"t": [
+"Навесной мост",
+"Suspension bridge",
+"جسر معلّق"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"bridge",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"gorge",
+"svaneti"
+]
+},
+{
+"id": "gal-011",
+"w": 1000,
+"h": 562,
+"t": [
+"По хребту",
+"Along the ridge",
+"على امتداد السلسلة"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"gorge",
+"svaneti"
+]
+},
+{
+"id": "gal-012",
+"w": 1000,
+"h": 561,
+"t": [
+"Ингури ГЭС",
+"Enguri Dam",
+"سد إنغوري"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"gorge"
+]
+},
+{
+"id": "gal-013",
+"w": 1000,
+"h": 525,
+"t": [
+"Ингури ГЭС",
+"Enguri Dam",
+"سد إنغوري"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"gorge"
+]
+},
+{
+"id": "gal-014",
+"w": 1000,
+"h": 500,
+"t": [
+"Ингури ГЭС",
+"Enguri Dam",
+"سد إنغوري"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"gorge"
+]
+},
+{
+"id": "gal-015",
+"w": 1000,
+"h": 667,
+"t": [
+"На вершине",
+"At the summit",
+"على القمة"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-016",
+"w": 1000,
+"h": 667,
+"t": [
+"Тетнульди",
+"Mount Tetnuldi",
+"جبل تيتنولدي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"tetnuldi"
+]
+},
+{
+"id": "gal-017",
+"w": 1000,
+"h": 712,
+"t": [
+"Ушгули",
+"Ushguli",
+"أوشغولي"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"ushguli"
+]
+},
+{
+"id": "gal-018",
+"w": 1000,
+"h": 667,
+"t": [
+"Музей в Местии",
+"Svaneti Museum, Mestia",
+"متحف سفانيتي في ميستيا"
+],
+"star": null,
+"tags": [
+"mountains",
+"museum",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"mestia"
+]
+},
+{
+"id": "gal-019",
+"w": 1000,
+"h": 667,
+"t": [
+"Местия",
+"Mestia",
+"ميستيا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"mestia"
+]
+},
+{
+"id": "gal-020",
+"w": 1000,
+"h": 636,
+"t": [
+"Местия",
+"Mestia",
+"ميستيا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"mestia"
+]
+},
+{
+"id": "gal-021",
+"w": 1000,
+"h": 758,
+"t": [
+"Местия",
+"Mestia",
+"ميستيا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"mestia"
+]
+},
+{
+"id": "gal-022",
+"w": 1000,
+"h": 635,
+"t": [
+"Горные озёра",
+"Mountain lakes",
+"بحيرات جبلية"
+],
+"star": null,
+"tags": [
+"lake",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-023",
+"w": 1000,
+"h": 667,
+"t": [
+"Горные озёра",
+"Mountain lakes",
+"بحيرات جبلية"
+],
+"star": null,
+"tags": [
+"mountains",
+"lake",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti"
+]
+},
+{
+"id": "gal-024",
+"w": 1000,
+"h": 667,
+"t": [
+"Ушгули",
+"Ushguli",
+"أوشغولي"
+],
+"star": null,
+"tags": [
+"mountains",
+"church",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"ushguli"
+]
+},
+{
+"id": "gal-025",
+"w": 1000,
+"h": 568,
+"t": [
+"Шхара и храм Ламария",
+"Mount Shkhara and Lamaria Church",
+"جبل شخارا وكنيسة لاماريا"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"church",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"ushguli"
+]
+},
+{
+"id": "gal-026",
+"w": 1000,
+"h": 667,
+"t": [
+"Ушгули",
+"Ushguli",
+"أوشغولي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"church",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers"
+]
+},
+{
+"id": "gal-027",
+"w": 1000,
+"h": 636,
+"t": [
+"Ушгули",
+"Ushguli",
+"أوشغولي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"church",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"towers",
+"svaneti",
+"ushguli"
+]
+},
+{
+"id": "gal-028",
+"w": 1000,
+"h": 667,
+"t": [
+"Ушба",
+"Mount Ushba",
+"جبل أوشبا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"ushba"
+]
+},
+{
+"id": "gal-029",
+"w": 1000,
+"h": 667,
+"t": [
+"Ушба",
+"Mount Ushba",
+"جبل أوشبا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"ushba"
+]
+},
+{
+"id": "gal-030",
+"w": 1000,
+"h": 676,
+"t": [
+"Ушба",
+"Mount Ushba",
+"جبل أوشبا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"ushba"
+]
+},
+{
+"id": "gal-031",
+"w": 1000,
+"h": 559,
+"t": [
+"Ушба",
+"Mount Ushba",
+"جبل أوشبا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"ushba"
+]
+},
+{
+"id": "gal-032",
+"w": 1000,
+"h": 579,
+"t": [
+"Ушба",
+"Mount Ushba",
+"جبل أوشبا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"ushba"
+]
+},
+{
+"id": "gal-033",
+"w": 1000,
+"h": 667,
+"t": [
+"Ушба",
+"Mount Ushba",
+"جبل أوشبا"
+],
+"star": null,
+"tags": [
+"mountains",
+"colors-of-the-west",
+"mountains-to-sea",
+"all-georgia",
+"svaneti",
+"ushba"
+]
+},
+{
+"id": "gal-034",
+"w": 1000,
+"h": 563,
+"t": [
+"Перевал в Тушети",
+"Pass to Tusheti",
+"الممر إلى توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"pass",
+"tusheti"
+]
+},
+{
+"id": "gal-035",
+"w": 1000,
+"h": 563,
+"t": [
+"Перевал в Тушети",
+"Pass to Tusheti",
+"الممر إلى توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"pass",
+"tusheti"
+]
+},
+{
+"id": "gal-036",
+"w": 1000,
+"h": 563,
+"t": [
+"Перевал в Тушети",
+"Pass to Tusheti",
+"الممر إلى توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"pass",
+"tusheti"
+]
+},
+{
+"id": "gal-037",
+"w": 1000,
+"h": 563,
+"t": [
+"Багги",
+"Buggy ride",
+"جولة بعربة البقي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"gorge",
+"tusheti"
+]
+},
+{
+"id": "gal-038",
+"w": 1000,
+"h": 563,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"gorge",
+"tusheti"
+]
+},
+{
+"id": "gal-039",
+"w": 1000,
+"h": 612,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"tusheti"
+]
+},
+{
+"id": "gal-040",
+"w": 1000,
+"h": 648,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"tusheti"
+]
+},
+{
+"id": "gal-041",
+"w": 1000,
+"h": 563,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"gorge",
+"tusheti"
+]
+},
+{
+"id": "gal-042",
+"w": 1000,
+"h": 531,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"buggy",
+"gorge",
+"tusheti"
+]
+},
+{
+"id": "gal-043",
+"w": 1000,
+"h": 563,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"gorge",
+"tusheti"
+]
+},
+{
+"id": "gal-044",
+"w": 1000,
+"h": 667,
+"t": [
+"Тушети",
+"Tusheti",
+"توشيتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"gorge",
+"tusheti"
+]
+},
+{
+"id": "gal-045",
+"w": 1000,
+"h": 563,
+"t": [
+"Дартло",
+"Dartlo",
+"دارتلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"gorge",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-046",
+"w": 1000,
+"h": 563,
+"t": [
+"Дартло",
+"Dartlo",
+"دارتلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"gorge",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-047",
+"w": 1000,
+"h": 563,
+"t": [
+"Квавло",
+"Kvavlo",
+"كفافلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"gorge",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-048",
+"w": 1000,
+"h": 667,
+"t": [
+"Дартло",
+"Dartlo",
+"دارتلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"church",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-049",
+"w": 1000,
+"h": 667,
+"t": [
+"Дартло",
+"Dartlo",
+"دارتلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-050",
+"w": 1000,
+"h": 563,
+"t": [
+"Дартло",
+"Dartlo",
+"دارتلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-051",
+"w": 1000,
+"h": 667,
+"t": [
+"Дартло",
+"Dartlo",
+"دارتلو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"tusheti",
+"dartlo"
+]
+},
+{
+"id": "gal-052",
+"w": 1000,
+"h": 563,
+"t": [
+"Омало",
+"Omalo",
+"أومالو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"tusheti",
+"omalo"
+]
+},
+{
+"id": "gal-053",
+"w": 1000,
+"h": 448,
+"t": [
+"Омало",
+"Omalo",
+"أومالو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"tusheti",
+"omalo"
+]
+},
+{
+"id": "gal-054",
+"w": 1000,
+"h": 764,
+"t": [
+"Омало",
+"Omalo",
+"أومالو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"tusheti",
+"omalo"
+]
+},
+{
+"id": "gal-055",
+"w": 1000,
+"h": 563,
+"t": [
+"Омало",
+"Omalo",
+"أومالو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"towers",
+"gorge",
+"tusheti",
+"omalo"
+]
+},
+{
+"id": "gal-056",
+"w": 1000,
+"h": 667,
+"t": [
+"Чаухи",
+"Chaukhi",
+"تشاوخي"
+],
+"star": null,
+"tags": [
+"mountains",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-057",
+"w": 1000,
+"h": 563,
+"t": [
+"Горная река",
+"Mountain river",
+"نهر جبلي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"khevsureti"
+]
+},
+{
+"id": "gal-058",
+"w": 1000,
+"h": 651,
+"t": [
+"Чаухи",
+"Chaukhi",
+"تشاوخي"
+],
+"star": null,
+"tags": [
+"mountains",
+"khevsureti"
+]
+},
+{
+"id": "gal-059",
+"w": 1000,
+"h": 562,
+"t": [
+"Чаухи",
+"Chaukhi",
+"تشاوخي"
+],
+"star": null,
+"tags": [
+"snow",
+"buggy",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-060",
+"w": 1000,
+"h": 562,
+"t": [
+"Горные озёра",
+"Mountain lakes",
+"بحيرات جبلية"
+],
+"star": null,
+"tags": [
+"mountains",
+"lake",
+"buggy",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-061",
+"w": 1000,
+"h": 562,
+"t": [
+"Горные озёра",
+"Mountain lakes",
+"بحيرات جبلية"
+],
+"star": null,
+"tags": [
+"mountains",
+"lake",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-062",
+"w": 1000,
+"h": 667,
+"t": [
+"Отары",
+"Sheep flocks",
+"قطعان الأغنام"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"gorge",
+"kistani"
+]
+},
+{
+"id": "gal-063",
+"w": 1000,
+"h": 667,
+"t": [
+"Башня в Хевсурети",
+"Tower in Khevsureti",
+"برج في خيفسوريتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"towers",
+"gorge"
+]
+},
+{
+"id": "gal-064",
+"w": 1000,
+"h": 667,
+"t": [
+"Водопад",
+"Waterfall",
+"شلال"
+],
+"star": null,
+"tags": [
+"mountains",
+"waterfall",
+"buggy",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-065",
+"w": 1000,
+"h": 559,
+"t": [
+"Багги",
+"Buggy ride",
+"جولة بعربة البقي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-066",
+"w": 1000,
+"h": 667,
+"t": [
+"Ущелье",
+"Gorge",
+"خانق"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-067",
+"w": 1000,
+"h": 563,
+"t": [
+"Отары",
+"Sheep flocks",
+"قطعان الأغنام"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"gorge"
+]
+},
+{
+"id": "gal-068",
+"w": 1000,
+"h": 562,
+"t": [
+"Кистани",
+"Kistani",
+"كيستاني"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"towers",
+"gorge",
+"kistani"
+]
+},
+{
+"id": "gal-069",
+"w": 1000,
+"h": 563,
+"t": [
+"Кистани",
+"Kistani",
+"كيستاني"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"towers",
+"gorge",
+"kistani"
+]
+},
+{
+"id": "gal-070",
+"w": 1000,
+"h": 563,
+"t": [
+"Кистани",
+"Kistani",
+"كيستاني"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"towers",
+"gorge",
+"kistani"
+]
+},
+{
+"id": "gal-071",
+"w": 1000,
+"h": 667,
+"t": [
+"Анатори",
+"Anatori",
+"أناتوري"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"khevsureti",
+"gorge",
+"anatori"
+]
+},
+{
+"id": "gal-072",
+"w": 1000,
+"h": 667,
+"t": [
+"Ардоти",
+"Ardoti",
+"أردوتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"church",
+"fortress",
+"khevsureti",
+"ardoti"
+]
+},
+{
+"id": "gal-073",
+"w": 1000,
+"h": 750,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": "orator-club",
+"tags": [
+"mountains",
+"orator-club",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"gorge",
+"mutso"
+]
+},
+{
+"id": "gal-074",
+"w": 1000,
+"h": 563,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"mutso"
+]
+},
+{
+"id": "gal-075",
+"w": 1000,
+"h": 667,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"mutso"
+]
+},
+{
+"id": "gal-076",
+"w": 1000,
+"h": 563,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"mutso"
+]
+},
+{
+"id": "gal-077",
+"w": 1000,
+"h": 667,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"mutso"
+]
+},
+{
+"id": "gal-078",
+"w": 1000,
+"h": 667,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"mutso"
+]
+},
+{
+"id": "gal-079",
+"w": 1000,
+"h": 563,
+"t": [
+"Муцо",
+"Mutso",
+"موتسو"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"fortress",
+"khevsureti",
+"towers",
+"mutso"
+]
+},
+{
+"id": "gal-080",
+"w": 1000,
+"h": 666,
+"t": [
+"Перевал в Хевсурети",
+"Pass in Khevsureti",
+"ممر في خيفسوريتي"
+],
+"star": "orator-club",
+"tags": [
+"mountains",
+"orator-club",
+"buggy",
+"pass",
+"khevsureti"
+]
+},
+{
+"id": "gal-081",
+"w": 1000,
+"h": 750,
+"t": [
+"Перевал в Хевсурети",
+"Pass in Khevsureti",
+"ممر في خيفسوريتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"pass",
+"khevsureti"
+]
+},
+{
+"id": "gal-082",
+"w": 1000,
+"h": 750,
+"t": [
+"Перевал в Хевсурети",
+"Pass in Khevsureti",
+"ممر في خيفسوريتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"pass",
+"khevsureti"
+]
+},
+{
+"id": "gal-083",
+"w": 1000,
+"h": 562,
+"t": [
+"Перевал в Хевсурети",
+"Pass in Khevsureti",
+"ممر في خيفسوريتي"
+],
+"star": null,
+"tags": [
+"mountains",
+"buggy",
+"pass",
+"khevsureti"
+]
+},
+{
+"id": "gal-084",
+"w": 1000,
+"h": 795,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"fortress",
+"khevsureti",
+"shatili",
+"towers"
+]
+},
+{
+"id": "gal-085",
+"w": 1000,
+"h": 677,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"buggy",
+"fortress",
+"khevsureti",
+"shatili",
+"towers"
+]
+},
+{
+"id": "gal-086",
+"w": 1000,
+"h": 667,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"buggy",
+"fortress",
+"khevsureti",
+"shatili"
+]
+},
+{
+"id": "gal-087",
+"w": 1000,
+"h": 750,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": "orator-club",
+"tags": [
+"mountains",
+"orator-club",
+"buggy",
+"fortress",
+"khevsureti",
+"shatili"
+]
+},
+{
+"id": "gal-088",
+"w": 1000,
+"h": 768,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": "orator-club",
+"tags": [
+"mountains",
+"orator-club",
+"buggy",
+"fortress",
+"khevsureti",
+"shatili"
+]
+},
+{
+"id": "gal-089",
+"w": 1000,
+"h": 606,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": null,
+"tags": [
+"mountains",
+"river",
+"buggy",
+"fortress",
+"khevsureti",
+"shatili"
+]
+},
+{
+"id": "gal-090",
+"w": 1000,
+"h": 667,
+"t": [
+"Винодельня",
+"Winery",
+"مصنع نبيذ"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"winery"
+]
+},
+{
+"id": "gal-091",
+"w": 1000,
+"h": 636,
+"t": [
+"Автодром",
+"Race track",
+"حلبة السباق"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"racetrack"
+]
+},
+{
+"id": "gal-092",
+"w": 1000,
+"h": 716,
+"t": [
+"Винодельня",
+"Winery",
+"مصنع نبيذ"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"orator-club",
+"winery"
+]
+},
+{
+"id": "gal-093",
+"w": 1000,
+"h": 512,
+"t": [
+"Перевалы",
+"Mountain passes",
+"الممرات الجبلية"
+],
+"star": "irina-hakamada",
+"tags": [
+"mountains",
+"irina-hakamada",
+"orator-club",
+"buggy",
+"pass"
+]
+},
+{
+"id": "gal-094",
+"w": 1000,
+"h": 807,
+"t": [
+"Винодельня",
+"Winery",
+"مصنع نبيذ"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"winery"
+]
+},
+{
+"id": "gal-095",
+"w": 1000,
+"h": 750,
+"t": [
+"Воздушный шар",
+"Hot-air balloon",
+"المنطاد"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"balloon"
+]
+},
+{
+"id": "gal-096",
+"w": 1000,
+"h": 750,
+"t": [
+"Винодельня",
+"Winery",
+"مصنع نبيذ"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"winery"
+]
+},
+{
+"id": "gal-097",
+"w": 2684,
+"h": 1614,
+"t": [
+"Яхта",
+"Yacht",
+"اليخت"
+],
+"star": "orator-club",
+"tags": [
+"orator-club",
+"sea",
+"yacht"
+]
+},
+{
+"id": "gal-098",
+"w": 1000,
+"h": 648,
+"t": [
+"Перевалы",
+"Mountain passes",
+"الممرات الجبلية"
+],
+"star": "irina-hakamada",
+"tags": [
+"mountains",
+"irina-hakamada",
+"orator-club",
+"pass"
+]
+},
+{
+"id": "gal-099",
+"w": 1000,
+"h": 595,
+"t": [
+"Воздушный шар",
+"Hot-air balloon",
+"المنطاد"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"orator-club",
+"balloon"
+]
+},
+{
+"id": "gal-100",
+"w": 1000,
+"h": 737,
+"t": [
+"В горах",
+"In the mountains",
+"في الجبال"
+],
+"star": "irina-hakamada",
+"tags": [
+"mountains",
+"irina-hakamada",
+"orator-club",
+"buggy"
+]
+},
+{
+"id": "gal-101",
+"w": 1000,
+"h": 667,
+"t": [
+"Пещеры",
+"Caves",
+"الكهوف"
+],
+"star": "orator-club",
+"tags": [
+"orator-club",
+"cave"
+]
+},
+{
+"id": "gal-102",
+"w": 1000,
+"h": 758,
+"t": [
+"Казбек",
+"Kazbek",
+"كازبيك"
+],
+"star": "orator-club",
+"tags": [
+"mountains",
+"orator-club",
+"kazbek"
+]
+},
+{
+"id": "gal-103",
+"w": 1000,
+"h": 585,
+"t": [
+"Хевсурети",
+"Khevsureti",
+"خيفسوريتي"
+],
+"star": "irina-hakamada",
+"tags": [
+"mountains",
+"irina-hakamada",
+"orator-club",
+"buggy",
+"pass",
+"khevsureti"
+]
+},
+{
+"id": "gal-104",
+"w": 1000,
+"h": 524,
+"t": [
+"Автодром",
+"Race track",
+"حلبة السباق"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"orator-club",
+"racetrack"
+]
+},
+{
+"id": "gal-105",
+"w": 1000,
+"h": 667,
+"t": [
+"Автодром",
+"Race track",
+"حلبة السباق"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"orator-club",
+"racetrack"
+]
+},
+{
+"id": "gal-106",
+"w": 1000,
+"h": 750,
+"t": [
+"Водопад",
+"Waterfall",
+"شلال"
+],
+"star": "orator-club",
+"tags": [
+"waterfall",
+"orator-club"
+]
+},
+{
+"id": "gal-107",
+"w": 1000,
+"h": 479,
+"t": [
+"Хевсурети",
+"Khevsureti",
+"خيفسوريتي"
+],
+"star": "orator-club",
+"tags": [
+"mountains",
+"orator-club",
+"buggy",
+"pass",
+"khevsureti"
+]
+},
+{
+"id": "gal-108",
+"w": 1000,
+"h": 750,
+"t": [
+"Шатили",
+"Shatili",
+"شاتيلي"
+],
+"star": "irina-hakamada",
+"tags": [
+"mountains",
+"irina-hakamada",
+"orator-club",
+"buggy",
+"khevsureti",
+"shatili",
+"towers"
+]
+},
+{
+"id": "gal-109",
+"w": 1000,
+"h": 698,
+"t": [
+"Ардоти",
+"Ardoti",
+"أردوتي"
+],
+"star": "irina-hakamada",
+"tags": [
+"mountains",
+"irina-hakamada",
+"orator-club",
+"fortress",
+"khevsureti",
+"towers",
+"gorge",
+"ardoti"
+]
+},
+{
+"id": "gal-110",
+"w": 1000,
+"h": 666,
+"t": [
+"Пустыня",
+"Desert",
+"الصحراء"
+],
+"star": "irina-hakamada",
+"tags": [
+"irina-hakamada",
+"orator-club",
+"desert"
+]
+},
+{
+"id": "gal-111",
+"w": 1000,
+"h": 667,
+"t": [
+"Навесной мост",
+"Suspension bridge",
+"جسر معلّق"
+],
+"star": "evgeniy-pronin",
+"tags": [
+"evgeniy-pronin",
+"canyon",
+"bridge"
+]
+},
+{
+"id": "gal-112",
+"w": 1000,
+"h": 667,
+"t": [
+"Водопад",
+"Waterfall",
+"شلال"
+],
+"star": "evgeniy-pronin",
+"tags": [
+"waterfall",
+"evgeniy-pronin"
+]
+},
+{
+"id": "gal-113",
+"w": 1000,
+"h": 667,
+"t": [
+"Квадроцикл",
+"Quad bike",
+"الدراجة الرباعية"
+],
+"star": "evgeniy-pronin",
+"tags": [
+"mountains",
+"evgeniy-pronin",
+"quad"
+]
+},
+{
+"id": "gal-114",
+"w": 1000,
+"h": 667,
+"t": [
+"Лодка",
+"Boat",
+"القارب"
+],
+"star": "stas-bondarenko",
+"tags": [
+"stas-bondarenko",
+"canyon",
+"boat"
+]
+},
+{
+"id": "gal-115",
+"w": 1000,
+"h": 696,
+"t": [
+"Водопад",
+"Waterfall",
+"شلال"
+],
+"star": "stas-bondarenko",
+"tags": [
+"waterfall",
+"stas-bondarenko"
+]
+},
+{
+"id": "gal-116",
+"w": 1000,
+"h": 744,
+"t": [
+"Навесной мост",
+"Suspension bridge",
+"جسر معلّق"
+],
+"star": "stas-bondarenko",
+"tags": [
+"stas-bondarenko",
+"canyon",
+"bridge"
+]
+},
+{
+"id": "gal-117",
+"w": 1000,
+"h": 667,
+"t": [
+"Навесной мост",
+"Suspension bridge",
+"جسر معلّق"
+],
+"star": "stas-bondarenko",
+"tags": [
+"stas-bondarenko",
+"canyon",
+"bridge"
+]
+},
+{
+"id": "gal-118",
+"w": 1000,
+"h": 665,
+"t": [
+"Батуми",
+"Batumi",
+"باتومي"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"batumi",
+"bike"
+]
+},
+{
+"id": "gal-119",
+"w": 1000,
+"h": 750,
+"t": [
+"Лошади",
+"Horses",
+"الخيول"
+],
+"star": "katarina-pudar",
+"tags": [
+"horses",
+"katarina-pudar"
+]
+},
+{
+"id": "gal-120",
+"w": 1000,
+"h": 768,
+"t": [
+"Тбилиси",
+"Tbilisi",
+"تبليسي"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"tbilisi"
+]
+},
+{
+"id": "gal-121",
+"w": 1000,
+"h": 684,
+"t": [
+"Тбилиси",
+"Tbilisi",
+"تبليسي"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"tbilisi"
+]
+},
+{
+"id": "gal-122",
+"w": 1000,
+"h": 789,
+"t": [
+"Боржоми",
+"Borjomi",
+"بورجومي"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"borjomi"
+]
+},
+{
+"id": "gal-123",
+"w": 1000,
+"h": 679,
+"t": [
+"В горах",
+"In the mountains",
+"في الجبال"
+],
+"star": "katarina-pudar",
+"tags": [
+"mountains",
+"katarina-pudar"
+]
+},
+{
+"id": "gal-124",
+"w": 1000,
+"h": 647,
+"t": [
+"Храм в горах",
+"Church in the mountains",
+"كنيسة في الجبال"
+],
+"star": "katarina-pudar",
+"tags": [
+"mountains",
+"river",
+"katarina-pudar",
+"church"
+]
+},
+{
+"id": "gal-125",
+"w": 1000,
+"h": 726,
+"t": [
+"Музей",
+"Museum",
+"متحف"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"museum"
+]
+},
+{
+"id": "gal-126",
+"w": 1000,
+"h": 667,
+"t": [
+"Лодка",
+"Boat",
+"القارب"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"canyon",
+"boat"
+]
+},
+{
+"id": "gal-127",
+"w": 1000,
+"h": 770,
+"t": [
+"Закаты",
+"Sunsets",
+"الغروب"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"sunset",
+"sea"
+]
+},
+{
+"id": "gal-128",
+"w": 1000,
+"h": 673,
+"t": [
+"Тбилиси",
+"Tbilisi",
+"تبليسي"
+],
+"star": "katarina-pudar",
+"tags": [
+"katarina-pudar",
+"tbilisi"
+]
+}
+],
+"videos": [
+{
+"id": "ChljIZwhwZk",
+"t": [
+"Туры в Грузию с GeoTrip",
+"Tours of Georgia with GeoTrip",
+"جولات في جورجيا مع GeoTrip"
+]
+},
+{
+"id": "peQiIwIyFWA",
+"t": [
+"Как проходят туры GeoTrip",
+"On tour with GeoTrip",
+"في رحلة مع GeoTrip"
+]
+},
+{
+"id": "SU6IjPse9PY",
+"t": [
+"Катарина Пудар в Грузии",
+"Katarina Pudar in Georgia",
+"كاتارينا بودار في جورجيا"
+]
+},
+{
+"id": "K1xrxEEgZ8E",
+"t": [
+"Orator Club в Грузии",
+"Orator Club in Georgia",
+"Orator Club في جورجيا"
+]
+},
+{
+"id": "_wodRxv2ZKE",
+"t": [
+"Водопад Кинчха",
+"Kinchkha Waterfall",
+"شلال كينتشخا"
+]
+}
+]
+}

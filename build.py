@@ -252,10 +252,20 @@ def build():
                desc=L("Ирина Хакамада, Катарина Пудар, Евгений Пронин, Стас Бондаренко и Orator Club о Грузии с GeoTrip.", "Irina Khakamada, Katarina Pudar, Evgeny Pronin, Stas Bondarenko and Orator Club on travelling in Georgia with GeoTrip.", "إيرينا خاكامادا وكاتارينا بودار ويفغيني برونين وستاس بوندارينكو ونادي أوراتور يروون رحلاتهم إلى جورجيا مع GeoTrip."),
                active="starblogs", kind="blogs", items=BLOGS, h1=L("Звёздные блоги", "Celebrity stories", "قصص المشاهير"),
                sub=L("Наведите на звезду, чтобы увидеть, кто с нами путешествовал.", "Hover over a star to see who has travelled with us.", "مرِّر المؤشر فوق النجمة لترى من سافر معنا.")))
-        render("list.html", "photogallery.html", lang, dict(title=L("Фото и видео — GeoTrip", "Gallery — GeoTrip", "معرض الصور — GeoTrip"),
+        GAL = json.load(open(os.path.join(HERE, "content", "gallery.json"), encoding="utf-8"))
+        _li = LIDX[lang]
+        _pre = "" if lang == "ru" else "../" + lang + "/"
+        link = lambda x: _pre + x + ".html"
+        root = "" if lang == "ru" else "../"
+        gx = {"items": [{"id": it["id"], "t": it["t"][_li], "tags": it["tags"]} for it in GAL["items"]],
+              "tags": {k: v[lang] for k, v in GAL["tags"].items()}, "groups": {k: v["g"] for k, v in GAL["tags"].items()},
+              "tours": {k: link("east-to-west/" + k) for k, v in GAL["tags"].items() if v["g"] == "tour"},
+              "stars": {k: link("starblogs/" + k) for k, v in GAL["tags"].items() if v["g"] == "star"},
+              "img": root + "assets/img/gal/"}
+        render("gallery.html", "photogallery.html", lang, dict(gal=GAL, gx_json=json.dumps(gx, ensure_ascii=False).replace("</", "<\\/"),title=L("Фото и видео — GeoTrip", "Gallery — GeoTrip", "معرض الصور — GeoTrip"),
                desc=L("Сванетия, Тушети, Хевсурети, Казбеги и Кахетия на фотографиях из наших туров.", "Svaneti, Tusheti, Khevsureti, Kazbegi and Kakheti in photos from our tours.", "سفانيتي وتوشيتي وخيفسوريتي وكازبيغي وكاخيتي في صور من رحلاتنا."),
-               active="photogallery", kind="gallery", items=GALLERY, h1=L("Фото и видео", "Gallery", "معرض الصور"),
-               sub=L("Всё это снято на маршрутах GeoTrip. Нажмите на фото, чтобы открыть крупно.", "Every photo was taken on a GeoTrip route. Tap any image to see it full size.", "التُقطت جميع هذه الصور خلال رحلات GeoTrip. انقر على أي صورة لعرضها بالحجم الكامل.")))
+               active="photogallery", h1=L("Фото и видео", "Gallery", "معرض الصور"),
+               sub=L("Всё это снято на маршрутах GeoTrip. Выберите место, природу или активность — и откройте фото крупно.", "Every shot was taken on a GeoTrip route. Pick a place, landscape or activity, then open any photo full size.", "التُقطت كل هذه الصور خلال رحلات GeoTrip. اختر مكانًا أو طبيعة أو نشاطًا، ثم افتح أي صورة بالحجم الكامل.")))
         for n in NEWS:
             d = n[lang]
             render("post.html", "news/" + n["slug"] + ".html", lang, dict(title=d["title"] + " — GeoTrip", desc=d["short"], active="news", kind="news", item=n, d=d))
