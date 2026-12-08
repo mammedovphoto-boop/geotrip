@@ -18,18 +18,21 @@
   {{ ridges() }}
   <div class="wrap contact" style="padding-bottom:clamp(60px,12vw,180px)">
     <div>
-      <div class="kicker">{{ ui.contacts }}</div>
+      {% if heading != ui.contacts %}<div class="kicker">{{ ui.contacts }}</div>{% endif %}
       <h2>{{ heading or ui.form_title }}</h2>
       <p class="lead">{{ ui.form_lead }}</p>
+      {%- set CT = {'call': {'ru':'Позвонить','en':'Call','ar':'اتصال'}[lang], 'map': {'ru':'Открыть на карте','en':'Open in Maps','ar':'افتح على الخريطة'}[lang],
+                    'both': {'ru':'звонки и WhatsApp','en':'calls and WhatsApp','ar':'مكالمات وواتساب'}[lang], 'mailnote': {'ru':'ответим в течение дня','en':'we reply within a day','ar':'نرد خلال يوم'}[lang]} %}
       <ul class="contact__list">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>{{ c.address[lang] }}</b></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b><a href="tel:{{ c.phone_raw }}"><bdi dir="ltr">{{ c.phone }}</bdi></a></b><small>{{ ui.phone_note }}</small></div></li>
-        <li>{{ icons.wa|safe }}<div><b><a href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener"><bdi dir="ltr">{{ c.phone }}</bdi></a></b><small>WhatsApp</small></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><div><b><a href="mailto:{{ c.email }}">{{ c.email }}</a></b></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b><a href="tel:{{ c.phone_raw }}"><bdi dir="ltr">{{ c.phone }}</bdi></a></b><small>{{ CT.both }}</small>
+          <span class="contact__acts"><a href="tel:{{ c.phone_raw }}">{{ CT.call }}</a><a class="is-wa" href="https://wa.me/{{ c.wa }}" target="_blank" rel="noopener">{{ icons.wa|safe }}WhatsApp</a></span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><div><b><a href="mailto:{{ c.email }}">{{ c.email }}</a></b><small>{{ CT.mailnote }}</small></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>{{ c.address[lang] }}</b><small><a href="https://www.google.com/maps/search/?api=1&amp;query=Tiripebi+St+1%2F6%2C+Tbilisi" target="_blank" rel="noopener">{{ CT.map }} →</a></small></div></li>
       </ul>
       <div class="socials">{% for k, url in c.socials.items() %}<a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ k }}">{{ icons[k]|safe }}</a>{% endfor %}</div>
     </div>
     <form class="form" data-wa="{{ c.wa }}" data-mail="{{ c.email }}" data-title="{{ ui.req_title }}">
+      <svg class="form__frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="14,2 90,0 100,34 97,94 34,100 2,86 0,22"/></svg>
       <h3>{{ ui.write_us }}</h3>
       <div class="row">
         <label class="field">{{ ui.f_name }}<input id="f-name-{{ id }}" name="name" data-label="{{ ui.f_name }}" required autocomplete="name"></label>
@@ -48,7 +51,7 @@
       <label class="field">{{ ui.f_msg }}<textarea id="f-msg-{{ id }}" name="msg" data-label="{{ ui.f_msg }}"></textarea></label>
       <div class="form__actions">
         <button class="btn btn--wa" type="submit" value="wa">{{ icons.wa|safe }}{{ ui.f_send_wa }}</button>
-        <button class="btn" type="submit" value="mail">{{ ui.f_send_mail }}</button>
+        <button class="form__alt" type="submit" value="mail">{{ {'ru':'или отправить на почту','en':'or send by email','ar':'أو أرسل بالبريد الإلكتروني'}[lang] }}</button>
       </div>
       <small>{{ ui.f_note }}</small>
     </form>

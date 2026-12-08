@@ -2049,3 +2049,44 @@ body.gx-lock{overflow:hidden}
 }
 .gx-shade{position:fixed;inset:0;z-index:280;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s}
 .gx-shade.is-on{opacity:1;pointer-events:auto}
+/* 08.12 Контакты: среднее между старым сайтом и новым — воздушная форма в тонкой грани, один номер для звонков и WhatsApp */
+.contact__list li>div{display:grid;gap:4px;min-width:0}
+.contact__list small a{color:var(--mist);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.contact__list small a:hover{color:#fff;border-color:#fff}
+.contact__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.contact__acts a{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .25s,border-color .25s}
+.contact__acts a:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.contact__acts a.is-wa{border-color:#1F8F55;background:rgba(31,143,85,.18)}.contact__acts a.is-wa:hover{background:#1F8F55}
+.contact__acts svg{width:15px;height:15px;margin:0;color:currentColor}
+.contact .form{position:relative;background:transparent;border:0;backdrop-filter:none;padding:clamp(34px,4vw,56px) clamp(30px,4vw,60px)}
+.form__frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.form__frame polygon{fill:rgba(8,8,8,.55);stroke:rgba(255,255,255,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.contact .form h3{font-size:clamp(26px,2.4vw,34px);text-align:center;margin-bottom:6px}
+.contact .form__actions{display:grid;gap:10px;justify-items:center}
+.contact .form__actions .btn--wa{width:100%;justify-content:center}
+.form__alt{background:none;border:0;color:var(--mist);font:500 14px/1 var(--sans);cursor:pointer;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.25)}
+.form__alt:hover{color:#fff;border-color:#fff}
+.contact .form>small{text-align:center}
+@media (max-width:900px){
+  .form__frame polygon{fill:rgba(8,8,8,.6)}
+  .contact .form{padding:22px 18px}
+  .contact .form h3{font-size:22px}
+}
+@media (max-width:760px){
+  .contact__list li:nth-child(1){grid-column:1/-1}
+  .contact__acts{margin-top:4px;gap:6px}.contact__acts a{padding:6px 10px;font-size:11px}
+  .contact .form__actions{display:grid;grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .contact .form{padding:16px 16px 14px;gap:8px}
+  .contact .form h3{font-size:20px;margin:0}
+  .contact__list li:not(:last-child) small{display:none}
+  .contact__list li:first-child>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .contact__acts{margin-top:0}
+  .contact .form>small{display:none}
+  .form__alt{padding:2px 4px;font-size:13px}
+}
+@media (max-width:760px) and (max-height:700px){
+  .contact .socials{display:none}
+  .contact .form textarea{min-height:40px;height:40px}
+}
