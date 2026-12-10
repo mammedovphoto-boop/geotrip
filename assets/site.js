@@ -630,6 +630,7 @@ document.documentElement.classList.add('js');
   var me=null;
   window.GT_ACCOUNT={saveBooking:function(b){return me?api('bookings',b).then(function(r){return r._ok}):Promise.resolve(false)}};
   var who=document.querySelector('[data-who]');
+  if(!who&&!document.querySelector('[data-account]'))return; /* кабинета на странице нет — не дёргаем сервер */
   api('me').then(function(r){
     if(r._ok&&r.user){me=r.user;if(who){who.textContent=r.user.name||r.user.email;who.hidden=false}}
     var page=document.querySelector('[data-account]');if(!page)return;
