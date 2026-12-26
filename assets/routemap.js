@@ -7,6 +7,7 @@ var S=[{day:'День',of:function(i,n){return 'День '+i+' из '+n},tip:'Н
   {day:'Day',of:function(i,n){return 'Day '+i+' of '+n},tip:'Select any day to see its road on the map',again:'Play again',pause:'Pause',go:'Continue',m:'m'},
   {day:'اليوم',of:function(i,n){return 'اليوم '+i+' من '+n},tip:'اضغط على أي يوم لترى طريقه على الخريطة',again:'مرة أخرى',pause:'إيقاف مؤقت',go:'متابعة',m:'m'}][LI];
 var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById('rm-'+i)},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(box.dataset.mode==='stops')[['Остановка',function(i,n){return 'Остановка '+i+' из '+n},'Нажмите на любую остановку, чтобы увидеть дорогу до неё'],['Stop',function(i,n){return 'Stop '+i+' of '+n},'Select any stop to see the road to it'],['المحطة',function(i,n){return 'المحطة '+i+' من '+n},'اضغط على أي محطة لترى الطريق إليها']].slice(LI,LI+1).forEach(function(q){S.day=q[0];S.of=q[1];S.tip=q[2]});
 var map=$('map'),svg=$('svg'),pins=$('pins');
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function show(e,v){e.style.display=v?'':'none'}
@@ -28,7 +29,7 @@ function build(tour){
   function add(k,dur,day,a,b){TL.push({k:k,t0:END,t1:END+=dur,day:day,a:a,b:b})}
   add('hold',.5,0,0,0);add('in',1.8,0,0,0);add('land',.8,0,0,0);
   T.days.forEach(function(D,i){var a=C[D.a],m=C[D.m],b=C[D.b];D.q0=END;
-    if(i===n-1){if(b>a)add('move',.9,i,a,b);D.q=END;add('out',2,i,b,b);return}
+    if(i===n-1){if(b>a)add('move',Math.max(.9,(b-a)/V),i,a,b);D.q=END;add('out',2,i,b,b);return}
     if(m>a)add('move',Math.max(.7,(m-a)/V),i,a,m);
     add('see',1.25,i,m,m);D.q=END-.15;
     if(b>m)add('move',Math.max(.6,(b-m)/V),i,m,b);

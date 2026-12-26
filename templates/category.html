@@ -1,11 +1,11 @@
 {% extends 'base.html' %}{% import '_parts.html' as p with context %}
 {% block main %}
-<section class="block--coal mapfirst{% if t.slug=='east-to-west' %} mapfirst--rm{% endif %}" id="map"><div class="wrap">
+<section class="block--coal mapfirst{% if t.slug in ('east-to-west','full-immersion') %} mapfirst--rm{% endif %}" id="map"><div class="wrap">
   <div class="mapfirst__head">
     <div><div class="crumbs"><a href="{{ link('travel-in-georgia') }}">{{ nav_name('travel-in-georgia') }}</a></div><h1 class="split">{{ d.name }}</h1></div>
     <p class="lead">{{ d.short }}</p>
   </div>
-  {% if t.slug=='east-to-west' %}{% include '_routemap.html' %}{% else %}
+  {% if t.slug in ('east-to-west','full-immersion') %}{% include '_routemap.html' %}{% else %}
   <div class="atlas atlas--first" data-atlas>
     <div class="atlas__map">{{ map_svg(t)|safe }}</div>
     <div class="atlas__col">

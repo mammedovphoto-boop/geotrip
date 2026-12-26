@@ -97,33 +97,50 @@ TR={
 'Трансфер в аэропорт':('Transfer to the airport','الانتقال إلى المطار'),
 'Трансфер в аэропорт Кутаиси или на вокзал':('Transfer to Kutaisi airport or the railway station','الانتقال إلى مطار كوتايسي أو محطة القطار')}
 tr=lambda t:[t,*TR[t]]
-OUT={}
-for slug,name,days in TOURS:
-    pts=[];D=[];marks={}
-    def mk(n): return marks.setdefault(n,{'n':tr(NAME.get(n,n)),'x':round(T[n][0],1),'y':round(T[n][1],1),'d':[],'i':None})
-    for i,(ti,pl,path,main,sleep,ph) in enumerate(days,1):
-        a=max(len(pts)-1,0); mi=a
-        if path:
-            for u,v in zip(path,path[1:]):
-                for p in ([T[u]] if not pts else [])+list(leg(u,v))+[T[v]]:
-                    p=(round(float(p[0]),1),round(float(p[1]),1))
-                    if not pts or abs(p[0]-pts[-1][0])+abs(p[1]-pts[-1][1])>1.1: pts.append(p)
-                if v not in ('ТБС','КУТ','БУС','Гелати'):
-                    m=mk(v)
-                    if m['i'] is None: m['i']=len(pts)-1
-                if v==main and i<len(days): mi=len(pts)-1
-        m=mk(main); m['d'].append(i)
-        if m['i'] is None: m['i']=mi
-        D.append({'t':tr(ti),'p':tr(pl),'a':a,'m':mi,'b':len(pts)-1,'ph':ph})
-        D[-1]['at']=list(marks).index(main)
-    OUT[slug]={'pts':[c for p in pts for c in p],'h':[round(height(p)) for p in pts],'days':D,'marks':list(marks.values()),
-      'a0':[round(c,1) for c in T[days[0][2][0]]],'a1':[round(c,1) for c in T[days[-1][2][1]]]}
-    print(slug,len(days),'дней;',len(pts),'точек; до',max(OUT[slug]['h']),'м')
+# «Приключение»: программы по дням нет, поэтому показываем остановки по порядку (как в 3D-турах), вместо описания — высота места
+GEO={t['ru']:(t['en'],t['ar']) for t in json.load(open(R+'content/geobase.json'))['towns']}
+for n in ('Давид-Гареджи','Кварели','Телави','Уплисцихе','Гори','Бакуриани','Шатили','Омало'): TR[n]=GEO[n]
+TR['Возвращение в Тбилиси']=('Back to Tbilisi','العودة إلى تبليسي')
+PIC={'Тбилиси':'tbilisi','Мцхета':'mtskheta','Казбеги':'kazbegi','Сигнахи':'kakheti','Омало':'omalo','Шатили':'shatili','Батуми':'batumi'}
+ADV=[]; SH={}
+for slug in ('flash','wild-west','lost-world','on-the-edge','reboot'):
+    S=json.load(open(R+f'journey/data/route-{slug}.json'))['stops']; seen=set(); path=['ТБС']; days=[]
+    for i,st in enumerate(S):
+        n=st['ru']; path.append(n); last=i==len(S)-1; SH[n]=st['h']
+        if n in seen and not last: continue
+        seen.add(n); h=round(st['h']/10)*10; alt='≈ {:,}'.format(h).replace(',','\u00a0'); pl=f'Высота {alt} м'; TR[pl]=(f'Altitude {alt} m',f'الارتفاع {alt} م')
+        days.append(('Возвращение в Тбилиси' if last and n=='Тбилиси' else n,pl,path,n,None,PIC.get(n,''))); path=[n]
+    ADV.append((slug,'',days))
 bj=json.load(open(R+'journey/data/base.json'))['border']
 border='M'+'L'.join('%.1f %.1f'%xy(p) for p in bj)+'Z'
-json.dump({'border':border,'tours':OUT},open(R+'assets/data/routemap.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+def assemble(TOURS,file,adv=False):
+  OUT={}
+  for slug,name,days in TOURS:
+      pts=[];D=[];marks={}
+      def mk(n): return marks.setdefault(n,{'n':tr(NAME.get(n,n)),'x':round(T[n][0],1),'y':round(T[n][1],1),'d':[],'i':None})
+      for i,(ti,pl,path,main,sleep,ph) in enumerate(days,1):
+          a=max(len(pts)-1,0); mi=a
+          if path:
+              for u,v in zip(path,path[1:]):
+                  for p in ([T[u]] if not pts else [])+list(leg(u,v))+[T[v]]:
+                      p=(round(float(p[0]),1),round(float(p[1]),1))
+                      if not pts or abs(p[0]-pts[-1][0])+abs(p[1]-pts[-1][1])>1.1: pts.append(p)
+                  if v not in ('ТБС','КУТ','БУС','Гелати'):
+                      m=mk(v)
+                      if m['i'] is None: m['i']=len(pts)-1
+                  if v==main and (adv or i<len(days)): mi=len(pts)-1
+          m=mk(main); m['d'].append(i)
+          if m['i'] is None: m['i']=mi
+          D.append({'t':tr(ti),'p':tr(pl),'a':a,'m':mi,'b':len(pts)-1,'ph':ph})
+          D[-1]['at']=list(marks).index(main)
+      OUT[slug]={'pts':[c for p in pts for c in p],'h':[round(height(p)) for p in pts],'days':D,'marks':list(marks.values()),
+        'a0':[round(c,1) for c in T[days[0][2][0]]],'a1':[round(c,1) for c in T[days[-1][2][-1]]]}
+      print(slug,len(days),'дней;',len(pts),'точек; до',max(OUT[slug]['h']),'м')
+  json.dump({'border':border,'tours':OUT},open(R+'assets/data/'+file,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+assemble(TOURS,'routemap.json')
+assemble(ADV,'routemap-adventure.json',True)
 os.makedirs(R+'assets/img/map',exist_ok=True)
-PH={'tbilisi':('gal/gal-121',(.05,.0,.62,.86)),'mtskheta':('gal/gal-124',(.0,.05,.68,.95)),'kakheti':('h-vineyard',(.2,0,.8,1)),'kazbegi':('h-kazbegi',(.12,0,.82,1)),'okatse':('gal/gal-117',(.0,0,.7,1)),'mestia':('gal/gal-020',(.25,.0,.95,.95)),'ushguli':('h-ushguli',(.2,0,.9,1)),'koruldi':('g-lakes-1',(.2,0,.85,1)),'batumi':('h-sea',(.15,0,.85,1))}
+PH={'omalo':('g-omalo',(.15,0,.75,1)),'shatili':('g-shatili-1',(.25,0,.95,1)),'tbilisi':('gal/gal-121',(.05,.0,.62,.86)),'mtskheta':('gal/gal-124',(.0,.05,.68,.95)),'kakheti':('h-vineyard',(.2,0,.8,1)),'kazbegi':('h-kazbegi',(.12,0,.82,1)),'okatse':('gal/gal-117',(.0,0,.7,1)),'mestia':('gal/gal-020',(.25,.0,.95,.95)),'ushguli':('h-ushguli',(.2,0,.9,1)),'koruldi':('g-lakes-1',(.2,0,.85,1)),'batumi':('h-sea',(.15,0,.85,1))}
 for k,(f,c) in PH.items():
     im=Image.open(R+f'assets/img/{f}.webp').convert('RGB'); w,h=im.size; im=im.crop((int(c[0]*w),int(c[1]*h),int(c[2]*w),int(c[3]*h))); w,h=im.size; s=min(w,h)
     im.crop(((w-s)//2,(h-s)//2,(w+s)//2,(h+s)//2)).resize((176,176),Image.LANCZOS).save(R+f'assets/img/map/{k}.webp',quality=80)
