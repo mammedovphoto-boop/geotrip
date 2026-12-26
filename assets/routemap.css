@@ -53,7 +53,7 @@
 .rm .day.on{border-top-color:var(--red)}
 }
 @media (max-width:600px){
-.rm .map{aspect-ratio:1000/680}
+.rm .map{aspect-ratio:1000/600}
 .rm .bar{display:grid;grid-template-columns:minmax(0,1fr);padding:12px}.rm .hud{min-height:92px}
 }
 @media (prefers-reduced-motion:reduce){.rm .cloud{display:none}.rm *{transition:none!important}}
@@ -70,4 +70,6 @@
 .mapfirst--rm{min-height:0;display:block}
 .mapfirst--rm .mapfirst__head{margin-bottom:14px}
 /* на компьютере карта, профиль и кнопка помещаются в один экран */
-@media (min-width:901px){.rm .map{aspect-ratio:auto;height:clamp(330px,100svh - 410px,560px)}.rm .bar{min-height:84px}.rm .prof{height:64px}.mapfirst--rm{padding-top:84px}}
+@media (min-width:901px){.rm .grid{grid-template-columns:minmax(0,calc(clamp(330px,100svh - 410px,560px)*1.862)) minmax(330px,1fr)}.rm .bar{min-height:84px}.rm .prof{height:64px}.mapfirst--rm{padding-top:84px}}
+.rm .hud img{display:none}
+@media (max-width:600px){.rm .hud img:not([hidden]){display:block;float:inline-end;width:68px;height:68px;border-radius:50%;border:2px solid #fff;margin-inline-start:12px}}

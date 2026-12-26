@@ -1,8 +1,8 @@
 {# Живая карта маршрутов «Классик». Данные: assets/data/routemap.json (tools/route-map/build.py), логика: assets/routemap.js #}
 {% set rm = {
- 'ru':{'sea':['Чёрное','море'],'aria':'Карта маршрута по Грузии','pick':'Выбор тура','days':'Программа по дням','h':'Высота','cta':'Рассчитать тур','note':'Красный номер на карте — день программы. Нажмите на день, чтобы рассмотреть его. Линия дороги показана приблизительно, точную программу подтвердим при бронировании.'},
- 'en':{'sea':['Black','Sea'],'aria':'Route map of Georgia','pick':'Choose a tour','days':'Day by day','h':'Altitude','cta':'Get your price','note':'The red number on the map is the day of the tour. Select a day for a closer look. The road line is approximate; we confirm the exact itinerary when you book.'},
- 'ar':{'sea':['البحر','الأسود'],'aria':'خريطة المسار في جورجيا','pick':'اختر الرحلة','days':'البرنامج اليومي','h':'الارتفاع','cta':'احسب تكلفة الرحلة','note':'الرقم الأحمر على الخريطة هو يوم البرنامج. اضغط على اليوم لتراه عن قرب. خط الطريق تقريبي، ونؤكد البرنامج الدقيق عند الحجز.'}}[lang] %}
+ 'ru':{'sea':['Чёрное','море'],'aria':'Карта маршрута по Грузии','pick':'Выбор тура','days':'Программа по дням','h':'Высота','cta':'Рассчитать тур','note':'Красный номер на карте — день программы. Нажмите на день, чтобы увидеть его дорогу. Линия дороги показана приблизительно, точную программу подтвердим при бронировании.'},
+ 'en':{'sea':['Black','Sea'],'aria':'Route map of Georgia','pick':'Choose a tour','days':'Day by day','h':'Altitude','cta':'Get your price','note':'The red number on the map is the day of the tour. Select a day to see its road. The road line is approximate; we confirm the exact itinerary when you book.'},
+ 'ar':{'sea':['البحر','الأسود'],'aria':'خريطة المسار في جورجيا','pick':'اختر الرحلة','days':'البرنامج اليومي','h':'الارتفاع','cta':'احسب تكلفة الرحلة','note':'الرقم الأحمر على الخريطة هو يوم البرنامج. اضغط على اليوم لترى طريقه. خط الطريق تقريبي، ونؤكد البرنامج الدقيق عند الحجز.'}}[lang] %}
 <link rel="stylesheet" href="{{ root }}assets/routemap.css?v={{ av }}">
 <div class="rm" data-routemap data-gx data-src="{{ root }}assets/data/routemap.json?v={{ av }}" data-img="{{ root }}assets/img/map/">
   <nav class="tabs" id="rm-tabs" aria-label="{{ rm.pick }}">
@@ -32,7 +32,7 @@
         <button class="ctl" id="rm-btn" type="button" hidden></button>
       </div>
       <div class="prof" id="rm-prof" role="slider" tabindex="0" aria-label="{{ rm.days }}" aria-valuemin="1"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rm-pc"><rect id="rm-pcr" width="0" height="100"/></clipPath></defs><path class="pa" id="rm-pa"/><path class="pd" id="rm-pd" clip-path="url(#rm-pc)"/></svg><b>{{ rm.h }}</b><em id="rm-alt"></em><i id="rm-pm"></i></div>
-      <div class="bar"><div class="hud"><span id="rm-hd"></span><b id="rm-hn"></b><small id="rm-hs"></small></div><a class="cta" id="rm-cta" href="{{ link(t.slug ~ '/' ~ t.programs[0].slug) }}">{{ rm.cta }}<small id="rm-price"></small></a></div>
+      <div class="bar"><div class="hud"><img id="rm-hi" alt="" width="68" height="68" hidden><span id="rm-hd"></span><b id="rm-hn"></b><small id="rm-hs"></small></div><a class="cta" id="rm-cta" href="{{ link(t.slug ~ '/' ~ t.programs[0].slug) }}">{{ rm.cta }}<small id="rm-price"></small></a></div>
     </div>
     <div class="side"><div class="days" id="rm-days" role="group" aria-label="{{ rm.days }}"></div></div>
   </div>
