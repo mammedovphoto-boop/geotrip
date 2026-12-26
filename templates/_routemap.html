@@ -37,10 +37,11 @@
         <button class="ctl" id="rm-btn" type="button" hidden></button>
       </div>
       <div class="prof" id="rm-prof" role="slider" tabindex="0" aria-label="{{ rm.days }}" aria-valuemin="1"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rm-pc"><rect id="rm-pcr" width="0" height="100"/></clipPath></defs><path class="pa" id="rm-pa"/><path class="pd" id="rm-pd" clip-path="url(#rm-pc)"/></svg><b>{{ rm.h }}</b><em id="rm-alt"></em><i id="rm-pm"></i></div>
+    </div>
+    <div class="side"><div class="days" id="rm-days" role="group" aria-label="{{ rm.days }}"></div>
       <div class="bar"><div class="hud"><img id="rm-hi" alt="" width="68" height="68" hidden><span id="rm-hd"></span><b id="rm-hn"></b><small id="rm-hs"></small></div><a class="cta" id="rm-cta" href="{{ link(t.slug ~ '/' ~ t.programs[0].slug) }}">{{ rm.cta }}<small id="rm-price"></small></a></div>
     </div>
-    <div class="side"><div class="days" id="rm-days" role="group" aria-label="{{ rm.days }}"></div></div>
   </div>
-  <p class="note">{{ rm.note }}</p>
+  <p class="note"><span class="ld">{{ d.short }} </span>{{ rm.note }}</p>
 </div>
 <script src="{{ root }}assets/routemap.js?v={{ av }}" defer></script>

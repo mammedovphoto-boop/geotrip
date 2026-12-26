@@ -25,14 +25,14 @@ function build(tour){
   for(i=1;i<X.length;i++)C.push(C[i-1]+Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]));
   L=C[C.length-1];
   var d='M'+X.map(function(x,i){return x+' '+Y[i]}).join('L');['ghost','case','main','seg'].forEach(function(k){$(k).setAttribute('d',d)});
-  var n=T.days.length,V=L/(n*1.15+3);TL=[];END=0;
+  var n=T.days.length,V=L/(n*.5+1.5);TL=[];END=0;
   function add(k,dur,day,a,b){TL.push({k:k,t0:END,t1:END+=dur,day:day,a:a,b:b})}
-  add('hold',.5,0,0,0);add('in',1.8,0,0,0);add('land',.8,0,0,0);
+  add('hold',.2,0,0,0);add('in',.9,0,0,0);add('land',.2,0,0,0);
   T.days.forEach(function(D,i){var a=C[D.a],m=C[D.m],b=C[D.b];D.q0=END;
-    if(i===n-1){if(b>a)add('move',Math.max(.9,(b-a)/V),i,a,b);D.q=END;add('out',2,i,b,b);return}
-    if(m>a)add('move',Math.max(.7,(m-a)/V),i,a,m);
-    add('see',1.25,i,m,m);D.q=END-.15;
-    if(b>m)add('move',Math.max(.6,(b-m)/V),i,m,b);
+    if(i===n-1){if(b>a)add('move',Math.max(.5,(b-a)/V),i,a,b);D.q=END;add('out',1,i,b,b);return}
+    if(m>a)add('move',Math.max(.35,(m-a)/V),i,a,m);
+    add('see',.7,i,m,m);D.q=END-.15;
+    if(b>m)add('move',Math.max(.3,(b-m)/V),i,m,b);
   });
   marks=T.marks.map(function(m){return {n:m.n[LI],x:m.x,y:m.y,d:m.d,s:C[m.i]}});
   pins.textContent='';
