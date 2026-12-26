@@ -140,6 +140,25 @@ def assemble(TOURS,file,adv=False):
 assemble(TOURS,'routemap.json')
 assemble(ADV,'routemap-adventure.json',True)
 os.makedirs(R+'assets/img/map',exist_ok=True)
+# «Собери свой тур»: все места конструктора и дороги между ними, с высотой точек
+def h4(p):
+    d=(HP[:,0]-p[0])**2+(HP[:,1]-p[1])**2; k=np.argpartition(d,4)[:4]; w=1/np.maximum(d[k],.2); return float((HP[k,2]*w).sum()/w.sum())
+RD={}
+for k in roads['roads']:
+    a,b=k.split('|'); q=[]
+    for x,y in [T[a]]+[tuple(v[:2]) for v in leg(a,b)]+[T[b]]:
+        x,y=round(float(x),1),round(float(y),1)
+        if not q or abs(x-q[-1][0])+abs(y-q[-1][1])>2.2: q.append((x,y))
+    e=tuple(round(float(v),1) for v in T[b][:2])
+    if q[-1]!=e: q.append(e)
+    RD[k]=[v for x,y in q for v in (x,y,round(h4((x,y)),-1))]
+    RD[k]=[int(v) if v==int(v) else v for v in RD[k]]
+PIC2=dict(PIC,**{'Местиа':'mestia','Ушгули':'ushguli'})
+AP={'Тбилиси':'ТБС','Кутаиси':'КУТ','Батуми':'БУС'}
+json.dump({'border':border,'roads':RD,
+  'towns':{n:{'x':round(float(T[n][0]),1),'y':round(float(T[n][1]),1),'h':round(SH.get(n,h4(T[n]))/10)*10,'n':[NAME.get(n,n),*GEO[n]],'ph':PIC2.get(n,'')} for n in roads['towns']},
+  'air':{n:[round(float(v),1) for v in T[c]] for n,c in AP.items()}},open(R+'assets/data/routemap-custom.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print('конструктор:',len(RD),'дорог')
 PH={'omalo':('g-omalo',(.15,0,.75,1)),'shatili':('g-shatili-1',(.25,0,.95,1)),'tbilisi':('gal/gal-121',(.05,.0,.62,.86)),'mtskheta':('gal/gal-124',(.0,.05,.68,.95)),'kakheti':('h-vineyard',(.2,0,.8,1)),'kazbegi':('h-kazbegi',(.12,0,.82,1)),'okatse':('gal/gal-117',(.0,0,.7,1)),'mestia':('gal/gal-020',(.25,.0,.95,.95)),'ushguli':('h-ushguli',(.2,0,.9,1)),'koruldi':('g-lakes-1',(.2,0,.85,1)),'batumi':('h-sea',(.15,0,.85,1))}
 for k,(f,c) in PH.items():
     im=Image.open(R+f'assets/img/{f}.webp').convert('RGB'); w,h=im.size; im=im.crop((int(c[0]*w),int(c[1]*h),int(c[2]*w),int(c[3]*h))); w,h=im.size; s=min(w,h)

@@ -1,4 +1,4 @@
-{% set adv = t.slug=='full-immersion' %}
+{% set adv = t.slug=='full-immersion' %}{% set own = custom %}
 {# Живая карта маршрутов «Классик». Данные: assets/data/routemap.json (tools/route-map/build.py), логика: assets/routemap.js #}
 {% set rm = {
  'ru':{'sea':['Чёрное','море'],'aria':'Карта маршрута по Грузии','pick':'Выбор тура','days':'Программа по дням','h':'Высота','cta':'Рассчитать тур','note':'Красный номер на карте — день программы. Нажмите на день, чтобы увидеть его дорогу. Линия дороги показана приблизительно, точную программу подтвердим при бронировании.'},
@@ -8,12 +8,20 @@
  'ru':{'days':'Остановки по порядку','note':'Красный номер на карте — порядок остановок. Нажмите на остановку, чтобы увидеть дорогу до неё. Линия дороги показана приблизительно, программу по дням подтвердим при бронировании.'},
  'en':{'days':'Stops in order','note':'The red number on the map is the order of the stops. Select a stop to see the road to it. The road line is approximate; we confirm the day-by-day itinerary when you book.'},
  'ar':{'days':'المحطات بالترتيب','note':'الرقم الأحمر على الخريطة هو ترتيب المحطات. اضغط على المحطة لترى الطريق إليها. خط الطريق تقريبي، ونؤكد البرنامج اليومي عند الحجز.'}}[lang]) %}{% endif %}
+{% if own %}{% set rm = dict(rm, **{
+ 'ru':{'days':'Ваш маршрут по порядку','cta':'Выбрать даты и отели','ask':'цену рассчитает ведущий экспедиции','add':'Добавить место','note':'Добавьте место из списка или нажмите на точку на карте: порядок остановок и дорога сложатся сами. Крестик убирает место. Линия дороги показана приблизительно.'},
+ 'en':{'days':'Your route in order','cta':'Choose dates and hotels','ask':'we will send you the price','add':'Add a place','note':'Add a place from the list or select a dot on the map: the order of stops and the road arrange themselves. The cross removes a place. The road line is approximate.'},
+ 'ar':{'days':'مسارك بالترتيب','cta':'اختر التواريخ والفنادق','ask':'سنرسل إليك السعر','add':'أضف مكانًا','note':'أضف مكانًا من القائمة أو اضغط على نقطة على الخريطة، وسيُرتَّب المسار والطريق تلقائيًا. علامة × تحذف المكان. خط الطريق تقريبي.'}}[lang]) %}{% endif %}
 <link rel="stylesheet" href="{{ root }}assets/routemap.css?v={{ av }}">
-<div class="rm" data-routemap{% if adv %} data-mode="stops"{% endif %} data-gx data-src="{{ root }}assets/data/{{ 'routemap-adventure' if adv else 'routemap' }}.json?v={{ av }}" data-img="{{ root }}assets/img/map/">
-  <nav class="tabs" id="rm-tabs" aria-label="{{ rm.pick }}">
+<div class="rm" data-routemap{% if adv %} data-mode="stops"{% elif own %} data-mode="own" data-name="{{ ui.cons_title }}"{% endif %} data-gx data-src="{{ root }}assets/data/{{ 'routemap-custom' if own else 'routemap-adventure' if adv else 'routemap' }}.json?v={{ av }}" data-img="{{ root }}assets/img/map/">
+  {% if own %}<div class="pickrow">
+    <label>{{ ui.b_arrive }}<select id="rm-arr">{% for a in airports %}<option value="{{ a }}">{{ town_name(a) }}</option>{% endfor %}</select></label>
+    <label>{{ ui.b_depart }}<select id="rm-dep">{% for a in airports %}<option value="{{ a }}">{{ town_name(a) }}</option>{% endfor %}</select></label>
+    <label class="add">{{ rm.add }}<select id="rm-add"><option value="">{{ ui.b_add_ph }}</option>{% for g, names in places %}<optgroup label="{{ g[li] }}">{% for n in names %}<option value="{{ n }}">{{ town_name(n) }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+  </div>{% else %}  <nav class="tabs" id="rm-tabs" aria-label="{{ rm.pick }}">
     {% for pr in t.programs %}<a href="{{ link(t.slug ~ '/' ~ pr.slug) }}" data-tour="{{ pr.slug }}" data-price="{{ price_short(pr) }}">{{ pr[lang].name }}{{ comma }}{{ pr.days }} {{ dword(pr.days) }}</a>
     {% endfor %}
-  </nav>
+  </nav>{% endif %}
   <div class="grid">
     <div class="card">
       <div class="map" id="rm-map">
@@ -30,6 +38,7 @@
           <path class="ln" id="rm-ghost" stroke="rgba(255,255,255,.42)"/><path class="ln" id="rm-case" stroke="rgba(0,0,0,.7)"/><path class="ln" id="rm-main" stroke="#ff3b1f"/><path class="ln" id="rm-seg" stroke="#fff"/>
           <path class="ln" id="rm-fly" stroke="rgba(255,255,255,.85)"/>
           <g id="rm-van"><g id="rm-vanb">{% if adv %}<path d="M-9.500 3.500v-4.500h2v-5.500h9.500l3 5.200 5 .8v4z" fill="#fff" stroke="#000" stroke-opacity=".55"/><path d="M-5.800-5h4v3.600h-4zM-.500-5h2l2 3.600h-4z" fill="#14120f"/><path d="M-12.300-3h2v4.600h-2z" fill="#fff"/><circle cx="-5" cy="3.800" r="3" fill="#14120f" stroke="#fff"/><circle cx="6" cy="3.800" r="3" fill="#14120f" stroke="#fff"/>{% else %}<path d="M-11-6.5h13l5.4 4.2h3.6v6.6h-22z" fill="#fff" stroke="#000" stroke-opacity=".55"/><path d="M-9-4.8h4v3.4h-4zM-3.700-4.800h4v3.400h-4zM1.900-4.800h.3l4.100 3.400H1.900z" fill="#14120f"/><circle cx="-6" cy="4.600" r="2.400" fill="#14120f" stroke="#fff"/><circle cx="6" cy="4.600" r="2.400" fill="#14120f" stroke="#fff"/>{% endif %}</g></g>
+          <g id="rm-spots"></g>
           <g id="rm-pins"></g>
           <path id="rm-plane" fill="#fff" stroke="#000" stroke-opacity=".5" stroke-width=".6" d="M0-7L1.900-1.800 8 1.800V3.500L1.900 1.900 1.400 5.800 3.500 7.400V8.600L0 7.700-3.500 8.600V7.400L-1.400 5.800-1.900 1.900-8 3.500V1.800L-1.900-1.800Z"/>
           <g id="rm-photo"><circle r="35.500" fill="#fff"/><image id="rm-phi" x="-33" y="-33" width="66" height="66" clip-path="url(#rm-ph)" preserveAspectRatio="xMidYMid slice"/></g>
@@ -39,9 +48,9 @@
       <div class="prof" id="rm-prof" role="slider" tabindex="0" aria-label="{{ rm.days }}" aria-valuemin="1"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="rm-pc"><rect id="rm-pcr" width="0" height="100"/></clipPath></defs><path class="pa" id="rm-pa"/><path class="pd" id="rm-pd" clip-path="url(#rm-pc)"/></svg><b>{{ rm.h }}</b><em id="rm-alt"></em><i id="rm-pm"></i></div>
     </div>
     <div class="side"><div class="days" id="rm-days" role="group" aria-label="{{ rm.days }}"></div>
-      <div class="bar"><div class="hud"><img id="rm-hi" alt="" width="68" height="68" hidden><span id="rm-hd"></span><b id="rm-hn"></b><small id="rm-hs"></small></div><a class="cta" id="rm-cta" href="{{ link(t.slug ~ '/' ~ t.programs[0].slug) }}">{{ rm.cta }}<small id="rm-price"></small></a></div>
+      <div class="bar"><div class="hud"><img id="rm-hi" alt="" width="68" height="68" hidden><span id="rm-hd"></span><b id="rm-hn"></b><small id="rm-hs"></small></div><a class="cta" id="rm-cta" href="{% if own %}#calc{% else %}{{ link(t.slug ~ '/' ~ t.programs[0].slug) }}{% endif %}">{{ rm.cta }}<small id="rm-price">{% if own %}{{ rm.ask }}{% endif %}</small></a></div>
     </div>
   </div>
-  <p class="note"><span class="ld">{{ d.short }} </span>{{ rm.note }}</p>
+  <p class="note">{% if not own %}<span class="ld">{{ d.short }} </span>{% endif %}{{ rm.note }}</p>
 </div>
 <script src="{{ root }}assets/routemap.js?v={{ av }}" defer></script>

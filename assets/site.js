@@ -572,7 +572,13 @@ document.documentElement.classList.add('js');
     $('#b-arrive').value=state.arrive;$('#b-depart').value=state.depart;
     if(state.pdate){view=parse(state.pdate);view.setDate(1)}
     form.dataset.step=o.step||0;restored=true;form.dataset.restored='1'}
-  function refresh(){chips();drawMap();cal();upd()}
+  function refresh(){chips();drawMap();cal();upd();if(form._onroute)form._onroute()}
+  /* мост к большой карте конструктора (assets/routemap.js) */
+  form._route={path:function(){return ordered()},has:function(n){return n===state.arrive||n===state.depart||state.places.indexOf(n)>=0},
+    arrive:function(){return state.arrive},depart:function(){return state.depart},
+    add:function(n){if(!TW[n]||this.has(n))return;state.modified=true;state.places.push(n);refresh()},
+    remove:function(n){state.modified=true;state.places=state.places.filter(function(x){return x!==n});refresh()},
+    ends:function(a,d){state.modified=true;state.arrive=a;state.depart=d;$('#b-arrive').value=a;$('#b-depart').value=d;refresh()}};
 
   form.addEventListener('change',function(e){
     var t=e.target;

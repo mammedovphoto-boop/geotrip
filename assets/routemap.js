@@ -7,7 +7,8 @@ var S=[{day:'День',of:function(i,n){return 'День '+i+' из '+n},tip:'Н
   {day:'Day',of:function(i,n){return 'Day '+i+' of '+n},tip:'Select any day to see its road on the map',again:'Play again',pause:'Pause',go:'Continue',m:'m'},
   {day:'اليوم',of:function(i,n){return 'اليوم '+i+' من '+n},tip:'اضغط على أي يوم لترى طريقه على الخريطة',again:'مرة أخرى',pause:'إيقاف مؤقت',go:'متابعة',m:'m'}][LI];
 var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById('rm-'+i)},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(box.dataset.mode==='stops')[['Остановка',function(i,n){return 'Остановка '+i+' из '+n},'Нажмите на любую остановку, чтобы увидеть дорогу до неё'],['Stop',function(i,n){return 'Stop '+i+' of '+n},'Select any stop to see the road to it'],['المحطة',function(i,n){return 'المحطة '+i+' من '+n},'اضغط على أي محطة لترى الطريق إليها']].slice(LI,LI+1).forEach(function(q){S.day=q[0];S.of=q[1];S.tip=q[2]});
+var OWN=box.dataset.mode==='own',FORM=OWN?document.querySelector('form[data-calc]'):null,SPOTS=[];
+if(OWN||box.dataset.mode==='stops')[['Остановка',function(i,n){return 'Остановка '+i+' из '+n},'Нажмите на любую остановку, чтобы увидеть дорогу до неё'],['Stop',function(i,n){return 'Stop '+i+' of '+n},'Select any stop to see the road to it'],['المحطة',function(i,n){return 'المحطة '+i+' من '+n},'اضغط على أي محطة لترى الطريق إليها']].slice(LI,LI+1).forEach(function(q){S.day=q[0];S.of=q[1];S.tip=q[2]});
 var map=$('map'),svg=$('svg'),pins=$('pins');
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function show(e,v){e.style.display=v?'':'none'}
@@ -27,7 +28,7 @@ function build(tour){
   var d='M'+X.map(function(x,i){return x+' '+Y[i]}).join('L');['ghost','case','main','seg'].forEach(function(k){$(k).setAttribute('d',d)});
   var n=T.days.length,V=L/(n*.5+1.5);TL=[];END=0;
   function add(k,dur,day,a,b){TL.push({k:k,t0:END,t1:END+=dur,day:day,a:a,b:b})}
-  add('hold',.2,0,0,0);add('in',.9,0,0,0);add('land',.2,0,0,0);
+  if(!T.quick){add('hold',.2,0,0,0);add('in',.9,0,0,0)}add('land',.2,0,0,0);
   T.days.forEach(function(D,i){var a=C[D.a],m=C[D.m],b=C[D.b];D.q0=END;
     if(i===n-1){if(b>a)add('move',Math.max(.5,(b-a)/V),i,a,b);D.q=END;add('out',1,i,b,b);return}
     if(m>a)add('move',Math.max(.35,(m-a)/V),i,a,m);
@@ -50,14 +51,41 @@ function build(tour){
   for(i=0;i<=N;i++){while(j<C.length-2&&C[j+1]<L*i/N)j++;p+='L'+i*1000/N+' '+(100-T.h[j]/top0*80).toFixed(1)}
   p+='L1000 100Z';$('pa').setAttribute('d',p);$('pd').setAttribute('d',p);
   /* тексты */
-  $('cta').href=T.link.href;$('price').textContent=T.link.dataset.price;
+  if(T.link){$('cta').href=T.link.href;$('price').textContent=T.link.dataset.price}
   LINKS.forEach(function(a){if(a===T.link)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   var list=$('days');list.textContent='';list.scrollTop=list.scrollLeft=0;
   T.days.forEach(function(D,i){var b=D.btn=document.createElement('button');b.type='button';b.className='day';
     b.innerHTML='<i></i><span><b></b><small></small></span>';b.querySelector('i').textContent=i+1;b.querySelector('b').textContent=D.t[LI];b.querySelector('small').textContent=D.p[LI];
-    b.addEventListener('click',function(){pick(i)});list.appendChild(b)});
+    b.addEventListener('click',function(){pick(i)});
+    if(!OWN){list.appendChild(b);return}
+    var r=D.row=document.createElement('div');r.className='drow';r.appendChild(b);
+    if(D.key){var x=document.createElement('button');x.type='button';x.className='dx';x.textContent='×';x.setAttribute('aria-label',O.del+': '+D.t[LI]);x.addEventListener('click',function(){FORM._route.remove(D.key)});r.appendChild(x)}
+    list.appendChild(r)});
   $('prof').setAttribute('aria-valuemax',n);shownDay=-2;view=null;focus=-1;t=0;flip=1;
 }
+/* ---------- «Собери свой тур»: маршрут из выбранных мест ---------- */
+var O=[{arr:'Прилёт: ',dep:'Вылет: ',alt:'Высота ≈ ',del:'Убрать',tip:'Добавьте место в списке или нажмите на точку на карте',st:function(n){var d=n%10,h=n%100;return n+' '+(d===1&&h!==11?'остановка':d>1&&d<5&&(h<12||h>14)?'остановки':'остановок')}},
+  {arr:'Arrival: ',dep:'Departure: ',alt:'Altitude ≈ ',del:'Remove',tip:'Add a place from the list or select a dot on the map',st:function(n){return n+(n===1?' stop':' stops')}},
+  {arr:'الوصول: ',dep:'المغادرة: ',alt:'الارتفاع ≈ ',del:'حذف',tip:'أضف مكانًا من القائمة أو اضغط على نقطة على الخريطة',st:function(n){return 'عدد المحطات: '+n}}][LI];
+if(OWN)S.tip=O.tip;
+function road(a,b){var r=DATA.roads[a+'|'+b],o=[],i;if(r){for(i=0;i<r.length;i+=3)o.push([r[i],r[i+1],r[i+2]]);return o}
+  r=DATA.roads[b+'|'+a];if(r){for(i=r.length-3;i>=0;i-=3)o.push([r[i],r[i+1],r[i+2]]);return o}
+  a=DATA.towns[a];b=DATA.towns[b];return [[a.x,a.y,a.h],[b.x,b.y,b.h]]}
+function ownTour(quick){
+  var P=FORM._route.path().filter(function(n,i,a){return !i||n!==a[i-1]}),n,A,Z,f,l,pts,h,days=[],marks=[],ix={};
+  if(P.length<2)P.push(P[0]);n=P.length;A=DATA.air[P[0]];Z=DATA.air[P[n-1]];f=DATA.towns[P[0]];l=DATA.towns[P[n-1]];pts=[A[0],A[1]];h=[f.h];
+  P.forEach(function(k,i){var t=DATA.towns[k],a=h.length-1;
+    if(!i){pts.push(t.x,t.y);h.push(t.h)}else road(P[i-1],k).slice(1).forEach(function(q){pts.push(q[0],q[1]);h.push(q[2])});
+    var m=h.length-1;if(i===n-1){pts.push(Z[0],Z[1]);h.push(l.h)}
+    if(ix[k]===undefined){ix[k]=marks.length;marks.push({n:t.n,x:t.x,y:t.y,d:[],i:m})}marks[ix[k]].d.push(i+1);
+    var end=!i?O.arr:i===n-1?O.dep:'',one=[0,0,0],alt=one.slice(),nm=one.slice();nm[LI]=end+t.n[LI];alt[LI]=O.alt+fmt(t.h)+' '+(LI===2?'م':S.m);
+    days.push({t:nm,p:alt,a:a,m:m,b:h.length-1,ph:t.ph,at:ix[k],key:end?'':k})});
+  return {pts:pts,h:h,days:days,marks:marks,a0:A,a1:Z,name:box.dataset.name,daysText:O.st(n),quick:quick,path:P.join('|')}}
+function spots(){var g=$('spots');g.textContent='';SPOTS=Object.keys(DATA.towns).filter(function(k){return !FORM._route.has(k)}).map(function(k){var t=DATA.towns[k],e=el('g',{'class':'spot'},g);
+    el('circle',{r:15,fill:'transparent'},e);el('circle',{r:5,'class':'sd'},e);el('path',{d:'M-2.600 0H2.600M0-2.600V2.600','class':'sp'},e);var l=el('text',{'class':'lbl sl'},e);l.textContent=t.n[LI];
+    el('title',{},e).textContent=t.n[LI];e.addEventListener('click',function(){FORM._route.add(k)});return {g:e,l:l,x:t.x,y:t.y,w:width(t.n[LI],'600 12px')+4}});
+  var R=FORM._route;$('arr').value=R.arrive();$('dep').value=R.depart();$('add').value='';[].forEach.call($('add').options,function(o){if(o.value)o.disabled=R.has(o.value)})}
+function ownChange(){var q=ownTour(true);if(q.path===T.path)return;playing=false;build(q);spots();if(started){if(calm)t=END;else playing=true}kick()}
 /* точка на линии по пройденной длине */
 function at(s){var a=0,b=C.length-1;while(b-a>1){var m=(a+b)>>1;if(C[m]<=s)a=m;else b=m}var k=C[b]>C[a]?Math.min(1,(s-C[a])/(C[b]-C[a])):0;return {x:X[a]+(X[b]-X[a])*k,y:Y[a]+(Y[b]-Y[a])*k,h:T.h[a]+(T.h[b]-T.h[a])*k}}
 function ease(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2}
@@ -116,13 +144,20 @@ function layout(u,n,fin,pd,pic){
       ok=k;busy.push(q);return true});
     show(m.l,!!ok);if(!ok)return;m.side=ok;var c=ok==='b'||ok==='t',lf=ok[0]==='l',x0=c?0:lf?S[ok][0]+w:S[ok][0];
     m.l.setAttribute('text-anchor',c?'middle':lf?'end':'start');[].forEach.call(m.l.childNodes,function(ts,i){ts.setAttribute('x',x0);ts.setAttribute('y',S[ok][1]+12+i*15)})});
+  if(OWN)drawSpots(u,busy,sx,sy,W,H,sm);
 }
+/* свободные места: точки с плюсом, подписи — где есть место */
+function drawSpots(u,busy,sx,sy,W,H,sm){SPOTS.forEach(function(q){q.g.setAttribute('transform','translate('+q.x+' '+q.y+') scale('+u+')');var x=sx(q.x),y=sy(q.y),ok=false;
+    var hit=busy.some(function(z){return x+5>z[0]&&x-5<z[2]&&y+5>z[1]&&y-5<z[3]});q.g.classList.toggle('under',hit);
+    if(!sm&&!hit)[[8,-7,'start'],[-8-q.w,-7,'end'],[-q.w/2,8,'middle'],[-q.w/2,-22,'middle']].some(function(k){var a=x+k[0],b=y+k[1],c=a+q.w,d=b+14;if(a<3||b<3||c>W-3||d>H-3||busy.some(function(z){return a<z[2]&&c>z[0]&&b<z[3]&&d>z[1]})||SPOTS.some(function(o){if(o===q)return false;var ox=sx(o.x),oy=sy(o.y);return ox+6>a&&ox-6<c&&oy+6>b&&oy-6<d}))return false;
+      busy.push([a,b,c,d]);q.l.setAttribute('x',k[2]==='start'?k[0]:k[2]==='end'?k[0]+q.w:0);q.l.setAttribute('y',k[1]+11);q.l.setAttribute('text-anchor',k[2]);ok=true;return true});
+    show(q.l,ok)})}
 function hud(i){
   if(i===shownDay)return;shownDay=i;var D=T.days[i],n=T.days.length;
   $('hd').textContent=D?S.of(i+1,n):T.daysText;$('hn').textContent=D?D.t[LI]:T.name;var hi=$('hi');hi.hidden=!(D&&D.ph);if(D&&D.ph)hi.src=box.dataset.img+D.ph+'.webp';$('hs').textContent=D?D.p[LI]:S.tip;
-  T.days.forEach(function(q,j){q.btn.classList.toggle('on',j===i);q.btn.classList.toggle('was',!D||j<i);q.btn.setAttribute('aria-pressed',j===i)});
+  T.days.forEach(function(q,j){(q.row||q.btn).classList.toggle('on',j===i);(q.row||q.btn).classList.toggle('was',!D||j<i);q.btn.setAttribute('aria-pressed',j===i)});
   var pr=$('prof');pr.setAttribute('aria-valuenow',D?i+1:n);pr.setAttribute('aria-valuetext',D?S.day+' '+(i+1)+', '+D.t[LI]:T.name);
-  if(D){var b=$('days'),o=calm?'auto':'smooth',q=D.btn;b.scrollTo({top:q.offsetTop-b.clientHeight/2+q.offsetHeight/2,left:q.offsetLeft-b.clientWidth/2+q.offsetWidth/2,behavior:o})}
+  if(D){var b=$('days'),o=calm?'auto':'smooth',q=D.row||D.btn;b.scrollTo({top:q.offsetTop-b.clientHeight/2+q.offsetHeight/2,left:q.offsetLeft-b.clientWidth/2+q.offsetWidth/2,behavior:o})}
 }
 /* ---------- часы и управление ---------- */
 function tick(ts){raf=0;var dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;if(!visible)return;
@@ -142,14 +177,17 @@ LINKS.forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e
 function size(){var w=map.clientWidth,h=map.clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;view=null;kick()}
 fetch(box.dataset.src).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   DATA=j;$('b1').setAttribute('d',j.border);$('b2').setAttribute('d',j.border);$('out').setAttribute('d','M0 0H1000V537H0Z '+j.border);
-  LINKS.forEach(function(a){var q=j.tours[a.dataset.tour];if(q){q.link=a;var s=a.textContent.trim(),c=s.search(/[,،][^,،]*$/);q.name=s.slice(0,c);q.daysText=s.slice(c+1).trim()}});
-  var k=LINKS.filter(function(a){return j.tours[a.dataset.tour]})[0];if(!k)return;
-  $('btn').hidden=false;build(j.tours[k.dataset.tour]);W=map.clientWidth||W;H=map.clientHeight||H;
+  if(!OWN)LINKS.forEach(function(a){var q=j.tours[a.dataset.tour];if(q){q.link=a;var s=a.textContent.trim(),c=s.search(/[,،][^,،]*$/);q.name=s.slice(0,c);q.daysText=s.slice(c+1).trim()}});
+  if(OWN){if(!FORM||!FORM._route)return;build(ownTour(false));spots();FORM._onroute=ownChange;
+    $('arr').addEventListener('change',function(){FORM._route.ends(this.value,FORM._route.depart())});$('dep').addEventListener('change',function(){FORM._route.ends(FORM._route.arrive(),this.value)});
+    $('add').addEventListener('change',function(){if(this.value)FORM._route.add(this.value)})}
+  else{var k=LINKS.filter(function(a){return j.tours[a.dataset.tour]})[0];if(!k)return;build(j.tours[k.dataset.tour])}
+  $('btn').hidden=false;W=map.clientWidth||W;H=map.clientHeight||H;
   new ResizeObserver(size).observe(map);
   /* заставка сайта закрывает первый экран: фильм стартует, когда страница открылась */
   var root=document.documentElement,go=function(){new IntersectionObserver(function(e){var z=e[e.length-1];visible=z.isIntersecting;map.classList.toggle('idle',!visible);last=0;if(visible){if(!started&&z.intersectionRatio>=.35)start();else kick()}},{threshold:[0,.35]}).observe(map)};
   var ready=function(){if(root.classList.contains('ready'))go();else{var mo=new MutationObserver(function(){if(root.classList.contains('ready')){mo.disconnect();go()}});mo.observe(root,{attributes:true,attributeFilter:['class']})}};
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){build(T);ready()});else ready();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){build(T);if(OWN)spots();ready()});else ready();
 }).catch(function(){$('btn').hidden=true});
 box.__map={seek:function(s){t=Math.min(s,END);playing=false;focus=-1;view=null;visible=true;started=true;kick()},end:function(){return END},pick:pick,days:function(){return T.days.map(function(d){return d.q})},state:function(){return {t:t,playing:playing,focus:focus,day:now().e.day}}};
 })();
